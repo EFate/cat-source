@@ -1,7 +1,7 @@
 {
   "name": "cat-source 常规",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T09:52:42.365Z",
+  "generatedAt": "2026-12-03T10:05:54.034Z",
   "profile": "general",
   "profileLabel": "常规",
   "description": "一般向内容订阅源",
@@ -16,8 +16,8 @@
     "config": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.config.js.md5"
   },
   "md5": {
-    "index.js": "38b4fd7d98231f03963886cdbad07c3a",
-    "index.config.js": "650ffc63fa842fb4d35619f06a585ff0"
+    "index.js": "8c3c063fa234a8eda12f4c4ae8153f75",
+    "index.config.js": "8536857bd27cc2a8afb1c2ec1d217c4d"
   },
   "sites": [
     {

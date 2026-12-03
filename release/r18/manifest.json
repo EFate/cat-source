@@ -1,13 +1,13 @@
 {
   "name": "cat-source R18",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T09:52:42.229Z",
+  "generatedAt": "2026-12-03T10:05:53.909Z",
   "profile": "r18",
   "profileLabel": "R18",
   "description": "成人内容订阅源",
   "type": 3,
-  "count": 38,
-  "independentSiteCount": 37,
+  "count": 35,
+  "independentSiteCount": 34,
   "duplicateSites": [
     {
       "names": [
@@ -24,8 +24,8 @@
     "config": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.config.js.md5"
   },
   "md5": {
-    "index.js": "bd812c02832a2457eb39c34568fc2c48",
-    "index.config.js": "2b535e918081b5a798b8a2d0918edbae"
+    "index.js": "fcd51087ddd47fa5fa6059eb54620f8d",
+    "index.config.js": "c0e01a90034815186530197d1c1b2c19"
   },
   "sites": [
     {
@@ -141,22 +141,6 @@
       "filterable": 1
     },
     {
-      "key": "cat_91porny",
-      "name": "91porny",
-      "type": 3,
-      "host": "https://91porny.com/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "91porny.json",
-      "file": "sources/91porny.js",
-      "api": "/spider/cat_91porny/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "cat_91rebao",
       "name": "91热爆",
       "type": 3,
@@ -264,22 +248,6 @@
       "sourceFile": "赤果短剧.json",
       "file": "sources/chiguo.js",
       "api": "/spider/cat_chiguo/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_huadu",
-      "name": "花都动漫",
-      "type": 3,
-      "host": "https://hd.huadudm.com/",
-      "contentRating": "r18",
-      "genres": [
-        "anime"
-      ],
-      "sourceFile": "花都动漫-视频源.json",
-      "file": "sources/huadu.js",
-      "api": "/spider/cat_huadu/3",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -440,22 +408,6 @@
       "sourceFile": "每日大赛-视频源.json",
       "file": "sources/mrds.js",
       "api": "/spider/cat_mrds/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_popjav",
-      "name": "Popjav",
-      "type": 3,
-      "host": "https://popjav.in/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "Popjav.json",
-      "file": "sources/popjav.js",
-      "api": "/spider/cat_popjav/3",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1

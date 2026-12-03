@@ -1,7 +1,7 @@
 # CatSource Forge / cat-source
 
 > 给 CatVod / CatPaw / MiraPlay 提供视频源的 Node.js + TypeScript 运行与开发框架。
-> 仓库同时保留 31 个可用 JS 源，并生成 CatPaw 的 `index.js.md5` 导入包。
+> 仓库同时保留 36 个可用 JS 源，并生成 CatPaw 的 `index.js.md5` 导入包。
 
 ## 一句话
 
@@ -183,34 +183,41 @@ npm run forge -- init my-source
 
 更完整的比较和请求生命周期见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
-## 猫源导入地址
+## 订阅分层与导入地址
 
-猫源外部导入地址必须指向 `index.js.md5`，不是裸 `.js`：
+所有视频源都按 `contentRating` 和 `genres` 分类，构建出四套独立订阅包，不再把所有内容混在一个入口里：
+
+| Profile | 内容边界 | 运行时入口 | 配置入口 |
+|---|---|---|---|
+| `all` | 全量兼容包 | `release/catpaw/index.js.md5` | `release/catpaw/index.config.js.md5` |
+| `r18` | 成人内容 | `release/r18/index.js.md5` | `release/r18/index.config.js.md5` |
+| `general` | 非 R18 内容 | `release/general/index.js.md5` | `release/general/index.config.js.md5` |
+| `anime` | 正常动漫子集 | `release/anime/index.js.md5` | `release/anime/index.config.js.md5` |
+
+当前客户端优先使用 `index.js.md5`；`.ref-git/CatPawOpen` 的配置入口是 `index.config.js.md5`，两套文件都会生成并单独校验。示例文件：
+
+- `catvod-r18.example.json`
+- `catvod-general.example.json`
+- `catvod-anime.example.json`
+- `catvod-config.example.json`（全量兼容）
+
+R18 统一入口：
 
 ```text
-https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.js.md5
+https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.js.md5
 ```
 
-客户端读取该 MD5 后会按同目录约定拉取：
+动漫入口：
 
 ```text
-release/catpaw/
-├── index.js
-├── index.js.md5
-├── index.config.js
-├── index.config.js.md5
-├── manifest.json
+https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.js.md5
 ```
 
-补充配置校验地址：
+## 视频封面标准
 
-```text
-https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.config.js.md5
-```
+列表、分类、搜索和详情返回的每个视频项必须有真实站点封面 `vod_pic`。解析顺序为：meta/JSON-LD 封面、卡片图片/懒加载属性、背景图、详情页封面；无法提取真实封面的条目会被丢弃，不使用默认占位图。当前启用 36 个源，已通过标准结构与封面提取门禁。
 
-当前猫源包包含 31 个源，独立站点 30 个。`91短视频` 和 `91short` 都指向 `91short.tv`，但保留两个独立 key。
-
-单文件源仍可用于本地 JS Spider 上传，但猫源导入地址使用上面的 `index.js.md5`。
+架构与订阅分层说明见 [架构图](docs/subscription-profiles-architecture.svg) 和 [订阅说明](docs/SUBSCRIPTIONS.md)。
 
 ## 本次新增成人视频源
 

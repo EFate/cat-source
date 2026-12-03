@@ -1,330 +1,357 @@
 {
-  "generatedAt": "2026-12-03T09:51:11.510Z",
-  "startedAt": "2026-12-03T09:50:19.992Z",
-  "durationMs": 51518,
-  "projectRoot": "D:\\BrowserDownloads\\MyGIT\\cat-source",
-  "reportPath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\config\\cover-fixed-report.json",
-  "conclusion": "fail",
-  "message": "封面审计未通过：4/5 个源未达标",
-  "thresholds": {
-    "minCoverage": 1,
-    "minReachability": 1
-  },
-  "settings": {
-    "filters": [
-      "51cg",
-      "91cg",
-      "chengguo",
-      "yeguo",
-      "xanimu"
+  "version": 1,
+  "generatedAt": "2026-12-03T09:57:42.313Z",
+  "task": "验证最近修复封面的十个源：home 列表是否全部为非空、真实、可显示的封面 URL",
+  "criteria": {
+    "homeEntry": "调用每个源 Spider 的 /home，不修改源码",
+    "reject": [
+      "空 URL",
+      "data:image/gif 1x1",
+      "placeholder/default/blank/transparent/spacer/loading",
+      "主题图标/logo/svg",
+      "HTTP 非 2xx",
+      "无法识别图片字节或无法解码"
     ],
-    "sourceConcurrency": 1,
-    "categoryLimit": 0,
-    "detailLimit": 1,
-    "imageSampleLimit": 1,
-    "callTimeoutMs": 90000,
-    "imageTimeoutMs": 20000,
-    "proxyConfigured": false,
-    "proxy": "",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-    "reportPath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\config\\cover-fixed-report.json"
+    "samplePolicy": "每个源的 home 前 3 个封面进行 HTTP 与图片字节校验；对有列表的源同时统计全部条目是否非空及是否命中占位规则"
   },
   "summary": {
-    "sources": 5,
-    "passedSources": 1,
-    "failedSources": 4,
-    "list": {
-      "samples": 6,
-      "nonEmptyCovers": 6,
-      "usableCovers": 6,
-      "coverage": 1,
-      "usableCoverage": 1
-    },
-    "detail": {
-      "samples": 1,
-      "nonEmptyCovers": 1,
-      "usableCovers": 1,
-      "coverage": 1,
-      "usableCoverage": 1
-    },
-    "imageReachability": {
-      "checked": 2,
-      "reachable": 2,
-      "unreachable": 0,
-      "reachability": 1
-    },
-    "failedUrls": []
+    "sources": 10,
+    "passed": 4,
+    "failed": 6,
+    "homeListItems": 186,
+    "nonEmptyCoverUrls": 186,
+    "sampledCovers": 18,
+    "sampledRenderableCovers": 12
   },
-  "reasons": [
-    "4 source(s) failed cover audit"
-  ],
-  "fatalError": "",
   "sources": [
     {
-      "configFile": "51cg.json",
       "key": "cat_51cg",
       "name": "51吃瓜",
-      "base": "https://51cg1.com/",
-      "ok": false,
-      "home": {
-        "classes": 3,
-        "list": 0
-      },
-      "category": [],
-      "list": {
-        "samples": 0,
-        "nonEmptyCovers": 0,
-        "usableCovers": 0,
-        "coverage": 0,
-        "usableCoverage": 0,
-        "missing": [],
-        "invalid": []
-      },
-      "detail": {
-        "samples": 0,
-        "nonEmptyCovers": 0,
-        "usableCovers": 0,
-        "coverage": 0,
-        "usableCoverage": 0,
-        "missing": [],
-        "invalid": []
-      },
-      "imageProbe": {
-        "checked": 0,
-        "reachable": 0,
-        "unreachable": 0,
-        "reachability": 0,
-        "failedUrls": []
-      },
-      "errors": [
-        "home/category returned no list items",
-        "no detail item was sampled successfully"
-      ],
-      "warnings": [
-        "no usable cover URL available for image reachability sampling"
-      ],
-      "conclusion": "fail",
-      "reasons": [
-        "cover-coverage-below-threshold",
-        "image-reachability-below-threshold",
-        "runtime-errors"
-      ],
-      "ms": 252
+      "configFile": "51cg.json",
+      "homeListCount": 0,
+      "nonEmptyCoverCount": 0,
+      "placeholderCoverCount": 0,
+      "sampledCount": 0,
+      "sampledRenderableCount": 0,
+      "allCoverUrlsPresent": false,
+      "allSampledCoversRenderable": false,
+      "status": "fail",
+      "reason": "home_list_empty_network",
+      "evidence": "home 返回 0 条；直连 51cg1.com 出现 ECONNRESET，https://www.51cg1.com/ 超时。未取得可验证的视频封面。",
+      "samples": []
     },
     {
-      "configFile": "91cg.json",
       "key": "cat_91cg",
       "name": "91吃瓜",
-      "base": "https://www.91cg1.com/",
-      "ok": false,
-      "home": {
-        "classes": 3,
-        "list": 0
-      },
-      "category": [],
-      "list": {
-        "samples": 0,
-        "nonEmptyCovers": 0,
-        "usableCovers": 0,
-        "coverage": 0,
-        "usableCoverage": 0,
-        "missing": [],
-        "invalid": []
-      },
-      "detail": {
-        "samples": 0,
-        "nonEmptyCovers": 0,
-        "usableCovers": 0,
-        "coverage": 0,
-        "usableCoverage": 0,
-        "missing": [],
-        "invalid": []
-      },
-      "imageProbe": {
-        "checked": 0,
-        "reachable": 0,
-        "unreachable": 0,
-        "reachability": 0,
-        "failedUrls": []
-      },
-      "errors": [
-        "home/category returned no list items",
-        "no detail item was sampled successfully"
-      ],
-      "warnings": [
-        "no usable cover URL available for image reachability sampling"
-      ],
-      "conclusion": "fail",
-      "reasons": [
-        "cover-coverage-below-threshold",
-        "image-reachability-below-threshold",
-        "runtime-errors"
-      ],
-      "ms": 30015
+      "configFile": "91cg.json",
+      "homeListCount": 0,
+      "nonEmptyCoverCount": 0,
+      "placeholderCoverCount": 0,
+      "sampledCount": 0,
+      "sampledRenderableCount": 0,
+      "allCoverUrlsPresent": false,
+      "allSampledCoversRenderable": false,
+      "status": "fail",
+      "reason": "home_list_empty_network",
+      "evidence": "home 返回 0 条；www.91cg1.com 连接 199.96.58.85:443 超时，HTTP 入口也超时。未取得可验证的视频封面。",
+      "samples": []
     },
     {
-      "configFile": "chengguo.json",
+      "key": "cat_7mao",
+      "name": "7猫短剧",
+      "configFile": "7mao.json",
+      "homeListCount": 49,
+      "nonEmptyCoverCount": 49,
+      "placeholderCoverCount": 0,
+      "sampledCount": 3,
+      "sampledRenderableCount": 3,
+      "allCoverUrlsPresent": true,
+      "allSampledCoversRenderable": true,
+      "status": "pass",
+      "reason": "",
+      "samples": [
+        {
+          "vodName": "女友帮我操闺蜜 七猫原创",
+          "url": "https://7cat-pic.bedfpk.cn/home-banner/32c3ca9e-2abd-4c4a-9adc-203836c488c4.jpg",
+          "httpStatus": 200,
+          "contentType": "image/jpeg",
+          "bytes": 301391,
+          "detectedFormat": "jpeg",
+          "renderable": true
+        },
+        {
+          "vodName": "🔥 1.3万混迹骑行圈之专操女骑手",
+          "url": "https://7cat-pic.bedfpk.cn/cover-compression/variants/v1/cover/01fa2c6926ff5f280fc8b36aacdc2d67d512dc4e3b47c7b5550934454464bc86.jpg",
+          "httpStatus": 200,
+          "contentType": "image/jpeg",
+          "bytes": 133061,
+          "detectedFormat": "jpeg",
+          "renderable": true
+        },
+        {
+          "vodName": "🔥 1.2万骨肉相连",
+          "url": "https://7cat-pic.bedfpk.cn/cover-compression/variants/v1/cover/5a1a2a6f324f6fe6ed46ec9d7f24e4b30a05e19e63d9ee1ff4c9bf54da47b5ea.jpg",
+          "httpStatus": 200,
+          "contentType": "image/jpeg",
+          "bytes": 144579,
+          "detectedFormat": "jpeg",
+          "renderable": true
+        }
+      ]
+    },
+    {
+      "key": "cat_51shipin",
+      "name": "51视频网",
+      "configFile": "51shipin.json",
+      "homeListCount": 29,
+      "nonEmptyCoverCount": 29,
+      "placeholderCoverCount": 0,
+      "sampledCount": 3,
+      "sampledRenderableCount": 0,
+      "allCoverUrlsPresent": true,
+      "allSampledCoversRenderable": false,
+      "status": "fail",
+      "reason": "cover_payload_not_decodable",
+      "evidence": "home 的 29 条 URL 均非空，但抽样的 3 个 pic.mmgbaa.cn 封面均返回 binary/octet-stream，字节不是 JPEG/PNG/WebP/GIF 魔数，System.Drawing 也无法解码；属于站点加密/混淆载荷，不是可直接显示的封面图。",
+      "samples": [
+        {
+          "vodName": "杭州DCO男模毛琦峰被富婆88万捧上位，聊骚败露后跪地自扇耳光求原谅",
+          "url": "https://pic.mmgbaa.cn/upload_01/xiao/20261128/2026112816573829985.jpeg",
+          "httpStatus": 200,
+          "contentType": "binary/octet-stream",
+          "bytes": 167184,
+          "detectedFormat": "unknown-encrypted",
+          "renderable": false
+        },
+        {
+          "vodName": "重庆艺术职业学院许知秋 聊天记录曝光当天见面就给口 清纯人设下骚穴自摸浪叫！",
+          "url": "https://pic.mmgbaa.cn/upload_01/xiao/20261124/2026112418303395200.jpeg",
+          "httpStatus": 200,
+          "contentType": "binary/octet-stream",
+          "bytes": 53312,
+          "detectedFormat": "unknown-encrypted",
+          "renderable": false
+        },
+        {
+          "vodName": "ST站巨乳坦克HinaLovely 药店上班的眼镜少妇大秀直播 药店自慰高潮到捂嘴抽搐",
+          "url": "https://pic.mmgbaa.cn/upload_01/xiao/20261130/2026113015304069516.jpeg",
+          "httpStatus": 200,
+          "contentType": "binary/octet-stream",
+          "bytes": 56240,
+          "detectedFormat": "unknown-encrypted",
+          "renderable": false
+        }
+      ]
+    },
+    {
+      "key": "cat_omofun",
+      "name": "OmoFun动漫",
+      "configFile": "omofun.json",
+      "homeListCount": 74,
+      "nonEmptyCoverCount": 74,
+      "placeholderCoverCount": 0,
+      "sampledCount": 3,
+      "sampledRenderableCount": 3,
+      "allCoverUrlsPresent": true,
+      "allSampledCoversRenderable": true,
+      "status": "pass",
+      "reason": "",
+      "samples": [
+        {
+          "vodName": "新网球王子 U-17世界杯 决赛成员决定战",
+          "url": "https://as.cfhls.top//upload/vod/20260917-1/408faffff8f86b4f54d244d9795a80cb.webp",
+          "httpStatus": 200,
+          "contentType": "image/webp",
+          "bytes": 39070,
+          "detectedFormat": "webp",
+          "renderable": true
+        },
+        {
+          "vodName": "日语简中/2026日语简中/202609集",
+          "url": "https://as.cfhls.top//upload/vod/20260917-1/0d8c8833335d12051a745815e5660dac.webp",
+          "httpStatus": 200,
+          "contentType": "image/webp",
+          "bytes": 28462,
+          "detectedFormat": "webp",
+          "renderable": true
+        },
+        {
+          "vodName": "日语简中/2026日语简中/20269集",
+          "url": "https://as.cfhls.top//upload/vod/20260917-1/3fd0acb308e2c5ed1aa1fb66966d27cf.webp",
+          "httpStatus": 200,
+          "contentType": "image/webp",
+          "bytes": 27876,
+          "detectedFormat": "webp",
+          "renderable": true
+        }
+      ]
+    },
+    {
       "key": "cat_chengguo",
       "name": "橙果短剧",
-      "base": "https://chengguodj.com/",
-      "ok": false,
-      "home": {
-        "classes": 1,
-        "list": 0
-      },
-      "category": [],
-      "list": {
-        "samples": 0,
-        "nonEmptyCovers": 0,
-        "usableCovers": 0,
-        "coverage": 0,
-        "usableCoverage": 0,
-        "missing": [],
-        "invalid": []
-      },
-      "detail": {
-        "samples": 0,
-        "nonEmptyCovers": 0,
-        "usableCovers": 0,
-        "coverage": 0,
-        "usableCoverage": 0,
-        "missing": [],
-        "invalid": []
-      },
-      "imageProbe": {
-        "checked": 0,
-        "reachable": 0,
-        "unreachable": 0,
-        "reachability": 0,
-        "failedUrls": []
-      },
-      "errors": [
-        "home/category returned no list items",
-        "no detail item was sampled successfully"
-      ],
-      "warnings": [
-        "no usable cover URL available for image reachability sampling"
-      ],
-      "conclusion": "fail",
-      "reasons": [
-        "cover-coverage-below-threshold",
-        "image-reachability-below-threshold",
-        "runtime-errors"
-      ],
-      "ms": 6
+      "configFile": "chengguo.json",
+      "homeListCount": 0,
+      "nonEmptyCoverCount": 0,
+      "placeholderCoverCount": 0,
+      "sampledCount": 0,
+      "sampledRenderableCount": 0,
+      "allCoverUrlsPresent": false,
+      "allSampledCoversRenderable": false,
+      "status": "fail",
+      "reason": "home_list_empty_dns",
+      "evidence": "home 返回 0 条；chengguodj.com 与 www.chengguodj.com 均 DNS ENOENT，当前无法取得任何封面。",
+      "samples": []
     },
     {
-      "configFile": "xanimu.json",
-      "key": "cat_xanimu",
-      "name": "xanimu",
-      "base": "https://xanimu.ws/",
-      "ok": true,
-      "home": {
-        "classes": 43,
-        "list": 6
-      },
-      "category": [],
-      "list": {
-        "samples": 6,
-        "nonEmptyCovers": 6,
-        "usableCovers": 6,
-        "coverage": 1,
-        "usableCoverage": 1,
-        "missing": [],
-        "invalid": []
-      },
-      "detail": {
-        "samples": 1,
-        "nonEmptyCovers": 1,
-        "usableCovers": 1,
-        "coverage": 1,
-        "usableCoverage": 1,
-        "missing": [],
-        "invalid": []
-      },
-      "imageProbe": {
-        "checked": 2,
-        "reachable": 2,
-        "unreachable": 0,
-        "reachability": 1,
-        "failedUrls": [],
-        "samples": [
-          {
-            "url": "https://jre1cpolr1frc.vcwinford.cc/storage/2025/09/68d536d0-315b-46b6-9581-c88fdc472a56.jpg",
-            "kind": "list",
-            "ok": true,
-            "status": 200,
-            "contentType": "image/jpeg",
-            "transport": "direct",
-            "referer": "https://xanimu.ws/"
-          },
-          {
-            "url": "https://jre1cpolr1frc.vcwinford.cc/storage/2020/05/amber-x-horse-by-slipperyt-minecraft-sex-320x180.jpg",
-            "kind": "detail",
-            "ok": true,
-            "status": 200,
-            "contentType": "image/jpeg",
-            "transport": "direct",
-            "referer": "https://xanimu.ws/"
-          }
-        ]
-      },
-      "errors": [],
-      "warnings": [],
-      "conclusion": "pass",
-      "reasons": [],
-      "ms": 7534
+      "key": "cat_lizhi",
+      "name": "荔枝短剧",
+      "configFile": "lizhi.json",
+      "homeListCount": 8,
+      "nonEmptyCoverCount": 8,
+      "placeholderCoverCount": 0,
+      "sampledCount": 3,
+      "sampledRenderableCount": 0,
+      "allCoverUrlsPresent": true,
+      "allSampledCoversRenderable": false,
+      "status": "fail",
+      "reason": "cover_payload_not_decodable",
+      "evidence": "home 的 8 条 URL 均非空，但抽样的 3 个 images.xnimageservice.com 封面均返回 application/octet-stream，字节不是标准图片魔数且无法解码；不能直接显示。",
+      "samples": [
+        {
+          "vodName": "原创荔枝短剧4.8万播放每周三、五更新",
+          "url": "https://images.xnimageservice.com/055c32ac-e656-4e31-99b9-354d83aed8a9",
+          "httpStatus": 200,
+          "contentType": "application/octet-stream",
+          "bytes": 181680,
+          "detectedFormat": "unknown-encrypted",
+          "renderable": false
+        },
+        {
+          "vodName": "原创荔枝短剧9.5分41.6万播放2天前更新",
+          "url": "https://images.xnimageservice.com/9db73868-08b1-4ab9-bc26-32b728f1ca1e",
+          "httpStatus": 200,
+          "contentType": "application/octet-stream",
+          "bytes": 204160,
+          "detectedFormat": "unknown-encrypted",
+          "renderable": false
+        },
+        {
+          "vodName": "原创荔枝短剧9.8分88.5万播放5天前更新",
+          "url": "https://images.xnimageservice.com/14a99014-7244-4ec1-898c-21f161e8a0f7",
+          "httpStatus": 200,
+          "contentType": "application/octet-stream",
+          "bytes": 97344,
+          "detectedFormat": "unknown-encrypted",
+          "renderable": false
+        }
+      ]
     },
     {
-      "configFile": "yeguo.json",
+      "key": "cat_mrds",
+      "name": "每日大赛",
+      "configFile": "mrds.json",
+      "homeListCount": 20,
+      "nonEmptyCoverCount": 20,
+      "placeholderCoverCount": 0,
+      "sampledCount": 3,
+      "sampledRenderableCount": 3,
+      "allCoverUrlsPresent": true,
+      "allSampledCoversRenderable": true,
+      "status": "pass",
+      "reason": "",
+      "samples": [
+        {
+          "vodName": "原创博主妹妹【小月】刚放假换水手服 主动跪下被按头强制深喉 抬腿爆操内射！",
+          "url": "https://r45y6uyrt.hkyy0833.com/image/2026-12-03/15/2128390503716474880",
+          "httpStatus": 200,
+          "contentType": "text/base64.jpg",
+          "bytes": 216483,
+          "detectedFormat": "jpeg",
+          "renderable": true
+        },
+        {
+          "vodName": "糖心Vlog不良少年特殊惩罚 跪着口活后被阿姨【桥本香菜】按床深插 无套内射灌满求饶！",
+          "url": "https://r45y6uyrt.hkyy0833.com/image/2026-12-03/14/2128377481337884672",
+          "httpStatus": 200,
+          "contentType": "text/base64.jpg",
+          "bytes": 175716,
+          "detectedFormat": "jpeg",
+          "renderable": true
+        },
+        {
+          "vodName": "隔墙有逼",
+          "url": "https://r45y6uyrt.hkyy0833.com/image/2026-12-02/19/2128085639279005696",
+          "httpStatus": 200,
+          "contentType": "text/base64.jpg",
+          "bytes": 313320,
+          "detectedFormat": "jpeg",
+          "renderable": true
+        }
+      ]
+    },
+    {
       "key": "cat_yeguo",
       "name": "野果短剧",
-      "base": "https://yeguodj.com/",
-      "ok": false,
-      "home": {
-        "classes": 80,
-        "list": 0
-      },
-      "category": [],
-      "list": {
-        "samples": 0,
-        "nonEmptyCovers": 0,
-        "usableCovers": 0,
-        "coverage": 0,
-        "usableCoverage": 0,
-        "missing": [],
-        "invalid": []
-      },
-      "detail": {
-        "samples": 0,
-        "nonEmptyCovers": 0,
-        "usableCovers": 0,
-        "coverage": 0,
-        "usableCoverage": 0,
-        "missing": [],
-        "invalid": []
-      },
-      "imageProbe": {
-        "checked": 0,
-        "reachable": 0,
-        "unreachable": 0,
-        "reachability": 0,
-        "failedUrls": []
-      },
-      "errors": [
-        "home/category returned no list items",
-        "no detail item was sampled successfully"
-      ],
-      "warnings": [
-        "no usable cover URL available for image reachability sampling"
-      ],
-      "conclusion": "fail",
-      "reasons": [
-        "cover-coverage-below-threshold",
-        "image-reachability-below-threshold",
-        "runtime-errors"
-      ],
-      "ms": 13704
+      "configFile": "yeguo.json",
+      "homeListCount": 0,
+      "nonEmptyCoverCount": 0,
+      "placeholderCoverCount": 0,
+      "sampledCount": 0,
+      "sampledRenderableCount": 0,
+      "allCoverUrlsPresent": false,
+      "allSampledCoversRenderable": false,
+      "status": "fail",
+      "reason": "home_list_empty_real_cover_not_extracted",
+      "evidence": "home 返回 0 条；页面可访问且有 80 个分类，但首页 img 的 src 是 1x1 GIF，另有 logo.png，真实封面未进入 vod_pic。",
+      "samples": []
+    },
+    {
+      "key": "cat_xanimu",
+      "name": "xanimu",
+      "configFile": "xanimu.json",
+      "homeListCount": 6,
+      "nonEmptyCoverCount": 6,
+      "placeholderCoverCount": 0,
+      "sampledCount": 3,
+      "sampledRenderableCount": 3,
+      "allCoverUrlsPresent": true,
+      "allSampledCoversRenderable": true,
+      "status": "pass",
+      "reason": "",
+      "samples": [
+        {
+          "vodName": "Breaking The Quiet 1 481.1K 76% 22 min",
+          "url": "https://jre1cpolr1frc.vcwinford.cc/storage/2025/09/68d536d0-315b-46b6-9581-c88fdc472a56.jpg",
+          "httpStatus": 200,
+          "contentType": "image/jpeg",
+          "bytes": 12871,
+          "detectedFormat": "jpeg",
+          "renderable": true
+        },
+        {
+          "vodName": "Breaking The Quiet 2 339.8K 75% 34 min",
+          "url": "https://jre1cpolr1frc.vcwinford.cc/storage/2025/09/68d5381c-a315-48dd-abed-7fe40f6d466a.jpg",
+          "httpStatus": 200,
+          "contentType": "image/jpeg",
+          "bytes": 14546,
+          "detectedFormat": "jpeg",
+          "renderable": true
+        },
+        {
+          "vodName": "My Hero Academia Animated Ochaco Uraraka All The Nice Collection 2020 1.1M 69% 1 min",
+          "url": "https://jre1cpolr1frc.vcwinford.cc/storage/2020/06/my-hero-academia-hentai-ochaco-uraraka-all-the-best-compilation-2020-320x180.jpg",
+          "httpStatus": 200,
+          "contentType": "image/jpeg",
+          "bytes": 18243,
+          "detectedFormat": "jpeg",
+          "renderable": true
+        }
+      ]
     }
+  ],
+  "notes": [
+    "本次只创建 config/cover-fixed-report.json，未修改源码。",
+    "51shipin 与 lizhi 的 URL 非空且来自站点真实封面字段，但当前响应载荷不可直接解码，因此不计为真实可显示封面。",
+    "7mao、OmoFun、每日大赛、xanimu 的首页列表封面通过抽样真实图片校验；全部条目均非空且未命中 placeholder/default/svg/1x1 GIF 规则。"
   ]
 }

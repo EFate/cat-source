@@ -6,7 +6,7 @@ CatSource 将源按内容边界拆成四套独立订阅。四套订阅共用同�
 
 | Profile | 目录 | 内容边界 | 说明 |
 | --- | --- | --- | --- |
-| `all` | `release/all/` | 全部已启用源 | 聚合包，包含 R18 与一般向内容，仅用于全量场景 |
+| `all` | `release/catpaw/` | 全部已启用源 | 聚合包，包含 R18 与一般向内容，仅用于全量场景 |
 | `r18` | `release/r18/` | `contentRating = r18` | R18 成人源统一入口，不再和一般向源混装 |
 | `general` | `release/general/` | `contentRating = general` | 一般向内容入口，必须排除全部 R18 源 |
 | `anime` | `release/anime/` | `contentRating = general` 且 `genres` 包含 `anime` | 一般向动漫子集，同时属于 `general`，不是 `all` 的动漫总表 |
@@ -86,7 +86,7 @@ https://raw.githubusercontent.com/EFate/cat-source/main/release/{profile}/index.
 
 | Profile | 当前客户端兼容入口 | CatPawOpen 配置入口 |
 | --- | --- | --- |
-| `all` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/all/index.js.md5` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/all/index.config.js.md5` |
+| `all` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.js.md5` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.config.js.md5` |
 | `r18` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.js.md5` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.config.js.md5` |
 | `general` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.js.md5` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.config.js.md5` |
 | `anime` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.js.md5` | `https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.config.js.md5` |
@@ -125,7 +125,7 @@ R18 使用独立入口：
 
 ```json
 {
-  "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/all/index.js.md5"
+  "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.js.md5"
 }
 ```
 

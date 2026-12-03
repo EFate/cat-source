@@ -1,0 +1,272 @@
+{
+  "name": "cat-source 综合订阅",
+  "version": "1.0.0",
+  "type": 3,
+  "generatedAt": "2026-12-03",
+  "count": 20,
+  "independentSiteCount": 19,
+  "duplicateSites": [
+    {
+      "names": [
+        "91短视频",
+        "91short"
+      ],
+      "host": "https://91short.tv/"
+    }
+  ],
+  "urls": [
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/51shipin.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91dongman.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91short_video.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91rebao.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91short.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/chengguo.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/diyidm.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huadu.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huangguo.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huangqu.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huangcang.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/lamei.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/lizhi.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/mrds.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/wangguo.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/youzhi_fennen.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/youai.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/omofun.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/qinav.js",
+    "https://raw.githubusercontent.com/EFate/cat-source/main/sources/xanimu.js"
+  ],
+  "sources": [
+    {
+      "key": "cat_51shipin",
+      "name": "51视频网",
+      "type": 3,
+      "file": "sources/51shipin.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/51shipin.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_91dongman",
+      "name": "91动漫",
+      "type": 3,
+      "file": "sources/91dongman.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91dongman.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_91short_video",
+      "name": "91短视频",
+      "type": 3,
+      "file": "sources/91short_video.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91short_video.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_91rebao",
+      "name": "91热爆",
+      "type": 3,
+      "file": "sources/91rebao.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91rebao.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_91short",
+      "name": "91short",
+      "type": 3,
+      "file": "sources/91short.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91short.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_chengguo",
+      "name": "橙果短剧",
+      "type": 3,
+      "file": "sources/chengguo.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/chengguo.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_diyidm",
+      "name": "第一动漫",
+      "type": 3,
+      "file": "sources/diyidm.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/diyidm.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_huadu",
+      "name": "花都动漫",
+      "type": 3,
+      "file": "sources/huadu.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huadu.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_huangguo",
+      "name": "黄果短剧",
+      "type": 3,
+      "file": "sources/huangguo.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huangguo.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_huangqu",
+      "name": "黄区",
+      "type": 3,
+      "file": "sources/huangqu.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huangqu.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_huangcang",
+      "name": "黄色仓库",
+      "type": 3,
+      "file": "sources/huangcang.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huangcang.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_lamei",
+      "name": "辣妹视频",
+      "type": 3,
+      "file": "sources/lamei.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/lamei.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_lizhi",
+      "name": "荔枝短剧",
+      "type": 3,
+      "file": "sources/lizhi.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/lizhi.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_mrds",
+      "name": "每日大赛",
+      "type": 3,
+      "file": "sources/mrds.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/mrds.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_wangguo",
+      "name": "网果短剧",
+      "type": 3,
+      "file": "sources/wangguo.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/wangguo.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_youzhi_fennen",
+      "name": "优质粉嫩鲍",
+      "type": 3,
+      "file": "sources/youzhi_fennen.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/youzhi_fennen.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_youai",
+      "name": "尤爱视频",
+      "type": 3,
+      "file": "sources/youai.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/youai.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_omofun",
+      "name": "OmoFun动漫",
+      "type": 3,
+      "file": "sources/omofun.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/omofun.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_qinav",
+      "name": "Qinav",
+      "type": 3,
+      "file": "sources/qinav.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/qinav.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "cat_xanimu",
+      "name": "xanimu",
+      "type": 3,
+      "file": "sources/xanimu.js",
+      "url": "https://raw.githubusercontent.com/EFate/cat-source/main/sources/xanimu.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    }
+  ],
+  "customSpiders": {
+    "enabled": true,
+    "dir": "",
+    "urls": [
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/51shipin.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91dongman.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91short_video.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91rebao.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/91short.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/chengguo.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/diyidm.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huadu.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huangguo.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huangqu.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/huangcang.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/lamei.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/lizhi.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/mrds.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/wangguo.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/youzhi_fennen.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/youai.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/omofun.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/qinav.js",
+      "https://raw.githubusercontent.com/EFate/cat-source/main/sources/xanimu.js"
+    ],
+    "strict": false,
+    "allowOverride": false,
+    "cacheTtlMs": 5000,
+    "factoryTimeoutMs": 10000,
+    "urlTimeoutMs": 10000
+  }
+}

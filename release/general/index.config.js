@@ -26,7 +26,7 @@ module.exports = __toCommonJS(index_config_exports);
 var index_config_default = {
   "name": "cat-source 常规",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T09:52:42.231Z",
+  "generatedAt": "2026-12-03T10:05:53.910Z",
   "profile": "general",
   "type": 3,
   "video": {

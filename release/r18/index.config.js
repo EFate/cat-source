@@ -26,7 +26,7 @@ module.exports = __toCommonJS(index_config_exports);
 var index_config_default = {
   "name": "cat-source R18",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T09:52:42.020Z",
+  "generatedAt": "2026-12-03T10:05:53.706Z",
   "profile": "r18",
   "type": 3,
   "video": {
@@ -114,19 +114,6 @@ var index_config_default = {
         "name": "91porna",
         "type": 3,
         "api": "/spider/cat_91porna/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_91porny",
-        "name": "91porny",
-        "type": 3,
-        "api": "/spider/cat_91porny/3",
         "searchable": 1,
         "quickSearch": 1,
         "filterable": 1,
@@ -224,19 +211,6 @@ var index_config_default = {
         "contentRating": "r18",
         "genres": [
           "short-drama"
-        ]
-      },
-      {
-        "key": "nodejs_cat_huadu",
-        "name": "花都动漫",
-        "type": 3,
-        "api": "/spider/cat_huadu/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "anime"
         ]
       },
       {
@@ -361,19 +335,6 @@ var index_config_default = {
         "name": "每日大赛",
         "type": 3,
         "api": "/spider/cat_mrds/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_popjav",
-        "name": "Popjav",
-        "type": 3,
-        "api": "/spider/cat_popjav/3",
         "searchable": 1,
         "quickSearch": 1,
         "filterable": 1,
@@ -621,19 +582,6 @@ var index_config_default = {
         ]
       },
       {
-        "key": "nodejs_cat_91porny",
-        "name": "91porny",
-        "type": 3,
-        "api": "/spider/cat_91porny/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
         "key": "nodejs_cat_91rebao",
         "name": "91热爆",
         "type": 3,
@@ -722,19 +670,6 @@ var index_config_default = {
         "contentRating": "r18",
         "genres": [
           "short-drama"
-        ]
-      },
-      {
-        "key": "nodejs_cat_huadu",
-        "name": "花都动漫",
-        "type": 3,
-        "api": "/spider/cat_huadu/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "anime"
         ]
       },
       {
@@ -859,19 +794,6 @@ var index_config_default = {
         "name": "每日大赛",
         "type": 3,
         "api": "/spider/cat_mrds/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_popjav",
-        "name": "Popjav",
-        "type": 3,
-        "api": "/spider/cat_popjav/3",
         "searchable": 1,
         "quickSearch": 1,
         "filterable": 1,

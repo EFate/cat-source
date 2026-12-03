@@ -1,7 +1,7 @@
 {
   "name": "cat-source 动漫",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T09:52:42.502Z",
+  "generatedAt": "2026-12-03T10:05:54.169Z",
   "profile": "anime",
   "profileLabel": "动漫",
   "description": "一般向动漫订阅源",
@@ -16,8 +16,8 @@
     "config": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.config.js.md5"
   },
   "md5": {
-    "index.js": "38b4fd7d98231f03963886cdbad07c3a",
-    "index.config.js": "03c126e2c351624c753f504d3ce94b66"
+    "index.js": "8c3c063fa234a8eda12f4c4ae8153f75",
+    "index.config.js": "736eac31f51d6874f583c25a5605a294"
   },
   "sites": [
     {

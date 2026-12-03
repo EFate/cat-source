@@ -287,7 +287,7 @@ function pickImageNode($, node, pageUrl) {
 
 function isLikelyCoverImage(value) {
   if (!value || /^data:/i.test(value) || /\.svg(?:[?#]|$)/i.test(value) || /%3csvg|%3Csvg|<svg|R0lGOD|base64,/i.test(value)) return false;
-  return !/(?:placeholder|loading|default|blank|px\.gif|transparent|spacer|avatar|logo|favicon|emoji|flag|icon|button|sprite|social-|schema\.org|shortcut|figma|\/shared\/|\/themes?\/|\/static\/|\/assets\/|\/comments?\/)/i.test(value);
+  return !/(?:placeholder|loading|default|blank|px\.gif|transparent|spacer|avatar|logo|favicon|emoji|flag|icon|button|sprite|social-default|schema\.org|shortcut|figma|\/shared\/|\/themes?\/|\/assets\/|\/comments?\/)/i.test(value);
 }
 
 function coverScore(value) {

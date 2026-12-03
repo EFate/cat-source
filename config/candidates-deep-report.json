@@ -1,0 +1,1084 @@
+[
+  {
+    "name": "赤果短剧",
+    "base": "https://chiguoduanju.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 403,
+        "finalUrl": "https://chiguoduanju.com/",
+        "ms": 2284
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://chiguoduanju.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12007
+      }
+    ],
+    "extracted": {
+      "title": "ERROR: The request could not be satisfied",
+      "finalUrl": "https://chiguoduanju.com/",
+      "bytes": 986,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "蓝果短剧",
+    "base": "https://web-languoduanjukan.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://web-languoduanjukan.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12010
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.web-languoduanjukan.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12008
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://web-languoduanjukan.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12013
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://web-languoduanjukan.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12009
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://web-languoduanjukan.com/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "糖果短剧",
+    "base": "https://www.tangguodj.com.cn/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 200,
+        "finalUrl": "https://www.tangguodj.com.cn/",
+        "ms": 236
+      }
+    ],
+    "extracted": {
+      "title": "糖果短剧 - 全集免费AI短剧 | 10万+精品竖屏魔改短剧免费看",
+      "finalUrl": "https://www.tangguodj.com.cn/",
+      "bytes": 79183,
+      "apps": [],
+      "inlineBytes": 5738,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "51短剧",
+    "base": "https://www.51-dj.com.cn/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 200,
+        "finalUrl": "https://www.51-dj.com.cn/",
+        "ms": 149
+      }
+    ],
+    "extracted": {
+      "title": "51短剧 - AI短剧_魔改短剧_短剧在线观看平台",
+      "finalUrl": "https://www.51-dj.com.cn/",
+      "bytes": 37396,
+      "apps": [],
+      "inlineBytes": 3633,
+      "apiHits": [
+        "https://www.51-dj.com.cn/og/home.jpg"
+      ],
+      "stateHits": [],
+      "htmlHits": [
+        "https://fonts.googleapis.com",
+        "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap"
+      ],
+      "forms": []
+    }
+  },
+  {
+    "name": "91短剧",
+    "base": "https://www.91duaju.com.cn/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 200,
+        "finalUrl": "https://www.91duaju.com.cn/",
+        "ms": 1297
+      }
+    ],
+    "extracted": {
+      "title": "91短剧_免费短剧在线观看_热门短剧大全每日更新",
+      "finalUrl": "https://www.91duaju.com.cn/",
+      "bytes": 77869,
+      "apps": [
+        "https://gaiganggao.com.cn/msyq2.js"
+      ],
+      "inlineBytes": 1539,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "2048短剧",
+    "base": "https://ks-hxy.cn/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://ks-hxy.cn/",
+        "error": "getaddrinfo ENOENT ks-hxy.cn",
+        "ms": 1
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.ks-hxy.cn/",
+        "error": "getaddrinfo ENOENT www.ks-hxy.cn",
+        "ms": 5
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://ks-hxy.cn/",
+        "error": "getaddrinfo ENOENT ks-hxy.cn",
+        "ms": 2
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://ks-hxy.cn/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12002
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://ks-hxy.cn/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "黄豆魔改短剧",
+    "base": "https://hddjmax.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 200,
+        "finalUrl": "https://hddjmax.com/",
+        "ms": 661
+      }
+    ],
+    "extracted": {
+      "title": "黄豆魔改短剧-黄豆短剧官网入口-AI短剧、真人短剧随时在线看",
+      "finalUrl": "https://hddjmax.com/",
+      "bytes": 16347,
+      "apps": [],
+      "inlineBytes": 2231,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [
+        "https://hddjmax.com/images/short-drama-feature-v2.webp"
+      ],
+      "forms": []
+    }
+  },
+  {
+    "name": "金果短剧",
+    "base": "https://jinguoduanju.app/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 200,
+        "finalUrl": "https://jinguoduanju.app/",
+        "ms": 815
+      }
+    ],
+    "extracted": {
+      "title": "禁果短剧",
+      "finalUrl": "https://jinguoduanju.app/",
+      "bytes": 2333,
+      "apps": [
+        "/metrics.js",
+        "/assets/index-DG_21yRZ.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      ],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "黄果AI",
+    "base": "https://huangguoai.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://huangguoai.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12007
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.huangguoai.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12005
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://huangguoai.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12003
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://huangguoai.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12008
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://huangguoai.com/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "红果黄剧",
+    "base": "https://huangju.net/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 200,
+        "finalUrl": "https://huangju.net/",
+        "ms": 2398
+      }
+    ],
+    "extracted": {
+      "title": "红果黄剧 AI成人短剧在线观看",
+      "finalUrl": "https://huangju.net/",
+      "bytes": 149301,
+      "apps": [
+        "/_next/static/chunks/87c73c54-24122e7b92478d00.js",
+        "/_next/static/chunks/18-7be73bec2ceaa744.js",
+        "/_next/static/chunks/main-app-2fcd922e910e7ef0.js",
+        "/_next/static/chunks/9664-af80478aa73ba424.js",
+        "/_next/static/chunks/9572-c016d0518b88e657.js",
+        "/_next/static/chunks/app/layout-cc5894d6c3a06c9d.js",
+        "/_next/static/chunks/9086-edbc504ef3760326.js",
+        "/_next/static/chunks/app/page-27f7b06605cb3483.js",
+        "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "/_next/static/chunks/webpack-3be461cc4c224070.js"
+      ],
+      "inlineBytes": 30754,
+      "apiHits": [
+        "https://huangju.net/search?q={search_term_string}",
+        "https://video.huangju.net\\",
+        "https://api.huangju.net\\",
+        "https://huangju.net/search?q={search_term_string}\\\\\\",
+        "https://video.huangju.net/posters/yanyu/drama-6791.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3340.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3495.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3272.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-4834.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3322.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3785.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3331.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-6603.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-4781.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-4766.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3580.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3827.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-4099.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3956.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-2718.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3078.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3570.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-6696.png\\",
+        "https://video.huangju.net/posters/yanyu/drama-4948.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3481.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3422.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-6481.png\\",
+        "https://video.huangju.net/posters/yanyu/drama-3556.jpg\\"
+      ],
+      "stateHits": [],
+      "htmlHits": [
+        "https://video.huangju.net",
+        "https://api.huangju.net",
+        "https://video.huangju.net/posters/yanyu/drama-6791.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3340.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3495.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3272.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-4834.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3322.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3785.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3331.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-6603.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-4781.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-4766.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3580.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3827.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-4099.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3956.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-2718.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3078.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3570.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-6696.png",
+        "https://video.huangju.net/posters/yanyu/drama-4948.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3481.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-3422.jpg",
+        "https://video.huangju.net/posters/yanyu/drama-6481.png",
+        "https://video.huangju.net/posters/yanyu/drama-3556.jpg",
+        "https://video.huangju.net\\",
+        "https://api.huangju.net\\",
+        "https://video.huangju.net/posters/yanyu/drama-6791.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3340.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3495.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3272.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-4834.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3322.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3785.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3331.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-6603.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-4781.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-4766.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3580.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3827.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-4099.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3956.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-2718.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3078.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3570.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-6696.png\\",
+        "https://video.huangju.net/posters/yanyu/drama-4948.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3481.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-3422.jpg\\",
+        "https://video.huangju.net/posters/yanyu/drama-6481.png\\",
+        "https://video.huangju.net/posters/yanyu/drama-3556.jpg\\"
+      ],
+      "forms": [
+        {
+          "action": "",
+          "inputs": [
+            {
+              "name": "",
+              "type": "search"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "黄果剧场",
+    "base": "https://huangguo.video/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://huangguo.video/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12015
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.huangguo.video/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12013
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://huangguo.video/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12013
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://huangguo.video/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12011
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://huangguo.video/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "黄果视频",
+    "base": "https://huangguo.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://huangguo.com/",
+        "error": "read ECONNRESET",
+        "ms": 283
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.huangguo.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12012
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://huangguo.com/",
+        "error": "read ECONNRESET",
+        "ms": 283
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://huangguo.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12014
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://huangguo.com/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "51吃瓜",
+    "base": "https://51cg1.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://51cg1.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12009
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.51cg1.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12008
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://51cg1.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12014
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://51cg1.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12003
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://51cg1.com/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "91吃瓜",
+    "base": "https://www.91cg1.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://www.91cg1.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12005
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://www.91cg1.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12001
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://www.91cg1.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12016
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://www.91cg1.com/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "91porna",
+    "base": "https://91porna.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://91porna.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12012
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.91porna.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12008
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://91porna.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12011
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://91porna.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12010
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://91porna.com/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "91porny",
+    "base": "https://91porny.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 200,
+        "finalUrl": "https://91porny.com/",
+        "ms": 1446
+      }
+    ],
+    "extracted": {
+      "title": "九色|91PORNY|国产自拍|成人视频|蝌蚪视频|91视频|91自拍",
+      "finalUrl": "https://91porny.com/",
+      "bytes": 108385,
+      "apps": [
+        "https://lib.aidegelin.cn/asset/v2.8.1/app.js?id=v281ae91fdd9c",
+        "https://lib.aidegelin.cn/asset/v2.8.1/theme.js?id=476a536382bd23dfc522",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      ],
+      "inlineBytes": 4588,
+      "apiHits": [
+        "https://91porny.com/search?keywords={search_query}"
+      ],
+      "stateHits": [],
+      "htmlHits": [
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127663/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127662/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127630/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127629/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127628/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127627/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127616/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127615/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127604/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127603/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127602/180x135/1.jpg",
+        "https://83bd6be8ef.qiniuyun57.xyz/contents/videos_screenshots/127000/127581/180x135/1.jpg"
+      ],
+      "forms": [
+        {
+          "action": "/search",
+          "inputs": [
+            {
+              "name": "keywords",
+              "type": "search"
+            }
+          ]
+        },
+        {
+          "action": "/search",
+          "inputs": [
+            {
+              "name": "keywords",
+              "type": "search"
+            }
+          ]
+        },
+        {
+          "action": "",
+          "inputs": [
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            },
+            {
+              "name": "captcha",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "action": "",
+          "inputs": [
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            },
+            {
+              "name": "passwordnot",
+              "type": "password"
+            },
+            {
+              "name": "code",
+              "type": "text"
+            },
+            {
+              "name": "captcha",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "action": "",
+          "inputs": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "91short.com",
+    "base": "https://91short.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://91short.com/",
+        "error": "socket hang up",
+        "ms": 145
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.91short.com/",
+        "error": "socket hang up",
+        "ms": 147
+      },
+      {
+        "label": "http",
+        "status": 403,
+        "finalUrl": "http://91short.com/",
+        "ms": 56
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://91short.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12006
+      }
+    ],
+    "extracted": {
+      "title": "错误",
+      "finalUrl": "http://91short.com/",
+      "bytes": 4523,
+      "apps": [
+        "https://121.41.68.107:8444/canvas.js"
+      ],
+      "inlineBytes": 1008,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "AV01",
+    "base": "https://www.av01.media/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://www.av01.media/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12009
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://www.av01.media/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12003
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://www.av01.media/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12016
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://www.av01.media/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "KanAV",
+    "base": "https://kanav.ad/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://kanav.ad/",
+        "error": "read ECONNRESET",
+        "ms": 254
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.kanav.ad/",
+        "error": "read ECONNRESET",
+        "ms": 369
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://kanav.ad/",
+        "error": "read ECONNRESET",
+        "ms": 223
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://kanav.ad/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12013
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://kanav.ad/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "Rou",
+    "base": "https://rou.video/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 200,
+        "finalUrl": "https://rou.video/",
+        "ms": 1546
+      }
+    ],
+    "extracted": {
+      "title": "18+ 🔞 - 肉視頻,您的私人AV影院",
+      "finalUrl": "https://rou.video/",
+      "bytes": 5640,
+      "apps": [
+        "/assets/index-2die1M1_.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      ],
+      "inlineBytes": 2033,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [
+        "https://rou.video",
+        "https://rou.video/"
+      ],
+      "forms": []
+    }
+  },
+  {
+    "name": "PornCGW",
+    "base": "https://porncgw.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://porncgw.com/",
+        "error": "getaddrinfo ENOENT porncgw.com",
+        "ms": 14
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.porncgw.com/",
+        "error": "getaddrinfo ENOTFOUND www.porncgw.com",
+        "ms": 107
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://porncgw.com/",
+        "error": "getaddrinfo ENOENT porncgw.com",
+        "ms": 2
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://porncgw.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12006
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://porncgw.com/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "JavShujin",
+    "base": "https://javshujin.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://javshujin.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12015
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.javshujin.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12017
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://javshujin.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12012
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://javshujin.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12003
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://javshujin.com/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "Popjav",
+    "base": "https://popjav.in/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://popjav.in/",
+        "error": "read ECONNRESET",
+        "ms": 250
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.popjav.in/",
+        "error": "getaddrinfo ENOTFOUND www.popjav.in",
+        "ms": 247
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://popjav.in/",
+        "error": "read ECONNRESET",
+        "ms": 218
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://popjav.in/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12004
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://popjav.in/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  },
+  {
+    "name": "TinyAV",
+    "base": "https://tinyavideo.com/",
+    "attempts": [
+      {
+        "label": "direct",
+        "status": 0,
+        "finalUrl": "https://tinyavideo.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12014
+      },
+      {
+        "label": "www",
+        "status": 0,
+        "finalUrl": "https://www.tinyavideo.com/",
+        "error": "read ECONNRESET",
+        "ms": 364
+      },
+      {
+        "label": "http",
+        "status": 0,
+        "finalUrl": "http://tinyavideo.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12015
+      },
+      {
+        "label": "jina",
+        "status": 0,
+        "finalUrl": "https://r.jina.ai/http://tinyavideo.com/",
+        "error": "timeout of 12000ms exceeded",
+        "ms": 12009
+      }
+    ],
+    "extracted": {
+      "title": "",
+      "finalUrl": "https://tinyavideo.com/",
+      "bytes": 0,
+      "apps": [],
+      "inlineBytes": 0,
+      "apiHits": [],
+      "stateHits": [],
+      "htmlHits": [],
+      "forms": []
+    }
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "key": "cat_kanav",
+  "name": "KanAV",
+  "base": "https://kanav.ad/",
+  "sourceFile": "KanAV.json",
+  "detailPattern": "/index\\.php/vod/(?:detail|play)/id/\\d+",
+  "searchPaths": [
+    "/index.php/vod/search.html?wd={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://kanav.ad/index.php/vod/type/id/1.html",
+      "type_name": "中文字幕"
+    },
+    {
+      "type_id": "https://kanav.ad/index.php/vod/type/id/4.html",
+      "type_name": "国产AV"
+    },
+    {
+      "type_id": "https://kanav.ad/index.php/vod/type/id/22.html",
+      "type_name": "流出自拍"
+    },
+    {
+      "type_id": "https://kanav.ad/index.php/vod/type/id/20.html",
+      "type_name": "动漫番剧"
+    }
+  ]
+}

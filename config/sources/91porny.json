@@ -1,0 +1,19 @@
+{
+  "key": "cat_91porny",
+  "name": "91porny",
+  "base": "https://91porny.com/",
+  "sourceFile": "91porny.json",
+  "detailPattern": "/(?:video/(?:view|viewhd)|videos/view|vod/view)/[^/?#]+",
+  "searchPaths": [
+    "/search?keywords={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://91porny.com/",
+      "type_name": "最新"
+    }
+  ]
+}

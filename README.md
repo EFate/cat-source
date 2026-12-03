@@ -7,10 +7,10 @@ CatPawOpen / 猫源兼容的综合视频订阅仓库。
 只导入这一条链接即可：
 
 ```text
-https://raw.githubusercontent.com/EFate/cat-source/main/subscription.json
+https://raw.githubusercontent.com/EFate/cat-source/main/subscription.json?v=1.0.1
 ```
 
-`subscription.json` 是一个聚合订阅文件，内部包含：
+当前订阅版本：`1.0.1`。`subscription.json` 是一个聚合订阅文件，内部包含：
 
 - `customSpiders.enabled: true`
 - `customSpiders.urls`：20 个真实 JS 源地址

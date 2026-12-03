@@ -18,6 +18,7 @@ const configs = fs
   .readdirSync(configDir)
   .filter((name) => name.endsWith('.json'))
   .sort((left, right) => left.localeCompare(right));
+const expectedOutputs = new Set(configs.map((name) => `${path.basename(name, '.json')}.js`));
 
 if (configs.length === 0) {
   console.error(`No site configs found in ${configDir}`);
@@ -41,13 +42,24 @@ for (const configFile of configs) {
   }
 }
 
+const existingOutputs = fs.existsSync(sourceDir)
+  ? fs.readdirSync(sourceDir).filter((name) => name.endsWith('.js'))
+  : [];
+const staleOutputs = existingOutputs.filter((name) => !expectedOutputs.has(name));
+
+if (!check) {
+  for (const name of staleOutputs) {
+    fs.unlinkSync(path.join(sourceDir, name));
+  }
+}
+
 if (check) {
-  if (changed > 0) {
-    console.error(`Generated source files are out of date: ${changed}`);
+  if (changed > 0 || staleOutputs.length > 0) {
+    console.error(`Generated source files are out of date: changed=${changed}, stale=${staleOutputs.length}`);
     process.exitCode = 1;
   } else {
     console.log(`Source files are up to date: ${configs.length}`);
   }
 } else {
-  console.log(`Generated ${configs.length} source file(s), changed ${changed}`);
+  console.log(`Generated ${configs.length} source file(s), changed ${changed}, pruned ${staleOutputs.length}`);
 }

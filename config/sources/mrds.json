@@ -7,5 +7,12 @@
   "searchPaths": [
     "/?s={wd}",
     "/search/{wd}/"
-  ]
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "video"
+  ],
+  "coverFromDetail": true,
+  "coverLimit": 12,
+  "coverConcurrency": 5
 }

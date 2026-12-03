@@ -8,5 +8,12 @@
     "/search/{wd}.html",
     "/search/{wd}/",
     "/?s={wd}"
-  ]
+  ],
+  "contentRating": "general",
+  "genres": [
+    "anime"
+  ],
+  "coverFromDetail": true,
+  "coverLimit": 24,
+  "coverConcurrency": 5
 }

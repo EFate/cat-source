@@ -1,0 +1,242 @@
+{
+  "reportType": "release-profile-validation",
+  "generatedAt": "2026-12-03T09:17:40.822Z",
+  "scope": [
+    "release/catpaw",
+    "release/r18",
+    "release/general",
+    "release/anime"
+  ],
+  "overallStatus": "passed",
+  "profiles": {
+    "all": {
+      "directory": "release/catpaw",
+      "status": "passed",
+      "manifest": {
+        "path": "release/catpaw/manifest.json",
+        "profile": "all",
+        "expectedProfile": "all",
+        "count": 39,
+        "siteCount": 39
+      },
+      "config": {
+        "path": "release/catpaw/index.config.js",
+        "profile": "all",
+        "siteCount": 39,
+        "manifestApiCoverage": {
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "files": {
+        "index.js": {
+          "path": "release/catpaw/index.js",
+          "actualMd5": "971fcf97c3ffcdabeb819499f26fd833",
+          "manifestMd5": "971fcf97c3ffcdabeb819499f26fd833",
+          "sidecarMd5": "971fcf97c3ffcdabeb819499f26fd833",
+          "manifestMatchesActual": true,
+          "sidecarMatchesActual": true,
+          "sidecarMatchesManifest": true
+        },
+        "index.config.js": {
+          "path": "release/catpaw/index.config.js",
+          "actualMd5": "9a7d9c717f24c2852a328f52b0838eb9",
+          "manifestMd5": "9a7d9c717f24c2852a328f52b0838eb9",
+          "sidecarMd5": "9a7d9c717f24c2852a328f52b0838eb9",
+          "manifestMatchesActual": true,
+          "sidecarMatchesActual": true,
+          "sidecarMatchesManifest": true
+        }
+      },
+      "profileIntegrity": {
+        "invalidSites": [],
+        "missingFromBundle": [],
+        "unexpectedInBundle": []
+      }
+    },
+    "r18": {
+      "directory": "release/r18",
+      "status": "passed",
+      "manifest": {
+        "path": "release/r18/manifest.json",
+        "profile": "r18",
+        "expectedProfile": "r18",
+        "count": 38,
+        "siteCount": 38
+      },
+      "config": {
+        "path": "release/r18/index.config.js",
+        "profile": "r18",
+        "siteCount": 38,
+        "manifestApiCoverage": {
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "files": {
+        "index.js": {
+          "path": "release/r18/index.js",
+          "actualMd5": "4f0a47d5d26af0fd72c5b93c787eaa57",
+          "manifestMd5": "4f0a47d5d26af0fd72c5b93c787eaa57",
+          "sidecarMd5": "4f0a47d5d26af0fd72c5b93c787eaa57",
+          "manifestMatchesActual": true,
+          "sidecarMatchesActual": true,
+          "sidecarMatchesManifest": true
+        },
+        "index.config.js": {
+          "path": "release/r18/index.config.js",
+          "actualMd5": "8c1838adc3f98281fb69a3d174037ad7",
+          "manifestMd5": "8c1838adc3f98281fb69a3d174037ad7",
+          "sidecarMd5": "8c1838adc3f98281fb69a3d174037ad7",
+          "manifestMatchesActual": true,
+          "sidecarMatchesActual": true,
+          "sidecarMatchesManifest": true
+        }
+      },
+      "profileIntegrity": {
+        "invalidSites": [],
+        "missingFromBundle": [],
+        "unexpectedInBundle": []
+      }
+    },
+    "general": {
+      "directory": "release/general",
+      "status": "passed",
+      "manifest": {
+        "path": "release/general/manifest.json",
+        "profile": "general",
+        "expectedProfile": "general",
+        "count": 1,
+        "siteCount": 1
+      },
+      "config": {
+        "path": "release/general/index.config.js",
+        "profile": "general",
+        "siteCount": 1,
+        "manifestApiCoverage": {
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "files": {
+        "index.js": {
+          "path": "release/general/index.js",
+          "actualMd5": "b73dca7aec87992d00b00d6c95a3d623",
+          "manifestMd5": "b73dca7aec87992d00b00d6c95a3d623",
+          "sidecarMd5": "b73dca7aec87992d00b00d6c95a3d623",
+          "manifestMatchesActual": true,
+          "sidecarMatchesActual": true,
+          "sidecarMatchesManifest": true
+        },
+        "index.config.js": {
+          "path": "release/general/index.config.js",
+          "actualMd5": "3aaba46f853ab26b474546560b108317",
+          "manifestMd5": "3aaba46f853ab26b474546560b108317",
+          "sidecarMd5": "3aaba46f853ab26b474546560b108317",
+          "manifestMatchesActual": true,
+          "sidecarMatchesActual": true,
+          "sidecarMatchesManifest": true
+        }
+      },
+      "profileIntegrity": {
+        "invalidSites": [],
+        "missingFromBundle": [],
+        "unexpectedInBundle": []
+      }
+    },
+    "anime": {
+      "directory": "release/anime",
+      "status": "passed",
+      "manifest": {
+        "path": "release/anime/manifest.json",
+        "profile": "anime",
+        "expectedProfile": "anime",
+        "count": 1,
+        "siteCount": 1
+      },
+      "config": {
+        "path": "release/anime/index.config.js",
+        "profile": "anime",
+        "siteCount": 1,
+        "manifestApiCoverage": {
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "files": {
+        "index.js": {
+          "path": "release/anime/index.js",
+          "actualMd5": "b73dca7aec87992d00b00d6c95a3d623",
+          "manifestMd5": "b73dca7aec87992d00b00d6c95a3d623",
+          "sidecarMd5": "b73dca7aec87992d00b00d6c95a3d623",
+          "manifestMatchesActual": true,
+          "sidecarMatchesActual": true,
+          "sidecarMatchesManifest": true
+        },
+        "index.config.js": {
+          "path": "release/anime/index.config.js",
+          "actualMd5": "b834d18f5d15990f4a5c56fb5d597cba",
+          "manifestMd5": "b834d18f5d15990f4a5c56fb5d597cba",
+          "sidecarMd5": "b834d18f5d15990f4a5c56fb5d597cba",
+          "manifestMatchesActual": true,
+          "sidecarMatchesActual": true,
+          "sidecarMatchesManifest": true
+        }
+      },
+      "profileIntegrity": {
+        "invalidSites": [],
+        "missingFromBundle": [],
+        "unexpectedInBundle": []
+      }
+    }
+  },
+  "aggregateChecks": {
+    "r18PlusGeneralCountEqualsAll": {
+      "passed": true,
+      "r18": 38,
+      "general": 1,
+      "all": 39
+    },
+    "r18AndGeneralPartitionAll": {
+      "passed": true,
+      "missingFromAll": [],
+      "extraOutsideAll": [],
+      "overlap": []
+    },
+    "animeSubsetOfGeneral": {
+      "passed": true,
+      "animeCount": 1,
+      "generalCount": 1,
+      "missingFromGeneral": []
+    }
+  },
+  "summary": {
+    "profileCount": 4,
+    "passedProfiles": 4,
+    "failedProfiles": 0,
+    "failedProfilesList": [],
+    "checkedArtifacts": [
+      "release/catpaw/manifest.json",
+      "release/catpaw/index.js",
+      "release/catpaw/index.js.md5",
+      "release/catpaw/index.config.js",
+      "release/catpaw/index.config.js.md5",
+      "release/r18/manifest.json",
+      "release/r18/index.js",
+      "release/r18/index.js.md5",
+      "release/r18/index.config.js",
+      "release/r18/index.config.js.md5",
+      "release/general/manifest.json",
+      "release/general/index.js",
+      "release/general/index.js.md5",
+      "release/general/index.config.js",
+      "release/general/index.config.js.md5",
+      "release/anime/manifest.json",
+      "release/anime/index.js",
+      "release/anime/index.js.md5",
+      "release/anime/index.config.js",
+      "release/anime/index.config.js.md5"
+    ],
+    "note": "只读校验发布产物，未修改构建产物。"
+  }
+}

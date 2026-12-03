@@ -1,0 +1,32 @@
+{
+  "name": "cat-source subscriptions",
+  "version": "1.2.0",
+  "generatedAt": "2026-12-03T09:52:42.648Z",
+  "defaultProfile": "all",
+  "profiles": {
+    "r18": {
+      "dir": "r18",
+      "count": 38,
+      "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.js.md5",
+      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.config.js.md5"
+    },
+    "general": {
+      "dir": "general",
+      "count": 1,
+      "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.js.md5",
+      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.config.js.md5"
+    },
+    "anime": {
+      "dir": "anime",
+      "count": 1,
+      "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.js.md5",
+      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.config.js.md5"
+    },
+    "all": {
+      "dir": "catpaw",
+      "count": 39,
+      "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.js.md5",
+      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.config.js.md5"
+    }
+  }
+}

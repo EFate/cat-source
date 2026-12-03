@@ -1,0 +1,40 @@
+{
+  "name": "cat-source 动漫",
+  "version": "1.2.0",
+  "generatedAt": "2026-12-03T09:52:42.502Z",
+  "profile": "anime",
+  "profileLabel": "动漫",
+  "description": "一般向动漫订阅源",
+  "type": 3,
+  "count": 1,
+  "independentSiteCount": 1,
+  "duplicateSites": [],
+  "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.js.md5",
+  "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.config.js.md5",
+  "entrypoints": {
+    "runtime": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.js.md5",
+    "config": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.config.js.md5"
+  },
+  "md5": {
+    "index.js": "38b4fd7d98231f03963886cdbad07c3a",
+    "index.config.js": "03c126e2c351624c753f504d3ce94b66"
+  },
+  "sites": [
+    {
+      "key": "cat_omofun",
+      "name": "OmoFun动漫",
+      "type": 3,
+      "host": "https://www.omofuns.com/",
+      "contentRating": "general",
+      "genres": [
+        "anime"
+      ],
+      "sourceFile": "OmoFun动漫-视频源.json",
+      "file": "sources/omofun.js",
+      "api": "/spider/cat_omofun/3",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    }
+  ]
+}

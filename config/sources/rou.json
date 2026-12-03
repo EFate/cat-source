@@ -18,5 +18,9 @@
       "type_id": "https://rou.video/home",
       "type_name": "首页"
     }
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "video"
   ]
 }

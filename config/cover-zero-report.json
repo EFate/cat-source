@@ -1,0 +1,3599 @@
+{
+  "generatedAt": "2026-12-03T09:25:44.589Z",
+  "mode": "strict-cover-audit",
+  "scope": {
+    "sourceDirectory": "config/sources",
+    "enabledSources": 39,
+    "sampledSources": 39,
+    "categoryLimit": 2,
+    "concurrency": 10,
+    "timeoutMs": 20000,
+    "definition": "sampleCount：在不启用封面过滤时，由当前候选解析器得到的首页/分类列表项数；retainedCount：当前严格封面模式保留的真实封面项数。页面网络失败和无候选不计入封面提取问题。"
+  },
+  "summary": {
+    "coverExtractionEmpty": 4,
+    "coverExtractionReduced": 3,
+    "noiseOnlyDrops": 3,
+    "noSamples": 7,
+    "networkErrors": 7,
+    "healthy": 15
+  },
+  "sources": [
+    {
+      "configFile": "51cg.json",
+      "key": "cat_51cg",
+      "name": "51吃瓜",
+      "base": "https://51cg1.com/",
+      "enabled": true,
+      "status": "network-error",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "先补 proxy/headers/timeout 并确认目标可达，再复测首页和分类；本次不计入封面提取失败。"
+      ],
+      "errors": [
+        "home: /home timeout after 25000ms"
+      ],
+      "suspectedCause": "首页请求超时或失败，未获得候选页面；不能归因于封面选择器。"
+    },
+    {
+      "configFile": "51shipin.json",
+      "key": "cat_51shipin",
+      "name": "51视频网",
+      "base": "https://d2jj9xdphpyf9i.cloudfront.net/",
+      "enabled": true,
+      "status": "empty-cover",
+      "homepage": {
+        "sampleCount": 29,
+        "retainedCount": 0,
+        "droppedCount": 29,
+        "retentionRate": 0,
+        "missingSamples": [
+          {
+            "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204547/",
+            "vod_name": "吃瓜爆料姐 • 2026 年 11 月 28 日 • 今日推荐, 吃瓜爆料 杭州DCO男模毛琦峰被富婆88万捧上位，聊骚败露后跪地自扇耳光求原谅 热搜 HOT",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 1,
+              "images": [
+                {
+                  "src": "",
+                  "dataSrc": "",
+                  "dataOriginal": "",
+                  "dataLazySrc": "",
+                  "srcset": "",
+                  "dataSrcset": "",
+                  "className": "blog-background"
+                }
+              ],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204243/",
+            "vod_name": "瓜果 • 2026 年 11 月 24 日 • 今日推荐, 吃瓜爆料 重庆艺术职业学院许知秋 聊天记录曝光当天见面就给口 清纯人设下骚穴自摸浪叫！ 热搜 HOT",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 1,
+              "images": [
+                {
+                  "src": "",
+                  "dataSrc": "",
+                  "dataOriginal": "",
+                  "dataLazySrc": "",
+                  "srcset": "",
+                  "dataSrcset": "",
+                  "className": "blog-background"
+                }
+              ],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204704/",
+            "vod_name": "瓜果 • 2026 年 12 月 03 日 • 今日推荐, 网红黑料 ST站巨乳坦克HinaLovely 药店上班的眼镜少妇大秀直播 药店自慰高潮到捂嘴抽搐",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 1,
+              "images": [
+                {
+                  "src": "",
+                  "dataSrc": "",
+                  "dataOriginal": "",
+                  "dataLazySrc": "",
+                  "srcset": "",
+                  "dataSrcset": "",
+                  "className": "blog-background"
+                }
+              ],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204701/",
+            "vod_name": "瓜果 • 2026 年 12 月 03 日 • 今日推荐, 网红黑料 推特墨西哥欧美博主 Tylerx0xCOS英雄阿狸 口交骑乘爆操 伸舌颜射满脸都是精液！",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 1,
+              "images": [
+                {
+                  "src": "",
+                  "dataSrc": "",
+                  "dataOriginal": "",
+                  "dataLazySrc": "",
+                  "srcset": "",
+                  "dataSrcset": "",
+                  "className": "blog-background"
+                }
+              ],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204722/",
+            "vod_name": "小瓜弟 • 2026 年 12 月 03 日 • 今日推荐, 看片娱乐 朋友的粘人精妹妹小痛仰 学会了色色缠着要玩 双马尾白裤袜开裆 操到全是白浆中出！",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 1,
+              "images": [
+                {
+                  "src": "",
+                  "dataSrc": "",
+                  "dataOriginal": "",
+                  "dataLazySrc": "",
+                  "srcset": "",
+                  "dataSrcset": "",
+                  "className": "blog-background"
+                }
+              ],
+              "backgroundNodes": 0
+            }
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "https://d2jj9xdphpyf9i.cloudfront.net/category/wpcz/",
+          "name": "今日推荐",
+          "sampleCount": 27,
+          "retainedCount": 0,
+          "droppedCount": 27,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204409/",
+              "vod_name": "51sptv • 2026 年 11 月 26 日 • 今日推荐, 撸片精品 极品尤物 洁妮 身穿情趣蕾丝高跟 沙发摸穴床上后入 完美身材被肆意玩弄！",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204704/",
+              "vod_name": "瓜果 • 2026 年 12 月 03 日 • 今日推荐, 网红黑料 ST站巨乳坦克HinaLovely 药店上班的眼镜少妇大秀直播 药店自慰高潮到捂嘴抽搐",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204701/",
+              "vod_name": "瓜果 • 2026 年 12 月 03 日 • 今日推荐, 网红黑料 推特墨西哥欧美博主 Tylerx0xCOS英雄阿狸 口交骑乘爆操 伸舌颜射满脸都是精液！",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204722/",
+              "vod_name": "小瓜弟 • 2026 年 12 月 03 日 • 今日推荐, 看片娱乐 朋友的粘人精妹妹小痛仰 学会了色色缠着要玩 双马尾白裤袜开裆 操到全是白浆中出！",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204721/",
+              "vod_name": "小瓜弟 • 2026 年 12 月 03 日 • 今日推荐, 网红黑料 可爱甜系洛丽塔铃木美咲 白丝夹着撸红高跟摆旁边 吊钟乳胸推夹到射 淫语没停过！",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://d2jj9xdphpyf9i.cloudfront.net/category/lpjp/",
+          "name": "撸片精品",
+          "sampleCount": 30,
+          "retainedCount": 0,
+          "droppedCount": 30,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204755/",
+              "vod_name": "51探长 • 2026 年 12 月 02 日 • 今日推荐, 撸片精品 高颜值长发御姐白发箍深夜被炮友按在车后备箱无套猛操到内射 淫水直流彻底沦为肉便器",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204746/",
+              "vod_name": "51探长 • 2026 年 12 月 02 日 • 今日推荐, 撸片精品 高颜值漏奶女仆制服保姆趁女主人不在家主动帮男主按摩 口交后入中出射满全身",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204776/",
+              "vod_name": "瓜果 • 2026 年 12 月 02 日 • 今日推荐, 撸片精品 无码一本道 今田美玲最新作品 深喉吞到喉底 多姿势爆插蜜穴 无套内射蜜穴 逼口挂满浓精！",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204493/",
+              "vod_name": "呱呱 • 2026 年 11 月 28 日 • 今日推荐, 撸片精品 推特原创情侣性爱大神 小羊爱吃草 最新视频 紫色旗袍黑丝开档 抓腰狂草喷水注精",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://d2jj9xdphpyf9i.cloudfront.net/archives/204397/",
+              "vod_name": "瓜果 • 2026 年 11 月 27 日 • 今日推荐, 撸片精品 推特新晋良家约炮大神17度 巨乳蜜桃臀 后入爆插嫩穴 高潮肥臀狂抖",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 1,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "blog-background"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "uniqueSamples": 68,
+      "uniqueRetained": 0,
+      "uniqueDropped": 68,
+      "retentionRate": 0,
+      "suspectedSelectors": [
+        "img.blog-background[z-image-loader-url]",
+        "article meta[itemprop=\"thumbnailUrl\"]",
+        "img[z-image-loader-url]"
+      ],
+      "fixSuggestions": [
+        "在 pickImageNode 增加 z-image-loader-url 属性读取，并允许以 article meta[itemprop=\"thumbnailUrl\"] 作为列表项 fallback。",
+        "只使用该条目的真实图片 URL；不要回退站点 social-default.jpg 或默认封面。"
+      ],
+      "errors": [],
+      "suspectedCause": "列表卡片的真实封面放在 img[z-image-loader-url]/article meta[itemprop=\"thumbnailUrl\"]；当前 pickImageNode 只读取 src/data-src/data-original/srcset 等常见属性，导致 68 个候选全部被严格封面模式丢弃。"
+    },
+    {
+      "configFile": "57cg.json",
+      "key": "cat_57cg",
+      "name": "57吃瓜",
+      "base": "https://57cg4.com/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 47,
+        "retainedCount": 47,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://57cg4.com/",
+          "name": "最新",
+          "sampleCount": 47,
+          "retainedCount": 47,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://57cg4.com/tags/",
+          "name": "热门标签",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 47,
+      "uniqueRetained": 47,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "7mao.json",
+      "key": "cat_7mao",
+      "name": "7猫短剧",
+      "base": "https://7maodj.com/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 1,
+        "retainedCount": 1,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://7maodj.com/browse/",
+          "name": "分类",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        },
+        {
+          "id": "https://7maodj.com/channel/",
+          "name": "魔改短剧",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 1,
+      "uniqueRetained": 1,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "91cg.json",
+      "key": "cat_91cg",
+      "name": "91吃瓜",
+      "base": "https://www.91cg1.com/",
+      "enabled": true,
+      "status": "network-error",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "先补 proxy/headers/timeout 并确认目标可达，再复测首页和分类；本次不计入封面提取失败。"
+      ],
+      "errors": [
+        "home: /home timeout after 25000ms"
+      ],
+      "suspectedCause": "首页请求超时或失败，未获得候选页面；不能归因于封面选择器。"
+    },
+    {
+      "configFile": "91dongman.json",
+      "key": "cat_91dongman",
+      "name": "91动漫",
+      "base": "https://91dongman.net/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 35,
+        "retainedCount": 35,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://91dongman.net/anime/lifan/",
+          "name": "里番动漫",
+          "sampleCount": 24,
+          "retainedCount": 24,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://91dongman.net/anime/3d/",
+          "name": "3D动漫",
+          "sampleCount": 24,
+          "retainedCount": 24,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 61,
+      "uniqueRetained": 61,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "91porna.json",
+      "key": "cat_91porna",
+      "name": "91porna",
+      "base": "https://91porna.com/",
+      "enabled": true,
+      "status": "network-error",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "先补 proxy/headers/timeout 并确认目标可达，再复测首页和分类；本次不计入封面提取失败。"
+      ],
+      "errors": [
+        "home: /home timeout after 25000ms"
+      ],
+      "suspectedCause": "首页请求超时或失败，未获得候选页面；不能归因于封面选择器。"
+    },
+    {
+      "configFile": "91porny.json",
+      "key": "cat_91porny",
+      "name": "91porny",
+      "base": "https://91porny.com/",
+      "enabled": true,
+      "status": "network-error",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "先补 proxy/headers/timeout 并确认目标可达，再复测首页和分类；本次不计入封面提取失败。"
+      ],
+      "errors": [
+        "home: /home timeout after 25000ms"
+      ],
+      "suspectedCause": "首页请求超时或失败，未获得候选页面；不能归因于封面选择器。"
+    },
+    {
+      "configFile": "91rebao.json",
+      "key": "cat_91rebao",
+      "name": "91热爆",
+      "base": "http://www.rbw203.com/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 25,
+        "retainedCount": 25,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "http://www.rbw203.com/",
+          "name": "全部",
+          "sampleCount": 25,
+          "retainedCount": 25,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 25,
+      "uniqueRetained": 25,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "91short.json",
+      "key": "cat_91short",
+      "name": "91short",
+      "base": "https://91short.tv/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 20,
+        "retainedCount": 20,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://91short.tv/channel/15/",
+          "name": "91短剧",
+          "sampleCount": 24,
+          "retainedCount": 24,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://91short.tv/clips/",
+          "name": "短视频",
+          "sampleCount": 30,
+          "retainedCount": 30,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 54,
+      "uniqueRetained": 54,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "91short_video.json",
+      "key": "cat_91short_video",
+      "name": "91短视频",
+      "base": "https://91short.tv/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 20,
+        "retainedCount": 20,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://91short.tv/channel/15/",
+          "name": "91短剧",
+          "sampleCount": 24,
+          "retainedCount": 24,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://91short.tv/clips/",
+          "name": "短视频",
+          "sampleCount": 30,
+          "retainedCount": 30,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 54,
+      "uniqueRetained": 54,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "avbebe.json",
+      "key": "cat_avbebe",
+      "name": "AVBebe",
+      "base": "https://avbebe.com/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 216,
+        "retainedCount": 216,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://avbebe.com/",
+          "name": "最新",
+          "sampleCount": 216,
+          "retainedCount": 216,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://avbebe.com/archives/category/new",
+          "name": "新番",
+          "sampleCount": 36,
+          "retainedCount": 36,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 216,
+      "uniqueRetained": 216,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "avdb.json",
+      "key": "cat_avdb",
+      "name": "AVDB",
+      "base": "https://avdbapi.com/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 50,
+        "retainedCount": 50,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://avdbapi.com/category/censored/",
+          "name": "Censored",
+          "sampleCount": 24,
+          "retainedCount": 24,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://avdbapi.com/category/uncensored/",
+          "name": "Uncensored",
+          "sampleCount": 24,
+          "retainedCount": 24,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 85,
+      "uniqueRetained": 85,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "chengguo.json",
+      "key": "cat_chengguo",
+      "name": "橙果短剧",
+      "base": "https://chengguodj.com/",
+      "enabled": true,
+      "status": "no-samples",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://chengguodj.com/",
+          "name": "全部",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "检查 base/headers、详情路径规则和页面结构，先恢复候选列表；再复测严格封面保留率。"
+      ],
+      "errors": [],
+      "suspectedCause": "页面请求成功但未解析出候选列表；当前没有证据表明是封面属性导致，不能归入封面零保留。"
+    },
+    {
+      "configFile": "chiguo.json",
+      "key": "cat_chiguo",
+      "name": "赤果短剧",
+      "base": "https://chiguoduanju.com/",
+      "enabled": true,
+      "status": "no-samples",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://chiguoduanju.com/",
+          "name": "最新",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        },
+        {
+          "id": "https://chiguoduanju.com/list/chiguoduanjuPqD",
+          "name": "成人短剧",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "检查 base/headers、详情路径规则和页面结构，先恢复候选列表；再复测严格封面保留率。"
+      ],
+      "errors": [],
+      "suspectedCause": "页面请求成功但未解析出候选列表；当前没有证据表明是封面属性导致，不能归入封面零保留。"
+    },
+    {
+      "configFile": "huadu.json",
+      "key": "cat_huadu",
+      "name": "花都动漫",
+      "base": "https://hd.huadudm.com/",
+      "enabled": true,
+      "status": "no-samples",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://hd.huadudm.com/",
+          "name": "全部",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "检查 base/headers、详情路径规则和页面结构，先恢复候选列表；再复测严格封面保留率。"
+      ],
+      "errors": [],
+      "suspectedCause": "页面请求成功但未解析出候选列表；当前没有证据表明是封面属性导致，不能归入封面零保留。"
+    },
+    {
+      "configFile": "huangcang.json",
+      "key": "cat_huangcang",
+      "name": "黄色仓库",
+      "base": "https://444.9945hsck.cc/",
+      "enabled": true,
+      "status": "empty-cover",
+      "homepage": {
+        "sampleCount": 66,
+        "retainedCount": 0,
+        "droppedCount": 66,
+        "retentionRate": 0,
+        "missingSamples": [
+          {
+            "vod_id": "https://444.9945hsck.cc/v5/294554-1-1.html",
+            "vod_name": "新版破解KTRA-514 妹とイチャハメ！あまあま兄妹せっくすファイル 4時間",
+            "audit": {
+              "contextTag": "div",
+              "contextClass": "stui-vodlist__box",
+              "contextId": "",
+              "anchorClass": "stui-vodlist__thumb lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://444.9945hsck.cc/v5/244001-1-1.html",
+            "vod_name": "骑兵破解CRNX-349 【4K】ヤリマンしおりの本気食い！！ 我慢できずに素人逆ナンSEX 依本しおり",
+            "audit": {
+              "contextTag": "div",
+              "contextClass": "stui-vodlist__box",
+              "contextId": "",
+              "anchorClass": "stui-vodlist__thumb lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://444.9945hsck.cc/v5/245011-1-1.html",
+            "vod_name": "骑兵破解SNOS-318 被性骚扰上司强制舌吻交合矜持女职员一步步堕落沉溺于唾液接吻性交的快感当中榊原萌",
+            "audit": {
+              "contextTag": "div",
+              "contextClass": "stui-vodlist__box",
+              "contextId": "",
+              "anchorClass": "stui-vodlist__thumb lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://444.9945hsck.cc/v5/196359-1-1.html",
+            "vod_name": "GVH-198 姑の卑猥過ぎる巨乳を狙う娘婿 徳島理子",
+            "audit": {
+              "contextTag": "div",
+              "contextClass": "stui-vodlist__box",
+              "contextId": "",
+              "anchorClass": "stui-vodlist__thumb lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://444.9945hsck.cc/v5/117329-1-1.html",
+            "vod_name": "SVDVD-949 2穴中出し媚薬ガンギマリヨガ",
+            "audit": {
+              "contextTag": "div",
+              "contextClass": "stui-vodlist__box",
+              "contextId": "",
+              "anchorClass": "stui-vodlist__thumb lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "https://444.9945hsck.cc/",
+          "name": "最新",
+          "sampleCount": 66,
+          "retainedCount": 0,
+          "droppedCount": 66,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/294554-1-1.html",
+              "vod_name": "新版破解KTRA-514 妹とイチャハメ！あまあま兄妹せっくすファイル 4時間",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/244001-1-1.html",
+              "vod_name": "骑兵破解CRNX-349 【4K】ヤリマンしおりの本気食い！！ 我慢できずに素人逆ナンSEX 依本しおり",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/245011-1-1.html",
+              "vod_name": "骑兵破解SNOS-318 被性骚扰上司强制舌吻交合矜持女职员一步步堕落沉溺于唾液接吻性交的快感当中榊原萌",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/196359-1-1.html",
+              "vod_name": "GVH-198 姑の卑猥過ぎる巨乳を狙う娘婿 徳島理子",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/117329-1-1.html",
+              "vod_name": "SVDVD-949 2穴中出し媚薬ガンギマリヨガ",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://444.9945hsck.cc/vodtype/1.html",
+          "name": "日韩AV",
+          "sampleCount": 40,
+          "retainedCount": 0,
+          "droppedCount": 40,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/297204-1-1.html",
+              "vod_name": "新版破解SNOS-518 上司の俺をダメにするドエロ新卒愛人 妻よりも最高に気持ちいい170cm長身Gカップ部下と毎週ハメ狂いするセフレ不倫。 星空ねる",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/297205-1-1.html",
+              "vod_name": "新版破解START-675 【 イラマチオ・スパンキング・失禁 】美人ソムリエールの変態マゾメス完堕ち記録 柴崎はる",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/297179-1-1.html",
+              "vod_name": "新版破解ALDN-628 兄嫁と中出ししまくった数日間 あかね麗",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/297180-1-1.html",
+              "vod_name": "新版破解DLDSS-576 電撃専属 那賀崎ゆきね エロい女の進化系ー。知的な“美貌”とずば抜けた“エロのセンス”を併せ持つ「逸材。」",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://444.9945hsck.cc/v5/297186-1-1.html",
+              "vod_name": "新版破解JURA-223 初撮り人妻ドキュメント第二章 春田河南",
+              "audit": {
+                "contextTag": "div",
+                "contextClass": "stui-vodlist__box",
+                "contextId": "",
+                "anchorClass": "stui-vodlist__thumb lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "uniqueSamples": 66,
+      "uniqueRetained": 0,
+      "uniqueDropped": 66,
+      "retentionRate": 0,
+      "suspectedSelectors": [
+        ".stui-vodlist__box .stui-vodlist__thumb[data-original]",
+        ".stui-vodlist__thumb[data-original]"
+      ],
+      "fixSuggestions": [
+        "从当前卡片的缩略图锚点读取 data-original，并作为 vod_pic。",
+        "该属性的 URL 是站点视频封面；不要用站点头像或 loading.jpg 兜底。"
+      ],
+      "errors": [],
+      "suspectedCause": "真实封面在缩略图锚点 a.stui-vodlist__thumb[data-original]，卡片内没有 img 标签；当前只检查 img 和 style/data-bg，导致 66 个候选全部被丢弃。"
+    },
+    {
+      "configFile": "huangguo.json",
+      "key": "cat_huangguo",
+      "name": "黄果短剧",
+      "base": "https://thu.jxqgmx5ga.cc/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 42,
+        "retainedCount": 42,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://thu.jxqgmx5ga.cc/tag/dushi/",
+          "name": "都市",
+          "sampleCount": 28,
+          "retainedCount": 28,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://thu.jxqgmx5ga.cc/tag/xiandai/",
+          "name": "现代",
+          "sampleCount": 28,
+          "retainedCount": 28,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 72,
+      "uniqueRetained": 72,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "huangguoai.json",
+      "key": "cat_huangguoai",
+      "name": "黄果AI",
+      "base": "https://huangguoai.com/",
+      "enabled": true,
+      "status": "network-error",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "先补 proxy/headers/timeout 并确认目标可达，再复测首页和分类；本次不计入封面提取失败。"
+      ],
+      "errors": [
+        "home: /home timeout after 25000ms"
+      ],
+      "suspectedCause": "首页请求超时或失败，未获得候选页面；不能归因于封面选择器。"
+    },
+    {
+      "configFile": "huangju.json",
+      "key": "cat_huangju",
+      "name": "红果黄剧",
+      "base": "https://huangju.net/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 30,
+        "retainedCount": 30,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://huangju.net/theater",
+          "name": "🎬剧场",
+          "sampleCount": 30,
+          "retainedCount": 30,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://huangju.net/theater?tab=new",
+          "name": "最新",
+          "sampleCount": 30,
+          "retainedCount": 30,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 59,
+      "uniqueRetained": 59,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "javshujin.json",
+      "key": "cat_javshujin",
+      "name": "JavShujin",
+      "base": "https://javshujin.com/",
+      "enabled": true,
+      "status": "network-error",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "先补 proxy/headers/timeout 并确认目标可达，再复测首页和分类；本次不计入封面提取失败。"
+      ],
+      "errors": [
+        "home: /home timeout after 25000ms"
+      ],
+      "suspectedCause": "首页请求超时或失败，未获得候选页面；不能归因于封面选择器。"
+    },
+    {
+      "configFile": "kanav.json",
+      "key": "cat_kanav",
+      "name": "KanAV",
+      "base": "https://kanav.ad/",
+      "enabled": true,
+      "status": "no-samples",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://kanav.ad/index.php/vod/type/id/1.html",
+          "name": "中文字幕",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        },
+        {
+          "id": "https://kanav.ad/index.php/vod/type/id/4.html",
+          "name": "国产AV",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "检查 base/headers、详情路径规则和页面结构，先恢复候选列表；再复测严格封面保留率。"
+      ],
+      "errors": [],
+      "suspectedCause": "页面请求成功但未解析出候选列表；当前没有证据表明是封面属性导致，不能归入封面零保留。"
+    },
+    {
+      "configFile": "lizhi.json",
+      "key": "cat_lizhi",
+      "name": "荔枝短剧",
+      "base": "https://liz01.com/",
+      "enabled": true,
+      "status": "reduced-cover",
+      "homepage": {
+        "sampleCount": 38,
+        "retainedCount": 38,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://liz01.com/category/",
+          "name": "分类",
+          "sampleCount": 48,
+          "retainedCount": 0,
+          "droppedCount": 48,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://liz01.com/drama/1038/ep-1/",
+              "vod_name": "原创荔枝短剧4.8万播放每周三、五更新",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "vcard vcard--poster vcard--related vcard--has-engage",
+                "contextId": "",
+                "anchorClass": "vcard__link",
+                "imageCount": 2,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20width='13'%20height='11'%20viewBox='0%200%2013%2011'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%200.5C0%200.367392%200.0526785%200.240215%200.146447%200.146447C0.240215%200.0526785%200.367392%200%200.5%200H11.5C11.6326%200%2011.7598%200.0526785%2011.8536%200.146447C11.9473%200.240215%2012%200.367392%2012%200.5C12%200.632608%2011.9473%200.759785%2011.8536%200.853553C11.7598%200.947321%2011.6326%201%2011.5%201H0.5C0.367392%201%200.240215%200.947321%200.146447%200.853553C0.0526785%200.759785%200%200.632608%200%200.5ZM0.5%205H11.5C11.6326%205%2011.7598%204.94732%2011.8536%204.85355C11.9473%204.75979%2012%204.63261%2012%204.5C12%204.36739%2011.9473%204.24021%2011.8536%204.14645C11.7598%204.05268%2011.6326%204%2011.5%204H0.5C0.367392%204%200.240215%204.05268%200.146447%204.14645C0.0526785%204.24021%200%204.36739%200%204.5C0%204.63261%200.0526785%204.75979%200.146447%204.85355C0.240215%204.94732%200.367392%205%200.5%205ZM7%208H0.5C0.367392%208%200.240215%208.05268%200.146447%208.14645C0.0526785%208.24021%200%208.36739%200%208.5C0%208.63261%200.0526785%208.75979%200.146447%208.85355C0.240215%208.94732%200.367392%209%200.5%209H7C7.13261%209%207.25979%208.94732%207.35355%208.85355C7.44732%208.75979%207.5%208.63261%207.5%208.5C7.5%208.36739%207.44732%208.24021%207.35355%208.14645C7.25979%208.05268%207.13261%208%207%208ZM12.5%208H11.5V7C11.5%206.86739%2011.4473%206.74021%2011.3536%206.64645C11.2598%206.55268%2011.1326%206.5%2011%206.5C10.8674%206.5%2010.7402%206.55268%2010.6464%206.64645C10.5527%206.74021%2010.5%206.86739%2010.5%207V8H9.5C9.36739%208%209.24021%208.05268%209.14645%208.14645C9.05268%208.24021%209%208.36739%209%208.5C9%208.63261%209.05268%208.75979%209.14645%208.85355C9.24021%208.94732%209.36739%209%209.5%209H10.5V10C10.5%2010.1326%2010.5527%2010.2598%2010.6464%2010.3536C10.7402%2010.4473%2010.8674%2010.5%2011%2010.5C11.1326%2010.5%2011.2598%2010.4473%2011.3536%2010.3536C11.4473%2010.2598%2011.5%2010.1326%2011.5%2010V9H12.5C12.6326%209%2012.7598%208.94732%2012.8536%208.85355C12.9473%208.75979%2013%208.63261%2013%208.5C13%208.36739%2012.9473%208.24021%2012.8536%208.14645C12.7598%208.05268%2012.6326%208%2012.5%208Z'%20fill='white'/%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "vcard__engage-ico"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://liz01.com/drama/1059/ep-1/",
+              "vod_name": "上新荔枝短剧6085播放更新至7集",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "vcard vcard--poster vcard--related vcard--has-engage",
+                "contextId": "",
+                "anchorClass": "vcard__link",
+                "imageCount": 2,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20width='13'%20height='11'%20viewBox='0%200%2013%2011'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%200.5C0%200.367392%200.0526785%200.240215%200.146447%200.146447C0.240215%200.0526785%200.367392%200%200.5%200H11.5C11.6326%200%2011.7598%200.0526785%2011.8536%200.146447C11.9473%200.240215%2012%200.367392%2012%200.5C12%200.632608%2011.9473%200.759785%2011.8536%200.853553C11.7598%200.947321%2011.6326%201%2011.5%201H0.5C0.367392%201%200.240215%200.947321%200.146447%200.853553C0.0526785%200.759785%200%200.632608%200%200.5ZM0.5%205H11.5C11.6326%205%2011.7598%204.94732%2011.8536%204.85355C11.9473%204.75979%2012%204.63261%2012%204.5C12%204.36739%2011.9473%204.24021%2011.8536%204.14645C11.7598%204.05268%2011.6326%204%2011.5%204H0.5C0.367392%204%200.240215%204.05268%200.146447%204.14645C0.0526785%204.24021%200%204.36739%200%204.5C0%204.63261%200.0526785%204.75979%200.146447%204.85355C0.240215%204.94732%200.367392%205%200.5%205ZM7%208H0.5C0.367392%208%200.240215%208.05268%200.146447%208.14645C0.0526785%208.24021%200%208.36739%200%208.5C0%208.63261%200.0526785%208.75979%200.146447%208.85355C0.240215%208.94732%200.367392%209%200.5%209H7C7.13261%209%207.25979%208.94732%207.35355%208.85355C7.44732%208.75979%207.5%208.63261%207.5%208.5C7.5%208.36739%207.44732%208.24021%207.35355%208.14645C7.25979%208.05268%207.13261%208%207%208ZM12.5%208H11.5V7C11.5%206.86739%2011.4473%206.74021%2011.3536%206.64645C11.2598%206.55268%2011.1326%206.5%2011%206.5C10.8674%206.5%2010.7402%206.55268%2010.6464%206.64645C10.5527%206.74021%2010.5%206.86739%2010.5%207V8H9.5C9.36739%208%209.24021%208.05268%209.14645%208.14645C9.05268%208.24021%209%208.36739%209%208.5C9%208.63261%209.05268%208.75979%209.14645%208.85355C9.24021%208.94732%209.36739%209%209.5%209H10.5V10C10.5%2010.1326%2010.5527%2010.2598%2010.6464%2010.3536C10.7402%2010.4473%2010.8674%2010.5%2011%2010.5C11.1326%2010.5%2011.2598%2010.4473%2011.3536%2010.3536C11.4473%2010.2598%2011.5%2010.1326%2011.5%2010V9H12.5C12.6326%209%2012.7598%208.94732%2012.8536%208.85355C12.9473%208.75979%2013%208.63261%2013%208.5C13%208.36739%2012.9473%208.24021%2012.8536%208.14645C12.7598%208.05268%2012.6326%208%2012.5%208Z'%20fill='white'/%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "vcard__engage-ico"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://liz01.com/drama/1058/ep-1/",
+              "vod_name": "上新荔枝短剧3.8万播放更新至10集",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "vcard vcard--poster vcard--related vcard--has-engage",
+                "contextId": "",
+                "anchorClass": "vcard__link",
+                "imageCount": 2,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20width='13'%20height='11'%20viewBox='0%200%2013%2011'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%200.5C0%200.367392%200.0526785%200.240215%200.146447%200.146447C0.240215%200.0526785%200.367392%200%200.5%200H11.5C11.6326%200%2011.7598%200.0526785%2011.8536%200.146447C11.9473%200.240215%2012%200.367392%2012%200.5C12%200.632608%2011.9473%200.759785%2011.8536%200.853553C11.7598%200.947321%2011.6326%201%2011.5%201H0.5C0.367392%201%200.240215%200.947321%200.146447%200.853553C0.0526785%200.759785%200%200.632608%200%200.5ZM0.5%205H11.5C11.6326%205%2011.7598%204.94732%2011.8536%204.85355C11.9473%204.75979%2012%204.63261%2012%204.5C12%204.36739%2011.9473%204.24021%2011.8536%204.14645C11.7598%204.05268%2011.6326%204%2011.5%204H0.5C0.367392%204%200.240215%204.05268%200.146447%204.14645C0.0526785%204.24021%200%204.36739%200%204.5C0%204.63261%200.0526785%204.75979%200.146447%204.85355C0.240215%204.94732%200.367392%205%200.5%205ZM7%208H0.5C0.367392%208%200.240215%208.05268%200.146447%208.14645C0.0526785%208.24021%200%208.36739%200%208.5C0%208.63261%200.0526785%208.75979%200.146447%208.85355C0.240215%208.94732%200.367392%209%200.5%209H7C7.13261%209%207.25979%208.94732%207.35355%208.85355C7.44732%208.75979%207.5%208.63261%207.5%208.5C7.5%208.36739%207.44732%208.24021%207.35355%208.14645C7.25979%208.05268%207.13261%208%207%208ZM12.5%208H11.5V7C11.5%206.86739%2011.4473%206.74021%2011.3536%206.64645C11.2598%206.55268%2011.1326%206.5%2011%206.5C10.8674%206.5%2010.7402%206.55268%2010.6464%206.64645C10.5527%206.74021%2010.5%206.86739%2010.5%207V8H9.5C9.36739%208%209.24021%208.05268%209.14645%208.14645C9.05268%208.24021%209%208.36739%209%208.5C9%208.63261%209.05268%208.75979%209.14645%208.85355C9.24021%208.94732%209.36739%209%209.5%209H10.5V10C10.5%2010.1326%2010.5527%2010.2598%2010.6464%2010.3536C10.7402%2010.4473%2010.8674%2010.5%2011%2010.5C11.1326%2010.5%2011.2598%2010.4473%2011.3536%2010.3536C11.4473%2010.2598%2011.5%2010.1326%2011.5%2010V9H12.5C12.6326%209%2012.7598%208.94732%2012.8536%208.85355C12.9473%208.75979%2013%208.63261%2013%208.5C13%208.36739%2012.9473%208.24021%2012.8536%208.14645C12.7598%208.05268%2012.6326%208%2012.5%208Z'%20fill='white'/%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "vcard__engage-ico"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://liz01.com/drama/1056/ep-1/",
+              "vod_name": "上新荔枝短剧4.5万播放更新至8集",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "vcard vcard--poster vcard--related vcard--has-engage",
+                "contextId": "",
+                "anchorClass": "vcard__link",
+                "imageCount": 2,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20width='13'%20height='11'%20viewBox='0%200%2013%2011'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%200.5C0%200.367392%200.0526785%200.240215%200.146447%200.146447C0.240215%200.0526785%200.367392%200%200.5%200H11.5C11.6326%200%2011.7598%200.0526785%2011.8536%200.146447C11.9473%200.240215%2012%200.367392%2012%200.5C12%200.632608%2011.9473%200.759785%2011.8536%200.853553C11.7598%200.947321%2011.6326%201%2011.5%201H0.5C0.367392%201%200.240215%200.947321%200.146447%200.853553C0.0526785%200.759785%200%200.632608%200%200.5ZM0.5%205H11.5C11.6326%205%2011.7598%204.94732%2011.8536%204.85355C11.9473%204.75979%2012%204.63261%2012%204.5C12%204.36739%2011.9473%204.24021%2011.8536%204.14645C11.7598%204.05268%2011.6326%204%2011.5%204H0.5C0.367392%204%200.240215%204.05268%200.146447%204.14645C0.0526785%204.24021%200%204.36739%200%204.5C0%204.63261%200.0526785%204.75979%200.146447%204.85355C0.240215%204.94732%200.367392%205%200.5%205ZM7%208H0.5C0.367392%208%200.240215%208.05268%200.146447%208.14645C0.0526785%208.24021%200%208.36739%200%208.5C0%208.63261%200.0526785%208.75979%200.146447%208.85355C0.240215%208.94732%200.367392%209%200.5%209H7C7.13261%209%207.25979%208.94732%207.35355%208.85355C7.44732%208.75979%207.5%208.63261%207.5%208.5C7.5%208.36739%207.44732%208.24021%207.35355%208.14645C7.25979%208.05268%207.13261%208%207%208ZM12.5%208H11.5V7C11.5%206.86739%2011.4473%206.74021%2011.3536%206.64645C11.2598%206.55268%2011.1326%206.5%2011%206.5C10.8674%206.5%2010.7402%206.55268%2010.6464%206.64645C10.5527%206.74021%2010.5%206.86739%2010.5%207V8H9.5C9.36739%208%209.24021%208.05268%209.14645%208.14645C9.05268%208.24021%209%208.36739%209%208.5C9%208.63261%209.05268%208.75979%209.14645%208.85355C9.24021%208.94732%209.36739%209%209.5%209H10.5V10C10.5%2010.1326%2010.5527%2010.2598%2010.6464%2010.3536C10.7402%2010.4473%2010.8674%2010.5%2011%2010.5C11.1326%2010.5%2011.2598%2010.4473%2011.3536%2010.3536C11.4473%2010.2598%2011.5%2010.1326%2011.5%2010V9H12.5C12.6326%209%2012.7598%208.94732%2012.8536%208.85355C12.9473%208.75979%2013%208.63261%2013%208.5C13%208.36739%2012.9473%208.24021%2012.8536%208.14645C12.7598%208.05268%2012.6326%208%2012.5%208Z'%20fill='white'/%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "vcard__engage-ico"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://liz01.com/drama/1057/ep-1/",
+              "vod_name": "上新荔枝短剧1万播放更新至3集",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "vcard vcard--poster vcard--related vcard--has-engage",
+                "contextId": "",
+                "anchorClass": "vcard__link",
+                "imageCount": 2,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20width='13'%20height='11'%20viewBox='0%200%2013%2011'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%200.5C0%200.367392%200.0526785%200.240215%200.146447%200.146447C0.240215%200.0526785%200.367392%200%200.5%200H11.5C11.6326%200%2011.7598%200.0526785%2011.8536%200.146447C11.9473%200.240215%2012%200.367392%2012%200.5C12%200.632608%2011.9473%200.759785%2011.8536%200.853553C11.7598%200.947321%2011.6326%201%2011.5%201H0.5C0.367392%201%200.240215%200.947321%200.146447%200.853553C0.0526785%200.759785%200%200.632608%200%200.5ZM0.5%205H11.5C11.6326%205%2011.7598%204.94732%2011.8536%204.85355C11.9473%204.75979%2012%204.63261%2012%204.5C12%204.36739%2011.9473%204.24021%2011.8536%204.14645C11.7598%204.05268%2011.6326%204%2011.5%204H0.5C0.367392%204%200.240215%204.05268%200.146447%204.14645C0.0526785%204.24021%200%204.36739%200%204.5C0%204.63261%200.0526785%204.75979%200.146447%204.85355C0.240215%204.94732%200.367392%205%200.5%205ZM7%208H0.5C0.367392%208%200.240215%208.05268%200.146447%208.14645C0.0526785%208.24021%200%208.36739%200%208.5C0%208.63261%200.0526785%208.75979%200.146447%208.85355C0.240215%208.94732%200.367392%209%200.5%209H7C7.13261%209%207.25979%208.94732%207.35355%208.85355C7.44732%208.75979%207.5%208.63261%207.5%208.5C7.5%208.36739%207.44732%208.24021%207.35355%208.14645C7.25979%208.05268%207.13261%208%207%208ZM12.5%208H11.5V7C11.5%206.86739%2011.4473%206.74021%2011.3536%206.64645C11.2598%206.55268%2011.1326%206.5%2011%206.5C10.8674%206.5%2010.7402%206.55268%2010.6464%206.64645C10.5527%206.74021%2010.5%206.86739%2010.5%207V8H9.5C9.36739%208%209.24021%208.05268%209.14645%208.14645C9.05268%208.24021%209%208.36739%209%208.5C9%208.63261%209.05268%208.75979%209.14645%208.85355C9.24021%208.94732%209.36739%209%209.5%209H10.5V10C10.5%2010.1326%2010.5527%2010.2598%2010.6464%2010.3536C10.7402%2010.4473%2010.8674%2010.5%2011%2010.5C11.1326%2010.5%2011.2598%2010.4473%2011.3536%2010.3536C11.4473%2010.2598%2011.5%2010.1326%2011.5%2010V9H12.5C12.6326%209%2012.7598%208.94732%2012.8536%208.85355C12.9473%208.75979%2013%208.63261%2013%208.5C13%208.36739%2012.9473%208.24021%2012.8536%208.14645C12.7598%208.05268%2012.6326%208%2012.5%208Z'%20fill='white'/%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "vcard__engage-ico"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://liz01.com/rank/week/",
+          "name": "排行榜",
+          "sampleCount": 58,
+          "retainedCount": 10,
+          "droppedCount": 48,
+          "retentionRate": 0.1724,
+          "missingSamples": [
+            {
+              "vod_id": "https://liz01.com/drama/838/ep-2/",
+              "vod_name": "我结婚后那几年",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "rank-card",
+                "contextId": "",
+                "anchorClass": "chip rank-ep",
+                "imageCount": 5,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='12.5'%20height='11.4688'%20viewBox='0%200%2012.5%2011.4688'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M6.25%2011.4688L5.34375%2010.6562C4.29167%209.70833%203.42188%208.89062%202.73438%208.20312C2.04688%207.51562%201.5%206.89844%201.09375%206.35156C0.6875%205.80469%200.403646%205.30208%200.242188%204.84375C0.0807292%204.38542%200%203.91667%200%203.4375C0%202.45833%200.328125%201.64062%200.984375%200.984375C1.64062%200.328125%202.45833%200%203.4375%200C3.97917%200%204.49479%200.114583%204.98438%200.34375C5.47396%200.572917%205.89583%200.895833%206.25%201.3125C6.60417%200.895833%207.02604%200.572917%207.51562%200.34375C8.00521%200.114583%208.52083%200%209.0625%200C10.0417%200%2010.8594%200.328125%2011.5156%200.984375C12.1719%201.64062%2012.5%202.45833%2012.5%203.4375C12.5%203.91667%2012.4193%204.38542%2012.2578%204.84375C12.0964%205.30208%2011.8125%205.80469%2011.4062%206.35156C11%206.89844%2010.4531%207.51562%209.76562%208.20312C9.07812%208.89062%208.20833%209.70833%207.15625%2010.6562L6.25%2011.4688V11.4688'%20fill='%23B80035'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='13.125'%20height='12.5'%20viewBox='0%200%2013.125%2012.5'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M10%2012.5H3.75V4.375L8.125%200L8.90625%200.78125C8.97917%200.854167%209.03906%200.953125%209.08594%201.07812C9.13281%201.20312%209.15625%201.32292%209.15625%201.4375V1.65625L8.46875%204.375H11.875C12.2083%204.375%2012.5%204.5%2012.75%204.75C13%205%2013.125%205.29167%2013.125%205.625V6.875C13.125%206.94792%2013.1172%207.02604%2013.1016%207.10938C13.0859%207.19271%2013.0625%207.27083%2013.0312%207.34375L11.1562%2011.75C11.0625%2011.9583%2010.9062%2012.1354%2010.6875%2012.2812C10.4688%2012.4271%2010.2396%2012.5%2010%2012.5V12.5M2.5%204.375V12.5H0V4.375H2.5V4.375'%20fill='%23DB2E4E'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='9.16667'%20height='11.6667'%20viewBox='0%200%209.16667%2011.6667'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M0%2011.6667V0L9.16667%205.83333L0%2011.6667V11.6667'%20fill='white'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__play-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='8'%20height='4.93333'%20viewBox='0%200%208%204.93333'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M4%204.93333L0%200.933333L0.933333%200L4%203.06667L7.06667%200L8%200.933333L4%204.93333V4.93333'%20fill='%235C3F40'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-ep__chevron"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://liz01.com/drama/838/ep-3/",
+              "vod_name": "我结婚后那几年",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "rank-card",
+                "contextId": "",
+                "anchorClass": "chip rank-ep",
+                "imageCount": 5,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='12.5'%20height='11.4688'%20viewBox='0%200%2012.5%2011.4688'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M6.25%2011.4688L5.34375%2010.6562C4.29167%209.70833%203.42188%208.89062%202.73438%208.20312C2.04688%207.51562%201.5%206.89844%201.09375%206.35156C0.6875%205.80469%200.403646%205.30208%200.242188%204.84375C0.0807292%204.38542%200%203.91667%200%203.4375C0%202.45833%200.328125%201.64062%200.984375%200.984375C1.64062%200.328125%202.45833%200%203.4375%200C3.97917%200%204.49479%200.114583%204.98438%200.34375C5.47396%200.572917%205.89583%200.895833%206.25%201.3125C6.60417%200.895833%207.02604%200.572917%207.51562%200.34375C8.00521%200.114583%208.52083%200%209.0625%200C10.0417%200%2010.8594%200.328125%2011.5156%200.984375C12.1719%201.64062%2012.5%202.45833%2012.5%203.4375C12.5%203.91667%2012.4193%204.38542%2012.2578%204.84375C12.0964%205.30208%2011.8125%205.80469%2011.4062%206.35156C11%206.89844%2010.4531%207.51562%209.76562%208.20312C9.07812%208.89062%208.20833%209.70833%207.15625%2010.6562L6.25%2011.4688V11.4688'%20fill='%23B80035'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='13.125'%20height='12.5'%20viewBox='0%200%2013.125%2012.5'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M10%2012.5H3.75V4.375L8.125%200L8.90625%200.78125C8.97917%200.854167%209.03906%200.953125%209.08594%201.07812C9.13281%201.20312%209.15625%201.32292%209.15625%201.4375V1.65625L8.46875%204.375H11.875C12.2083%204.375%2012.5%204.5%2012.75%204.75C13%205%2013.125%205.29167%2013.125%205.625V6.875C13.125%206.94792%2013.1172%207.02604%2013.1016%207.10938C13.0859%207.19271%2013.0625%207.27083%2013.0312%207.34375L11.1562%2011.75C11.0625%2011.9583%2010.9062%2012.1354%2010.6875%2012.2812C10.4688%2012.4271%2010.2396%2012.5%2010%2012.5V12.5M2.5%204.375V12.5H0V4.375H2.5V4.375'%20fill='%23DB2E4E'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='9.16667'%20height='11.6667'%20viewBox='0%200%209.16667%2011.6667'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M0%2011.6667V0L9.16667%205.83333L0%2011.6667V11.6667'%20fill='white'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__play-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='8'%20height='4.93333'%20viewBox='0%200%208%204.93333'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M4%204.93333L0%200.933333L0.933333%200L4%203.06667L7.06667%200L8%200.933333L4%204.93333V4.93333'%20fill='%235C3F40'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-ep__chevron"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://liz01.com/drama/838/ep-4/",
+              "vod_name": "我结婚后那几年",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "rank-card",
+                "contextId": "",
+                "anchorClass": "chip rank-ep",
+                "imageCount": 5,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='12.5'%20height='11.4688'%20viewBox='0%200%2012.5%2011.4688'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M6.25%2011.4688L5.34375%2010.6562C4.29167%209.70833%203.42188%208.89062%202.73438%208.20312C2.04688%207.51562%201.5%206.89844%201.09375%206.35156C0.6875%205.80469%200.403646%205.30208%200.242188%204.84375C0.0807292%204.38542%200%203.91667%200%203.4375C0%202.45833%200.328125%201.64062%200.984375%200.984375C1.64062%200.328125%202.45833%200%203.4375%200C3.97917%200%204.49479%200.114583%204.98438%200.34375C5.47396%200.572917%205.89583%200.895833%206.25%201.3125C6.60417%200.895833%207.02604%200.572917%207.51562%200.34375C8.00521%200.114583%208.52083%200%209.0625%200C10.0417%200%2010.8594%200.328125%2011.5156%200.984375C12.1719%201.64062%2012.5%202.45833%2012.5%203.4375C12.5%203.91667%2012.4193%204.38542%2012.2578%204.84375C12.0964%205.30208%2011.8125%205.80469%2011.4062%206.35156C11%206.89844%2010.4531%207.51562%209.76562%208.20312C9.07812%208.89062%208.20833%209.70833%207.15625%2010.6562L6.25%2011.4688V11.4688'%20fill='%23B80035'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='13.125'%20height='12.5'%20viewBox='0%200%2013.125%2012.5'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M10%2012.5H3.75V4.375L8.125%200L8.90625%200.78125C8.97917%200.854167%209.03906%200.953125%209.08594%201.07812C9.13281%201.20312%209.15625%201.32292%209.15625%201.4375V1.65625L8.46875%204.375H11.875C12.2083%204.375%2012.5%204.5%2012.75%204.75C13%205%2013.125%205.29167%2013.125%205.625V6.875C13.125%206.94792%2013.1172%207.02604%2013.1016%207.10938C13.0859%207.19271%2013.0625%207.27083%2013.0312%207.34375L11.1562%2011.75C11.0625%2011.9583%2010.9062%2012.1354%2010.6875%2012.2812C10.4688%2012.4271%2010.2396%2012.5%2010%2012.5V12.5M2.5%204.375V12.5H0V4.375H2.5V4.375'%20fill='%23DB2E4E'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='9.16667'%20height='11.6667'%20viewBox='0%200%209.16667%2011.6667'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M0%2011.6667V0L9.16667%205.83333L0%2011.6667V11.6667'%20fill='white'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__play-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='8'%20height='4.93333'%20viewBox='0%200%208%204.93333'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M4%204.93333L0%200.933333L0.933333%200L4%203.06667L7.06667%200L8%200.933333L4%204.93333V4.93333'%20fill='%235C3F40'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-ep__chevron"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://liz01.com/drama/838/ep-5/",
+              "vod_name": "我结婚后那几年",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "rank-card",
+                "contextId": "",
+                "anchorClass": "chip rank-ep",
+                "imageCount": 5,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='12.5'%20height='11.4688'%20viewBox='0%200%2012.5%2011.4688'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M6.25%2011.4688L5.34375%2010.6562C4.29167%209.70833%203.42188%208.89062%202.73438%208.20312C2.04688%207.51562%201.5%206.89844%201.09375%206.35156C0.6875%205.80469%200.403646%205.30208%200.242188%204.84375C0.0807292%204.38542%200%203.91667%200%203.4375C0%202.45833%200.328125%201.64062%200.984375%200.984375C1.64062%200.328125%202.45833%200%203.4375%200C3.97917%200%204.49479%200.114583%204.98438%200.34375C5.47396%200.572917%205.89583%200.895833%206.25%201.3125C6.60417%200.895833%207.02604%200.572917%207.51562%200.34375C8.00521%200.114583%208.52083%200%209.0625%200C10.0417%200%2010.8594%200.328125%2011.5156%200.984375C12.1719%201.64062%2012.5%202.45833%2012.5%203.4375C12.5%203.91667%2012.4193%204.38542%2012.2578%204.84375C12.0964%205.30208%2011.8125%205.80469%2011.4062%206.35156C11%206.89844%2010.4531%207.51562%209.76562%208.20312C9.07812%208.89062%208.20833%209.70833%207.15625%2010.6562L6.25%2011.4688V11.4688'%20fill='%23B80035'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='13.125'%20height='12.5'%20viewBox='0%200%2013.125%2012.5'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M10%2012.5H3.75V4.375L8.125%200L8.90625%200.78125C8.97917%200.854167%209.03906%200.953125%209.08594%201.07812C9.13281%201.20312%209.15625%201.32292%209.15625%201.4375V1.65625L8.46875%204.375H11.875C12.2083%204.375%2012.5%204.5%2012.75%204.75C13%205%2013.125%205.29167%2013.125%205.625V6.875C13.125%206.94792%2013.1172%207.02604%2013.1016%207.10938C13.0859%207.19271%2013.0625%207.27083%2013.0312%207.34375L11.1562%2011.75C11.0625%2011.9583%2010.9062%2012.1354%2010.6875%2012.2812C10.4688%2012.4271%2010.2396%2012.5%2010%2012.5V12.5M2.5%204.375V12.5H0V4.375H2.5V4.375'%20fill='%23DB2E4E'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='9.16667'%20height='11.6667'%20viewBox='0%200%209.16667%2011.6667'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M0%2011.6667V0L9.16667%205.83333L0%2011.6667V11.6667'%20fill='white'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__play-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='8'%20height='4.93333'%20viewBox='0%200%208%204.93333'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M4%204.93333L0%200.933333L0.933333%200L4%203.06667L7.06667%200L8%200.933333L4%204.93333V4.93333'%20fill='%235C3F40'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-ep__chevron"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://liz01.com/drama/838/ep-6/",
+              "vod_name": "我结婚后那几年",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "rank-card",
+                "contextId": "",
+                "anchorClass": "chip rank-ep",
+                "imageCount": 5,
+                "images": [
+                  {
+                    "src": "",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "cover-art__img cover-art__img--ssr"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='12.5'%20height='11.4688'%20viewBox='0%200%2012.5%2011.4688'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M6.25%2011.4688L5.34375%2010.6562C4.29167%209.70833%203.42188%208.89062%202.73438%208.20312C2.04688%207.51562%201.5%206.89844%201.09375%206.35156C0.6875%205.80469%200.403646%205.30208%200.242188%204.84375C0.0807292%204.38542%200%203.91667%200%203.4375C0%202.45833%200.328125%201.64062%200.984375%200.984375C1.64062%200.328125%202.45833%200%203.4375%200C3.97917%200%204.49479%200.114583%204.98438%200.34375C5.47396%200.572917%205.89583%200.895833%206.25%201.3125C6.60417%200.895833%207.02604%200.572917%207.51562%200.34375C8.00521%200.114583%208.52083%200%209.0625%200C10.0417%200%2010.8594%200.328125%2011.5156%200.984375C12.1719%201.64062%2012.5%202.45833%2012.5%203.4375C12.5%203.91667%2012.4193%204.38542%2012.2578%204.84375C12.0964%205.30208%2011.8125%205.80469%2011.4062%206.35156C11%206.89844%2010.4531%207.51562%209.76562%208.20312C9.07812%208.89062%208.20833%209.70833%207.15625%2010.6562L6.25%2011.4688V11.4688'%20fill='%23B80035'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='13.125'%20height='12.5'%20viewBox='0%200%2013.125%2012.5'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M10%2012.5H3.75V4.375L8.125%200L8.90625%200.78125C8.97917%200.854167%209.03906%200.953125%209.08594%201.07812C9.13281%201.20312%209.15625%201.32292%209.15625%201.4375V1.65625L8.46875%204.375H11.875C12.2083%204.375%2012.5%204.5%2012.75%204.75C13%205%2013.125%205.29167%2013.125%205.625V6.875C13.125%206.94792%2013.1172%207.02604%2013.1016%207.10938C13.0859%207.19271%2013.0625%207.27083%2013.0312%207.34375L11.1562%2011.75C11.0625%2011.9583%2010.9062%2012.1354%2010.6875%2012.2812C10.4688%2012.4271%2010.2396%2012.5%2010%2012.5V12.5M2.5%204.375V12.5H0V4.375H2.5V4.375'%20fill='%23DB2E4E'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__stat-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='9.16667'%20height='11.6667'%20viewBox='0%200%209.16667%2011.6667'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M0%2011.6667V0L9.16667%205.83333L0%2011.6667V11.6667'%20fill='white'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-card__play-icon"
+                  },
+                  {
+                    "src": "data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='8'%20height='4.93333'%20viewBox='0%200%208%204.93333'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='Container'%3e%3cpath%20id='Icon'%20d='M4%204.93333L0%200.933333L0.933333%200L4%203.06667L7.06667%200L8%200.933333L4%204.93333V4.93333'%20fill='%235C3F40'/%3e%3c/g%3e%3c/svg%3e",
+                    "dataSrc": "",
+                    "dataOriginal": "",
+                    "dataLazySrc": "",
+                    "srcset": "",
+                    "dataSrcset": "",
+                    "className": "rank-ep__chevron"
+                  }
+                ],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "uniqueSamples": 124,
+      "uniqueRetained": 44,
+      "uniqueDropped": 80,
+      "retentionRate": 0.3548,
+      "suspectedSelectors": [
+        ".vcard .vcard__cover",
+        ".vcard .cover-art__img[src]",
+        ".rank-card .cover-art__img[src]"
+      ],
+      "fixSuggestions": [
+        "解析页面状态/API 中的 cover URL，或在 /detail 阶段抓取真实封面后回填。",
+        "不要把空的 cover-art__img 或品牌 logo 当作 vod_pic。"
+      ],
+      "errors": [],
+      "suspectedCause": "分类/榜单页的 vcard 只输出空的 cover-art__img 或封面占位，真实图片需要从 Nuxt/API 状态或详情数据读取；当前 124 个候选中仅保留 44 个。"
+    },
+    {
+      "configFile": "madou.json",
+      "key": "cat_madou",
+      "name": "Madou",
+      "base": "https://madou.club/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 20,
+        "retainedCount": 20,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://madou.club/category/%e9%ba%bb%e8%b1%86%e4%bc%a0%e5%aa%92",
+          "name": "麻豆传媒",
+          "sampleCount": 20,
+          "retainedCount": 20,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://madou.club/category/%e9%ba%bb%e8%b1%86%e7%95%aa%e5%a4%96%e7%af%87",
+          "name": "麻豆番外篇",
+          "sampleCount": 20,
+          "retainedCount": 20,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 57,
+      "uniqueRetained": 57,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "missav.json",
+      "key": "cat_missav",
+      "name": "MissAV",
+      "base": "https://missav.fans/",
+      "enabled": true,
+      "status": "noise-only",
+      "homepage": {
+        "sampleCount": 90,
+        "retainedCount": 56,
+        "droppedCount": 34,
+        "retentionRate": 0.6222,
+        "missingSamples": [
+          {
+            "vod_id": "https://missav.fans/en/vip",
+            "vod_name": "Upgrade VIP",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "block px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-nord4",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://missav.fans/en/english-subtitle",
+            "vod_name": "English subtitle",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "block px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-nord4",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://missav.fans/en/new",
+            "vod_name": "Recent update",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "block px-4 py-2 text-sm leading-5 text-nord5 bg-nord3 hover:bg-nord2",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://missav.fans/en/release",
+            "vod_name": "New Releases",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "block px-4 py-2 text-sm leading-5 text-nord5 bg-nord3 hover:bg-nord2",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://missav.fans/en/uncensored-leak",
+            "vod_name": "Uncensored leak",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "block px-4 py-2 text-sm leading-5 text-nord5 bg-nord3 hover:bg-nord2",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "https://missav.fans/en",
+          "name": "最新",
+          "sampleCount": 88,
+          "retainedCount": 54,
+          "droppedCount": 34,
+          "retentionRate": 0.6136,
+          "missingSamples": [
+            {
+              "vod_id": "https://missav.fans/en/vip",
+              "vod_name": "Upgrade VIP",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-nord4",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://missav.fans/en/english-subtitle",
+              "vod_name": "English subtitle",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-nord4",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://missav.fans/en/new",
+              "vod_name": "Recent update",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-nord5 bg-nord3 hover:bg-nord2",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://missav.fans/en/release",
+              "vod_name": "New Releases",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-nord5 bg-nord3 hover:bg-nord2",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://missav.fans/en/uncensored-leak",
+              "vod_name": "Uncensored leak",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-nord5 bg-nord3 hover:bg-nord2",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://missav.fans/en/genres",
+          "name": "分类",
+          "sampleCount": 34,
+          "retainedCount": 0,
+          "droppedCount": 34,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://missav.fans/en/vip",
+              "vod_name": "Upgrade VIP",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-nord4",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://missav.fans/en/english-subtitle",
+              "vod_name": "English subtitle",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-nord4",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://missav.fans/en/new",
+              "vod_name": "Recent update",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-nord5 bg-nord3 hover:bg-nord2",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://missav.fans/en/release",
+              "vod_name": "New Releases",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-nord5 bg-nord3 hover:bg-nord2",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://missav.fans/en/uncensored-leak",
+              "vod_name": "Uncensored leak",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "block px-4 py-2 text-sm leading-5 text-nord5 bg-nord3 hover:bg-nord2",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "uniqueSamples": 144,
+      "uniqueRetained": 110,
+      "uniqueDropped": 34,
+      "retentionRate": 0.7639,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "在 detailPattern 或噪声规则中排除 /en/vip、/en/english-subtitle、/en/new、/en/release、/en/uncensored-leak 等导航路径。",
+        "不要为导航链接补封面；真实视频卡片当前封面保留正常。"
+      ],
+      "errors": [],
+      "suspectedCause": "34 个丢项全部是 /en/vip、/en/english-subtitle、/en/new 等导航菜单链接，不是视频卡片；这是选择器/详情规则误收噪声，不是封面缺失。"
+    },
+    {
+      "configFile": "mrds.json",
+      "key": "cat_mrds",
+      "name": "每日大赛",
+      "base": "https://mrds66.cc/",
+      "enabled": true,
+      "status": "empty-cover",
+      "homepage": {
+        "sampleCount": 20,
+        "retainedCount": 0,
+        "droppedCount": 20,
+        "retentionRate": 0,
+        "missingSamples": [
+          {
+            "vod_id": "https://mrds66.cc/archives/2128390543822409728/",
+            "vod_name": "原创博主妹妹【小月】刚放假换水手服 主动跪下被按头强制深喉 抬腿爆操内射！ 推荐 吃瓜 • 2026 年 12 月 03 日 • 黑料，511吃瓜网",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 1
+            }
+          },
+          {
+            "vod_id": "https://mrds66.cc/archives/2128377614871941120/",
+            "vod_name": "糖心Vlog不良少年特殊惩罚 跪着口活后被阿姨【桥本香菜】按床深插 无套内射灌满求饶！ 推荐 黑料 • 2026 年 12 月 03 日 • 黑料，511吃瓜网",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 1
+            }
+          },
+          {
+            "vod_id": "https://mrds66.cc/archives/2128085803083354112/",
+            "vod_name": "隔墙有逼",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 1
+            }
+          },
+          {
+            "vod_id": "https://mrds66.cc/archives/2128084172270850048/",
+            "vod_name": "现代都市丽人第三季",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 1
+            }
+          },
+          {
+            "vod_id": "https://mrds66.cc/archives/2128085239154987008/",
+            "vod_name": "高颜值反差人妻女上位骑乘 扭动时表情放荡骚穴套弄肉棒到内射 吃瓜 • 2026 年 12 月 02 日 • 黑料，511吃瓜网",
+            "audit": {
+              "contextTag": "article",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 1
+            }
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "https://mrds66.cc/category/newUpdate/",
+          "name": "今日吃瓜",
+          "sampleCount": 9,
+          "retainedCount": 0,
+          "droppedCount": 9,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://mrds66.cc/archives/2126615435759964160/",
+              "vod_name": "511吃瓜原创视频11月合集 热点频出大瓜闪现精彩纷呈炸裂出圈 黑料 • 2026 年 11 月 28 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            },
+            {
+              "vod_id": "https://mrds66.cc/archives/2126157524306874368/",
+              "vod_name": "杭州Dco男模塌房 富婆豪掷88万庆生心疼他穷 转头发现聊骚出轨 跪地被扇耳光骂淫奴相 吃瓜 • 2026 年 11 月 27 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            },
+            {
+              "vod_id": "https://mrds66.cc/archives/2128336019573297152/",
+              "vod_name": "陈志被指2026年12月2日羁押期间身亡 材料称自杀但待权威确认 太子集团资产与资金调查仍在推进 吃瓜 • 2026 年 12 月 03 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            },
+            {
+              "vod_id": "https://mrds66.cc/archives/2128050371389935616/",
+              "vod_name": "快手网红【冉宝的日常】黑料曝光 夫妻专拍大学生女儿胸部视频引诱 低胸镜头停留很久暗示金主出价 推荐 吃瓜 • 2026 年 12 月 02 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            },
+            {
+              "vod_id": "https://mrds66.cc/archives/2127684614495784960/",
+              "vod_name": "抖音百万粉情感主播【王正】骗色翻车 与【周美娜】相爱使其怀孕后抛弃 女主怒发性爱视频曝光渣男面孔 推荐 吃瓜 • 2026 年 12 月 01 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://mrds66.cc/category/rmdg/",
+          "name": "热门大瓜",
+          "sampleCount": 19,
+          "retainedCount": 0,
+          "droppedCount": 19,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://mrds66.cc/archives/2126645326001852416/",
+              "vod_name": "511吃瓜网原创精选十一月【AI成人短剧】TOP10排行榜 推荐 吃瓜 • 2026 年 11 月 30 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            },
+            {
+              "vod_id": "https://mrds66.cc/archives/2124730857174659072/",
+              "vod_name": "山东网红【莉莉安】出轨被曝光后 公公婆婆带十余人上门围堵 女方持刀将众人硬生生赶出家门 推荐 吃瓜 • 2026 年 11 月 23 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            },
+            {
+              "vod_id": "https://mrds66.cc/archives/2123627959871844352/",
+              "vod_name": "春药迷情 乖乖水 融合狂暴欲女让她 又湿又乖 彻底沉沦欲望爆发 臣服在你胯下 任你摆布！ 黑料 • 2026 年 11 月 20 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            },
+            {
+              "vod_id": "https://mrds66.cc/archives/2126151902878355456/",
+              "vod_name": "511吃瓜网原创十一月精选【TOP10排行榜】 oszossyoz高管千金新招数把精液榨光 馨儿师姐户外3女1男开档足交后入放尿 我家妞妞麻绳反绑丝袜调教沉沦！ 推荐 吃瓜 • 2026 年 12 月 03 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            },
+            {
+              "vod_id": "https://mrds66.cc/archives/2128049699605041152/",
+              "vod_name": "哈尔滨道里区洗浴中心突发一氧化碳中毒 职工因欠薪18个月关闭换气阀门 已致34人抢救无效死亡 推荐 黑料 • 2026 年 12 月 02 日 • 黑料，511吃瓜网",
+              "audit": {
+                "contextTag": "article",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 1
+              }
+            }
+          ]
+        }
+      ],
+      "uniqueSamples": 46,
+      "uniqueRetained": 0,
+      "uniqueDropped": 46,
+      "retentionRate": 0,
+      "suspectedSelectors": [
+        ".post-card[data-banner]",
+        "article .post-card[data-banner]"
+      ],
+      "fixSuggestions": [
+        "在卡片背景 fallback 中增加 data-banner 属性读取。",
+        "忽略 loading.jpg 等占位背景；只接受该条目的 data-banner 真实 URL。"
+      ],
+      "errors": [],
+      "suspectedCause": "真实封面在 .post-card[data-banner]，当前列表只读取 img 或 style 背景，未读取 data-banner，导致 46 个候选全部被丢弃。"
+    },
+    {
+      "configFile": "omofun.json",
+      "key": "cat_omofun",
+      "name": "OmoFun动漫",
+      "base": "https://www.omofuns.com/",
+      "enabled": true,
+      "status": "empty-cover",
+      "homepage": {
+        "sampleCount": 74,
+        "retainedCount": 0,
+        "droppedCount": 74,
+        "retentionRate": 0,
+        "missingSamples": [
+          {
+            "vod_id": "https://www.omofuns.com/anime/5fe2e3d8a73fbdf47c0d3be0.html",
+            "vod_name": "新网球王子 U-17世界杯 决赛成员决定战",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://www.omofuns.com/anime/6e26fd6e6d5ef727664b5978.html",
+            "vod_name": "日语简中/2026日语简中/202609集",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://www.omofuns.com/anime/f689a01882f58d16b8216e74.html",
+            "vod_name": "日语简中/2026日语简中/20269集",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://www.omofuns.com/anime/39dda6bdf954158ab7b9a1bc.html",
+            "vod_name": "日语简中/2026日语简中/202610集",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://www.omofuns.com/anime/128f5131a2ea9e8b0be27d8c.html",
+            "vod_name": "日语简中/2026日语简中/20269集",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "https://www.omofuns.com/type/1.html",
+          "name": "日漫",
+          "sampleCount": 36,
+          "retainedCount": 0,
+          "droppedCount": 36,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://www.omofuns.com/anime/5fe2e3d8a73fbdf47c0d3be0.html",
+              "vod_name": "新网球王子 U-17世界杯 决赛成员决定战",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.omofuns.com/anime/6e26fd6e6d5ef727664b5978.html",
+              "vod_name": "日语简中/2026日语简中/202609集",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.omofuns.com/anime/f689a01882f58d16b8216e74.html",
+              "vod_name": "日语简中/2026日语简中/20269集",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.omofuns.com/anime/39dda6bdf954158ab7b9a1bc.html",
+              "vod_name": "日语简中/2026日语简中/202610集",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.omofuns.com/anime/128f5131a2ea9e8b0be27d8c.html",
+              "vod_name": "日语简中/2026日语简中/20269集",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://www.omofuns.com/type/2.html",
+          "name": "国漫",
+          "sampleCount": 36,
+          "retainedCount": 0,
+          "droppedCount": 36,
+          "retentionRate": 0,
+          "missingSamples": [
+            {
+              "vod_id": "https://www.omofuns.com/anime/8f65c36876e5b9493a3b350e.html",
+              "vod_name": "国语/2026国语/202634集",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.omofuns.com/anime/4cb10e962e78f5bf97ddda78.html",
+              "vod_name": "国语/2026国语/202640集",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.omofuns.com/anime/c32d034bd88460dce2673c40.html",
+              "vod_name": "国语/2023国语/202366集",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.omofuns.com/anime/5a84605ac8251987de0623d6.html",
+              "vod_name": "国语/2026国语/202622集",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.omofuns.com/anime/ebeba672b31dc102f571cea8.html",
+              "vod_name": "国语/2026国语/202609集",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "BIaC_ACJijja__JCEEj lazyload",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "uniqueSamples": 122,
+      "uniqueRetained": 0,
+      "uniqueDropped": 122,
+      "retentionRate": 0,
+      "suspectedSelectors": [
+        "a.BIaC_ACJijja__JCEEj[data-original]",
+        "a.lazyload[data-original]",
+        ".stui-banner__item a[data-original]"
+      ],
+      "fixSuggestions": [
+        "从卡片锚点或 banner 锚点读取 data-original，而不是只查找 img。",
+        "详情页可用时应以详情页真实封面回填；不要使用站点占位图。"
+      ],
+      "errors": [],
+      "suspectedCause": "真实封面在 a.BIaC_ACJijja__JCEEj[data-original]（以及 a.lazyload[data-original]），卡片内没有 img，导致 122 个候选全部被丢弃。"
+    },
+    {
+      "configFile": "popjav.json",
+      "key": "cat_popjav",
+      "name": "Popjav",
+      "base": "https://popjav.in/",
+      "enabled": true,
+      "status": "no-samples",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://popjav.in/censored/",
+          "name": "Censored",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        },
+        {
+          "id": "https://popjav.in/uncensored/",
+          "name": "Uncensored",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "检查 base/headers、详情路径规则和页面结构，先恢复候选列表；再复测严格封面保留率。"
+      ],
+      "errors": [],
+      "suspectedCause": "页面请求成功但未解析出候选列表；当前没有证据表明是封面属性导致，不能归入封面零保留。"
+    },
+    {
+      "configFile": "porncgw.json",
+      "key": "cat_porncgw",
+      "name": "PornCGW",
+      "base": "https://porncgw.com/",
+      "enabled": true,
+      "status": "no-samples",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://porncgw.com/",
+          "name": "推荐",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        },
+        {
+          "id": "https://porncgw.com/recommend/",
+          "name": "精选推荐",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "检查 base/headers、详情路径规则和页面结构，先恢复候选列表；再复测严格封面保留率。"
+      ],
+      "errors": [],
+      "suspectedCause": "页面请求成功但未解析出候选列表；当前没有证据表明是封面属性导致，不能归入封面零保留。"
+    },
+    {
+      "configFile": "ppp.json",
+      "key": "cat_ppp",
+      "name": "PPP",
+      "base": "https://ppp.porn/pp1/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 60,
+        "retainedCount": 60,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://ppp.porn/pp1/",
+          "name": "最新",
+          "sampleCount": 60,
+          "retainedCount": 60,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://ppp.porn/categories/91-tanhua/",
+          "name": "探花",
+          "sampleCount": 24,
+          "retainedCount": 24,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 81,
+      "uniqueRetained": 81,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "qinav.json",
+      "key": "cat_qinav",
+      "name": "Qinav",
+      "base": "https://www.qinav.com/",
+      "enabled": true,
+      "status": "no-samples",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://www.qinav.com/",
+          "name": "全部",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "检查 base/headers、详情路径规则和页面结构，先恢复候选列表；再复测严格封面保留率。"
+      ],
+      "errors": [],
+      "suspectedCause": "页面请求成功但未解析出候选列表；当前没有证据表明是封面属性导致，不能归入封面零保留。"
+    },
+    {
+      "configFile": "rou.json",
+      "key": "cat_rou",
+      "name": "Rou",
+      "base": "https://rou.video/home",
+      "enabled": true,
+      "status": "noise-only",
+      "homepage": {
+        "sampleCount": 95,
+        "retainedCount": 94,
+        "droppedCount": 1,
+        "retentionRate": 0.9895,
+        "missingSamples": [
+          {
+            "vod_id": "https://rou.video/v/cmx4xsxsg0004s635zp8s3ez2",
+            "vod_name": "開始觀看",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] py-[9px] rounded-lg border text-sm font-[650] transition-[background-color,filter,color] disabled:opacity-50 disabled:cursor-default max-mob:shrink-0 hover:bg-raised bg-feature-btn text-[#101216] border-transparent hover:brightness-[1.08]",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "https://rou.video/v",
+          "name": "最新视频",
+          "sampleCount": 26,
+          "retainedCount": 26,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://rou.video/home",
+          "name": "首页",
+          "sampleCount": 95,
+          "retainedCount": 94,
+          "droppedCount": 1,
+          "retentionRate": 0.9895,
+          "missingSamples": [
+            {
+              "vod_id": "https://rou.video/v/cmx4xsxsg0004s635zp8s3ez2",
+              "vod_name": "開始觀看",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "inline-flex items-center justify-center gap-2 min-h-[44px] px-[18px] py-[9px] rounded-lg border text-sm font-[650] transition-[background-color,filter,color] disabled:opacity-50 disabled:cursor-default max-mob:shrink-0 hover:bg-raised bg-feature-btn text-[#101216] border-transparent hover:brightness-[1.08]",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "uniqueSamples": 99,
+      "uniqueRetained": 98,
+      "uniqueDropped": 1,
+      "retentionRate": 0.9899,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "按文案和按钮/详情页路径排除“開始觀看”类链接，不计入列表候选。"
+      ],
+      "errors": [],
+      "suspectedCause": "唯一丢项是详情页“開始觀看”按钮，不是列表卡片；属于误收噪声。"
+    },
+    {
+      "configFile": "tinyav.json",
+      "key": "cat_tinyav",
+      "name": "TinyAV",
+      "base": "https://tinyavideo.com/",
+      "enabled": true,
+      "status": "network-error",
+      "homepage": {
+        "sampleCount": 0,
+        "retainedCount": 0,
+        "droppedCount": 0,
+        "retentionRate": null,
+        "missingSamples": []
+      },
+      "categories": [],
+      "uniqueSamples": 0,
+      "uniqueRetained": 0,
+      "uniqueDropped": 0,
+      "retentionRate": null,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "先补 proxy/headers/timeout 并确认目标可达，再复测首页和分类；本次不计入封面提取失败。"
+      ],
+      "errors": [
+        "home: /home timeout after 25000ms"
+      ],
+      "suspectedCause": "首页请求超时或失败，未获得候选页面；不能归因于封面选择器。"
+    },
+    {
+      "configFile": "v91porn.json",
+      "key": "cat_v91porn",
+      "name": "v91porn",
+      "base": "https://v91porn.com/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 43,
+        "retainedCount": 43,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://v91porn.com/",
+          "name": "最新",
+          "sampleCount": 43,
+          "retainedCount": 43,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://v91porn.com/tag",
+          "name": "分类",
+          "sampleCount": 0,
+          "retainedCount": 0,
+          "droppedCount": 0,
+          "retentionRate": null,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 43,
+      "uniqueRetained": 43,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "wangguo.json",
+      "key": "cat_wangguo",
+      "name": "网果短剧",
+      "base": "https://www.duanju2.com/",
+      "enabled": true,
+      "status": "reduced-cover",
+      "homepage": {
+        "sampleCount": 60,
+        "retainedCount": 12,
+        "droppedCount": 48,
+        "retentionRate": 0.2,
+        "missingSamples": [
+          {
+            "vod_id": "https://www.duanju2.com/vod/53667.html",
+            "vod_name": "重生85：我带闺女逆风翻盘",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+              "contextId": "",
+              "anchorClass": "top-line-dot text-overflow",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://www.duanju2.com/vod/53666.html",
+            "vod_name": "2 冷面先生，余生请多指",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+              "contextId": "",
+              "anchorClass": "top-line-dot text-overflow",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://www.duanju2.com/vod/53665.html",
+            "vod_name": "闺蜜穿九零：姐妹联手过日子",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+              "contextId": "",
+              "anchorClass": "top-line-dot text-overflow",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://www.duanju2.com/vod/53589.html",
+            "vod_name": "百万招婿，丈母娘相中了我",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+              "contextId": "",
+              "anchorClass": "top-line-dot text-overflow",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://www.duanju2.com/vod/53627.html",
+            "vod_name": "偷听心声，老婆给我十个亿",
+            "audit": {
+              "contextTag": "li",
+              "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+              "contextId": "",
+              "anchorClass": "top-line-dot text-overflow",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "https://www.duanju2.com/type/duanju.html",
+          "name": "短剧列表",
+          "sampleCount": 24,
+          "retainedCount": 24,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://www.duanju2.com/label/top.html",
+          "name": "排行榜",
+          "sampleCount": 96,
+          "retainedCount": 6,
+          "droppedCount": 90,
+          "retentionRate": 0.0625,
+          "missingSamples": [
+            {
+              "vod_id": "https://www.duanju2.com/vod/21214.html",
+              "vod_name": "7 小天的幸福生活",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+                "contextId": "",
+                "anchorClass": "top-line-dot text-overflow",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.duanju2.com/vod/12655.html",
+              "vod_name": "8 爱如星辰",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+                "contextId": "",
+                "anchorClass": "top-line-dot text-overflow",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.duanju2.com/vod/7330.html",
+              "vod_name": "9 哎呀！皇后娘娘来打工",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+                "contextId": "",
+                "anchorClass": "top-line-dot text-overflow",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.duanju2.com/vod/31893.html",
+              "vod_name": "10 坠入他的一往情深",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+                "contextId": "",
+                "anchorClass": "top-line-dot text-overflow",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            },
+            {
+              "vod_id": "https://www.duanju2.com/vod/26329.html",
+              "vod_name": "11 无敌傻僧下天山",
+              "audit": {
+                "contextTag": "li",
+                "contextClass": "col-lg-2 col-md-4 col-6 v_list ",
+                "contextId": "",
+                "anchorClass": "top-line-dot text-overflow",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "uniqueSamples": 155,
+      "uniqueRetained": 30,
+      "uniqueDropped": 125,
+      "retentionRate": 0.1935,
+      "suspectedSelectors": [
+        ".v_list img.lazyload[data-src]",
+        ".post-grid img[data-src]",
+        ".v_list img[data-src]"
+      ],
+      "fixSuggestions": [
+        "卡片有 data-src 时直接取真实图；无图的文本列表进入详情页补抓 og:image/首图后再输出。",
+        "不要用默认封面填补无图项；无法取得真实封面时继续丢弃。"
+      ],
+      "errors": [],
+      "suspectedCause": "部分列表页使用 img.lazyload[data-src] 可以取图，但排行榜/部分分类是纯文本列表且无封面；当前 155 个候选中仅保留 30 个。"
+    },
+    {
+      "configFile": "xanimu.json",
+      "key": "cat_xanimu",
+      "name": "xanimu",
+      "base": "https://xanimu.ws/",
+      "enabled": true,
+      "status": "noise-only",
+      "homepage": {
+        "sampleCount": 8,
+        "retainedCount": 7,
+        "droppedCount": 1,
+        "retentionRate": 0.875,
+        "missingSamples": [
+          {
+            "vod_id": "https://xanimu.ws/614-naruto-2/",
+            "vod_name": "Naruto",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "label-cat",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "https://xanimu.ws/tag/53406-gta-6/",
+          "name": "gta 6",
+          "sampleCount": 5,
+          "retainedCount": 4,
+          "droppedCount": 1,
+          "retentionRate": 0.8,
+          "missingSamples": [
+            {
+              "vod_id": "https://xanimu.ws/614-naruto-2/",
+              "vod_name": "Naruto",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "label-cat ppopp",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://xanimu.ws/tag/2217-ntr/",
+          "name": "ntr",
+          "sampleCount": 12,
+          "retainedCount": 11,
+          "droppedCount": 1,
+          "retentionRate": 0.9167,
+          "missingSamples": [
+            {
+              "vod_id": "https://xanimu.ws/614-naruto-2/",
+              "vod_name": "Naruto",
+              "audit": {
+                "contextTag": "",
+                "contextClass": "",
+                "contextId": "",
+                "anchorClass": "label-cat ppopp",
+                "imageCount": 0,
+                "images": [],
+                "backgroundNodes": 0
+              }
+            }
+          ]
+        }
+      ],
+      "uniqueSamples": 21,
+      "uniqueRetained": 20,
+      "uniqueDropped": 1,
+      "retentionRate": 0.9524,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "排除 .label-cat 等分类标签；将详情候选限定为真实动画卡片。"
+      ],
+      "errors": [],
+      "suspectedCause": "唯一丢项是 label-cat 分类标签链接 Naruto，不是视频卡片；属于误收噪声。"
+    },
+    {
+      "configFile": "yeguo.json",
+      "key": "cat_yeguo",
+      "name": "野果短剧",
+      "base": "https://yeguodj.com/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 80,
+        "retainedCount": 80,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "https://yeguodj.com/rank/drama/",
+          "name": "排行榜",
+          "sampleCount": 20,
+          "retainedCount": 20,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://yeguodj.com/tag/%E6%AF%8D%E5%AD%90/",
+          "name": "母子",
+          "sampleCount": 20,
+          "retainedCount": 20,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 104,
+      "uniqueRetained": 104,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "youzhi_fennen.json",
+      "key": "cat_youzhi_fennen",
+      "name": "优质粉嫩鲍",
+      "base": "http://qpv.yzfnb8.pics/cn/home/web/",
+      "enabled": true,
+      "status": "ok",
+      "homepage": {
+        "sampleCount": 16,
+        "retainedCount": 16,
+        "droppedCount": 0,
+        "retentionRate": 1,
+        "missingSamples": []
+      },
+      "categories": [
+        {
+          "id": "http://qpv.yzfnb8.pics/cn/home/web/index.php/vod/type/id/20.html",
+          "name": "熟母少妇",
+          "sampleCount": 12,
+          "retainedCount": 12,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "http://qpv.yzfnb8.pics/cn/home/web/index.php/vod/type/id/21.html",
+          "name": "网红直播",
+          "sampleCount": 12,
+          "retainedCount": 12,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 39,
+      "uniqueRetained": 39,
+      "uniqueDropped": 0,
+      "retentionRate": 1,
+      "suspectedSelectors": [],
+      "fixSuggestions": [
+        "当前样本封面保留正常；继续复测分页、搜索和详情页。"
+      ],
+      "errors": [],
+      "suspectedCause": "未发现封面导致的明显丢弃。"
+    },
+    {
+      "configFile": "youzi.json",
+      "key": "cat_youzi",
+      "name": "悠子短剧",
+      "base": "https://youzidj.com/",
+      "enabled": true,
+      "status": "reduced-cover",
+      "homepage": {
+        "sampleCount": 96,
+        "retainedCount": 91,
+        "droppedCount": 5,
+        "retentionRate": 0.9479,
+        "missingSamples": [
+          {
+            "vod_id": "https://youzidj.com/ai-adult/remix/",
+            "vod_name": "柚子魔改",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "catalogue-section-more",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://youzidj.com/dramas/classmates-target-my-teacher-mom/",
+            "vod_name": "被同学盯上的教师妈妈",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://youzidj.com/dramas/diary-of-a-girl-s-fall/",
+            "vod_name": "花期少女堕落日记",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://youzidj.com/dramas/father-s-legacy/",
+            "vod_name": "爸爸的遗产",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          },
+          {
+            "vod_id": "https://youzidj.com/dramas/pleasure-sect-s-top-male-cultivator/",
+            "vod_name": "合欢宗第一男修",
+            "audit": {
+              "contextTag": "",
+              "contextClass": "",
+              "contextId": "",
+              "anchorClass": "",
+              "imageCount": 0,
+              "images": [],
+              "backgroundNodes": 0
+            }
+          }
+        ]
+      },
+      "categories": [
+        {
+          "id": "https://youzidj.com/dramas/forbidden-game/",
+          "name": "查看禁忌游戏",
+          "sampleCount": 16,
+          "retainedCount": 16,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        },
+        {
+          "id": "https://youzidj.com/dramas/the-swap-game/",
+          "name": "查看详情：交换游戏",
+          "sampleCount": 21,
+          "retainedCount": 21,
+          "droppedCount": 0,
+          "retentionRate": 1,
+          "missingSamples": []
+        }
+      ],
+      "uniqueSamples": 104,
+      "uniqueRetained": 99,
+      "uniqueDropped": 5,
+      "retentionRate": 0.9519,
+      "suspectedSelectors": [
+        ".home-hero-slide img.home-hero-image",
+        "picture.responsive-picture img",
+        ".home-hero-slide[data-hero-slide]"
+      ],
+      "fixSuggestions": [
+        "将候选容器提升到 .home-hero-slide，再从同一 slide 内读取真实封面。",
+        "不要把 catalogue-section-more（“更多”）链接算作视频项。"
+      ],
+      "errors": [],
+      "suspectedCause": "Hero 区的图片位于 a.home-hero-image-link 的兄弟节点 .home-hero-slide img.home-hero-image；当前选择器取父级 p，丢掉同一 slide 的封面。"
+    }
+  ],
+  "prioritySources": [
+    {
+      "name": "51视频网",
+      "status": "empty-cover",
+      "uniqueRetained": 0,
+      "uniqueSamples": 68,
+      "suspectedSelectors": [
+        "img.blog-background[z-image-loader-url]",
+        "article meta[itemprop=\"thumbnailUrl\"]",
+        "img[z-image-loader-url]"
+      ]
+    },
+    {
+      "name": "黄色仓库",
+      "status": "empty-cover",
+      "uniqueRetained": 0,
+      "uniqueSamples": 66,
+      "suspectedSelectors": [
+        ".stui-vodlist__box .stui-vodlist__thumb[data-original]",
+        ".stui-vodlist__thumb[data-original]"
+      ]
+    },
+    {
+      "name": "荔枝短剧",
+      "status": "reduced-cover",
+      "uniqueRetained": 44,
+      "uniqueSamples": 124,
+      "suspectedSelectors": [
+        ".vcard .vcard__cover",
+        ".vcard .cover-art__img[src]",
+        ".rank-card .cover-art__img[src]"
+      ]
+    },
+    {
+      "name": "每日大赛",
+      "status": "empty-cover",
+      "uniqueRetained": 0,
+      "uniqueSamples": 46,
+      "suspectedSelectors": [
+        ".post-card[data-banner]",
+        "article .post-card[data-banner]"
+      ]
+    },
+    {
+      "name": "OmoFun动漫",
+      "status": "empty-cover",
+      "uniqueRetained": 0,
+      "uniqueSamples": 122,
+      "suspectedSelectors": [
+        "a.BIaC_ACJijja__JCEEj[data-original]",
+        "a.lazyload[data-original]",
+        ".stui-banner__item a[data-original]"
+      ]
+    },
+    {
+      "name": "网果短剧",
+      "status": "reduced-cover",
+      "uniqueRetained": 30,
+      "uniqueSamples": 155,
+      "suspectedSelectors": [
+        ".v_list img.lazyload[data-src]",
+        ".post-grid img[data-src]",
+        ".v_list img[data-src]"
+      ]
+    },
+    {
+      "name": "悠子短剧",
+      "status": "reduced-cover",
+      "uniqueRetained": 99,
+      "uniqueSamples": 104,
+      "suspectedSelectors": [
+        ".home-hero-slide img.home-hero-image",
+        "picture.responsive-picture img",
+        ".home-hero-slide[data-hero-slide]"
+      ]
+    }
+  ]
+}

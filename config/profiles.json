@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "defaultProfile": "all",
+  "profiles": {
+    "r18": {
+      "label": "R18",
+      "description": "成人内容订阅源",
+      "match": {
+        "all": [
+          {
+            "field": "contentRating",
+            "op": "eq",
+            "value": "r18"
+          }
+        ]
+      }
+    },
+    "general": {
+      "label": "常规",
+      "description": "一般向内容订阅源",
+      "match": {
+        "all": [
+          {
+            "field": "contentRating",
+            "op": "eq",
+            "value": "general"
+          }
+        ]
+      }
+    },
+    "anime": {
+      "label": "动漫",
+      "description": "一般向动漫订阅源",
+      "match": {
+        "all": [
+          {
+            "field": "contentRating",
+            "op": "eq",
+            "value": "general"
+          },
+          {
+            "field": "genres",
+            "op": "contains",
+            "value": "anime"
+          }
+        ]
+      }
+    },
+    "all": {
+      "label": "全部",
+      "description": "不过滤内容，收录全部站点",
+      "match": {}
+    }
+  }
+}

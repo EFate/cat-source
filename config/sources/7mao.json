@@ -3,16 +3,16 @@
   "name": "7猫短剧",
   "base": "https://7maodj.com/",
   "sourceFile": "7猫短剧.json",
-  "detailPattern": "/play/[^/]+/?$",
+  "detailPattern": "/(?:play|drama)/[^/?#]+",
   "searchPaths": [
     "/search/{wd}/",
     "/search?q={wd}"
   ],
-  "homePages": [
-    "/channel/"
+  "homePages": [],
+  "categoryPages": [],
+  "contentRating": "r18",
+  "genres": [
+    "short-drama"
   ],
-  "categoryPages": [
-    "/channel/",
-    "/topic/"
-  ]
+  "coverFromDetail": false
 }

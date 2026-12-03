@@ -7,5 +7,10 @@
   "searchPaths": [
     "/search/{wd}/",
     "/?s={wd}"
-  ]
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "video"
+  ],
+  "coverFromDetail": false
 }

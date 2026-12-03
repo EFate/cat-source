@@ -8,5 +8,9 @@
     "/search/{wd}/",
     "/search?q={wd}",
     "/?s={wd}"
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "video"
   ]
 }

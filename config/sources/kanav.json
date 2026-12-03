@@ -27,5 +27,9 @@
       "type_id": "https://kanav.ad/index.php/vod/type/id/20.html",
       "type_name": "动漫番剧"
     }
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "video"
   ]
 }

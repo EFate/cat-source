@@ -1,0 +1,11 @@
+{
+  "key": "cat_91dongman",
+  "name": "91动漫",
+  "base": "https://91dongman.net/",
+  "sourceFile": "91动漫.json",
+  "detailPattern": "/(?:anime|manga|ai)/[^?#]*\\d+/?$",
+  "searchPaths": [
+    "/search/?wd={wd}",
+    "/search/{wd}/"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "key": "cat_qinav",
+  "name": "Qinav",
+  "base": "https://www.qinav.com/",
+  "sourceFile": "Qinav-视频源.json",
+  "detailPattern": "/video/\\d+\\.html",
+  "searchPaths": [
+    "/search/{wd}.html",
+    "/search/{wd}/"
+  ]
+}

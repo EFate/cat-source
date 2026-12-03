@@ -1,0 +1,17 @@
+{
+  "key": "cat_rou",
+  "name": "Rou",
+  "base": "https://rou.video/home",
+  "sourceFile": "Rou.json",
+  "detailPattern": "^/(?:v|s)/[^/]+$",
+  "searchPaths": [
+    "/search?q={wd}"
+  ],
+  "homePages": [
+    "/v"
+  ],
+  "categoryPages": [
+    "/cat",
+    "/series"
+  ]
+}

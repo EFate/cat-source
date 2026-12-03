@@ -1,0 +1,12 @@
+{
+  "name": "my-source",
+  "version": "0.1.0",
+  "sourcesDir": ".",
+  "host": "127.0.0.1",
+  "port": 3006,
+  "apiBaseUrl": "",
+  "sourceTimeoutMs": 20000,
+  "httpTimeoutMs": 12000,
+  "cacheTtlMs": 5000,
+  "maxCacheEntries": 500
+}

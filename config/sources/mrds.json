@@ -1,0 +1,11 @@
+{
+  "key": "cat_mrds",
+  "name": "每日大赛",
+  "base": "https://mrds66.cc/",
+  "sourceFile": "每日大赛-视频源.json",
+  "detailPattern": "(?:\\d+\\.html|/archives?/|/post/|/video/)",
+  "searchPaths": [
+    "/?s={wd}",
+    "/search/{wd}/"
+  ]
+}

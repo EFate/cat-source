@@ -1,0 +1,11 @@
+{
+  "key": "cat_youai",
+  "name": "尤爱视频",
+  "base": "https://lso.lozhy.top/",
+  "sourceFile": "尤爱视频-视频源.json",
+  "detailPattern": "/(?:video|detail|vod)/",
+  "searchPaths": [
+    "/search/{wd}/",
+    "/?s={wd}"
+  ]
+}

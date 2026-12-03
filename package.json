@@ -1,0 +1,54 @@
+{
+  "name": "cat-source-forge",
+  "version": "1.2.0",
+  "description": "CatPaw-compatible source runtime, validation and packaging toolkit.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "cat-source-forge": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run clean && tsc -p tsconfig.test.json && node --test .test-dist/tests",
+    "dev": "tsx watch src/cli/index.ts serve",
+    "start": "node dist/cli/index.js serve",
+    "forge": "tsx src/cli/index.ts",
+    "prepublishOnly": "npm run build && npm test",
+    "sources:generate": "node scripts/generate-sources.mjs",
+    "sources:check": "node scripts/generate-sources.mjs --check",
+    "build:catpaw": "node scripts/build-catpaw.mjs",
+    "release": "npm run sources:generate && npm run build:catpaw",
+    "audit:sites": "node scripts/audit-sites.mjs"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "cheerio": "^1.2.0",
+    "fastify": "^4.29.1",
+    "iconv-lite": "^0.7.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ]
+}

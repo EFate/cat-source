@@ -1,0 +1,10 @@
+{
+  "key": "cat_taiav",
+  "name": "Taiav",
+  "base": "https://taiav.com/",
+  "sourceFile": "Taiav.json",
+  "detailPattern": "^/cn/movie/[^/]+$",
+  "searchPaths": [
+    "/cn/search?q={wd}"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "key": "cat_youzhi_fennen",
+  "name": "优质粉嫩鲍",
+  "base": "http://qpv.yzfnb8.pics/cn/home/web/",
+  "sourceFile": "优质粉嫩鲍-视频源.json",
+  "detailPattern": "/index\\.php/vod/(?:detail|play)/",
+  "searchPaths": [
+    "/index.php/vod/search.html?wd={wd}",
+    "/search/{wd}/"
+  ]
+}

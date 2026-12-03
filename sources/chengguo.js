@@ -6,9 +6,12 @@ import { URL } from 'url';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
 const ASSET_MEDIA_RE = /\.(?:m3u8|mp4|webm|flv|mkv)(?:[?#]|$)/i;
 const ASSET_RE = /\.(?:css|js|json|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot)(?:[?#]|$)/i;
-const CONTAINER_SELECTOR = 'article,li,.item,.card,.post,.video-item,.vodlist_item,.vodlist,.module-item,.module-card,.public-list-box,.stui-vodlist__box,.stui-vodlist__item,.rb-card,.card-link,.anime-item,.video-card,.drama-card,.list-item,.thumb,.media';
+const CONTAINER_SELECTOR = 'article,li,.item,.card,.post,.video-item,.vodlist_item,.vodlist,.module-item,.module-card,.public-list-box,.stui-vodlist__box,.stui-vodlist__item,.rb-card,.card-link,.anime-item,.video-card,.drama-card,.list-item,.thumb,.media,.scard,.studio-drama-card,.studio-clip-card,.clip-card,.short-card,.episode-card';
+const CATEGORY_PATH_RE = /(?:category|channel|clipcat|clips|dramas|tag|label|topic|collection|series|type|sort|genre|rank|game|short|vodtype|show|list|studio|classification|cat)(?:[/?#]|$)/i;
+const CATEGORY_CONTAINER_SELECTOR = 'nav,header,aside,.topnav,.m-nav,.sidebar,.side-nav,.menu,.studio-mobile-nav,.studio-category-grid,.channel-nav,.category-nav,.label-nav,.filter-nav,[class*="category"],[class*="channel"],[class*="sidebar"],[class*="nav"]';
+const EXACT_NAV_RE = /^(首页|返回首页|登录|注册|搜索|更多|查看全部|全部|上一页|下一页|尾页|末页|关于我们|联系我们|用户协议|隐私政策|APP下载|下载APP|官方公告|最新地址|官方电报|官方推特|加入我们|商务合作|友情链接|站点地图|返回顶部)$/i;
 const NAV_TEXT_RE = /^(首页|分类|最新|热门|排行|排行榜|全部|更多|查看全部|上一页|下一页|登录|注册|搜索|标签|专题|频道|动漫|漫画|社区|短剧|视频|电影|剧集|综艺)$/i;
-const NOISE_RE = /登录|注册|忘记密码|找回密码|发布页|下载APP|APP下载|商务合作|广告|友情链接|投稿|常见问题|隐私政策|服务条款|举报|客服|返回首页|上一页|下一页|导航|包养|嗨聊|求瓜|福利应用|合规声明|回家的路|加入我们|关于我们|联系我们|用户协议|版权声明|站点地图|\{\{|\}\}/i;
+const NOISE_RE = /登录|注册|忘记密码|找回密码|发布页|下载APP|APP下载|商务合作|广告|友情链接|投稿|常见问题|隐私政策|服务条款|举报|客服|返回首页|上一页|下一页|导航|包养|嗨聊|求瓜|福利应用|合规声明|回家的路|加入我们|关于我们|联系我们|用户协议|版权声明|站点地图|官方QQ群|官方电报|官方推特|官方公告|最新地址|\{\{|\}\}/i;
 
 function cleanText(value) {
   let text = String(value == null ? '' : value).replace(/<[^>]*>/g, ' ');
@@ -32,6 +35,7 @@ function normalizeName(value) {
   name = name
     .replace(/^\s*(?:更新中|更新至|已更新至|全\s*\d+\s*集|HD|超清|正片|第\s*\d+\s*[集话])\s*[:：]?\s*/i, '')
     .replace(/\s*(?:立即播放|在线播放|查看详情|详情|播放)\s*$/i, '')
+    .replace(/\s*(?:海报|封面|图片|海報|封面圖)\s*$/i, '')
     .trim();
   return name.slice(0, 120);
 }
@@ -113,8 +117,9 @@ function looksLikeDetail(url, source) {
   } catch {
     path = u;
   }
+  if (CATEGORY_PATH_RE.test(path)) return false;
   if (detailRegex(source).test(path)) return true;
-  if (/\d{2,}/.test(path) && !/\/(?:category|channel|tag|type|label|search|find|site|new|hot|rank)\//i.test(path)) return true;
+  if (/\d{2,}/.test(path) && !/\/(?:category|channel|tag|type|label|search|find|site|new|hot|rank|clipcat|clips|game)\//i.test(path)) return true;
   return false;
 }
 
@@ -191,124 +196,20 @@ function pickTitle($, fallback = '') {
   return fallback;
 }
 
-const COVER_ATTRS = ['data-src', 'data-original', 'data-lazy-src', 'data-lazy', 'data-echo', 'data-url', 'data-img', 'data-image', 'data-cover', 'data-poster', 'data-banner', 'data-background-image', 'data-background', 'z-image-loader-url', 'img', 'poster', 'srcset', 'src', 'style'];
-const BAD_COVER_RE = /(?:loading|placeholder|spacer|blank|transparent|1x1|social-default|default-image|no-image|nopic|no_pic|icon-black|icon-close|logo|navbar|search@|@3x|flags\/|avatar|favicon|close\.png|loading\.gif|\.svg(?:\?|$))/i;
-
-function cssCover(value) {
-  const match = String(value || '').match(/url\((['"]?)(.*?)\1\)/i);
-  return match ? match[2] : '';
-}
-
-function coverFromNode($, node, pageUrl) {
-  const $node = $(node);
-  for (const attr of COVER_ATTRS) {
-    let raw = $node.attr(attr);
-    if (!raw) continue;
-    if (attr === 'style') raw = cssCover(raw);
-    if (attr === 'srcset') raw = String(raw).split(',')[0].trim().split(/\s+/)[0];
-    raw = String(raw).replace(/\\u002F/gi, '/').replace(/\\\//g, '/').trim();
-    const pic = absoluteUrl(raw, pageUrl);
-    if (pic && !/^data:/i.test(pic) && !BAD_COVER_RE.test(pic)) return pic;
-  }
-  return '';
-}
-
-function extractNuxtCovers($) {
-  const map = new Map();
-  const raw = $('script#__NUXT_DATA__').html() || $('script[type="application/json"][data-nuxt-data]').html();
-  if (!raw) return map;
-  let data;
-  try { data = JSON.parse(raw); } catch { return map; }
-  const resolve = (value, depth = 0) => {
-    if (depth > 3) return value;
-    if (typeof value === 'number' && value >= 0 && value < data.length) return resolve(data[value], depth + 1);
-    return value;
-  };
-  for (const item of data) {
-    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
-    const title = resolve(item.title ?? item.name ?? item.dramaName ?? item.coverTitle);
-    const cover = resolve(item.coverUrl ?? item.imageUrl ?? item.thumbUrl ?? item.thumbImageUrl ?? item.poster ?? item.cover);
-    if (typeof title === 'string' && typeof cover === 'string' && /^https?:/i.test(cover) && !BAD_COVER_RE.test(cover)) {
-      const key = normalizeName(title);
-      if (key && !map.has(key)) map.set(key, cover);
-    }
-  }
-  return map;
-}
-
-function extractJsonLdCover($, pageUrl) {
-  let found = '';
-  $('script[type="application/ld+json"]').each((_, el) => {
-    if (found) return;
-    try {
-      const data = JSON.parse($(el).html() || '{}');
-      const queue = [data];
-      while (queue.length && !found) {
-        const current = queue.shift();
-        if (!current || typeof current !== 'object') continue;
-        for (const key of ['thumbnailUrl', 'image', 'poster', 'cover']) {
-          const value = current[key];
-          if (typeof value === 'string') {
-            const pic = absoluteUrl(value, pageUrl);
-            if (pic && !/^data:/i.test(pic) && !BAD_COVER_RE.test(pic)) found = pic;
-          } else if (value && typeof value === 'object') queue.push(value);
-        }
-      }
-    } catch {}
-  });
-  return found;
-}
-
-function extractCover($, context, pageUrl, includeParents = false) {
-  const scopes = [];
-  if (context && context.length) {
-    scopes.push(context);
-    if (includeParents) {
-      const parent = context.parent();
-      if (parent.length) scopes.push(parent);
-      const grand = parent.parent();
-      if (grand.length) scopes.push(grand);
-    }
-  }
-  for (const scope of scopes) {
-    let pic = '';
-    const nodes = scope.find('img,source,video,[data-banner],[data-background-image],[data-cover],[data-poster],[style]').addBack('img,source,video,[data-banner],[data-background-image],[data-cover],[data-poster],[style]');
-    nodes.each((_, el) => {
-      if (!pic) pic = coverFromNode($, el, pageUrl);
-    });
-    if (pic) return pic;
-  }
-  const jsonLd = extractJsonLdCover($, pageUrl);
-  if (jsonLd) return jsonLd;
-  const nuxtCovers = extractNuxtCovers($);
-  if (context && context.length && nuxtCovers.size) {
-    const name = normalizeName(context.text());
-    if (name) {
-      const exact = nuxtCovers.get(name);
-      if (exact) return exact;
-      for (const [key, cover] of nuxtCovers) {
-        if (name.includes(key) || key.includes(name)) return cover;
-      }
-    }
-  }
-  return '';
-}
-
 function pickPic($, pageUrl) {
-  const meta = $('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content');
-  const metaPic = absoluteUrl(meta, pageUrl);
-  if (metaPic && !/^data:/i.test(metaPic) && !BAD_COVER_RE.test(metaPic)) return metaPic;
-  const jsonLd = extractJsonLdCover($, pageUrl);
-  if (jsonLd) return jsonLd;
-  const root = $('article,.post-card,.detail,.video-detail,.video-cover,.detail-content,#main,body').first();
-  let cover = extractCover($, root, pageUrl);
-  if (cover) return cover;
-  $('img').each((_, el) => {
-    if (cover) return;
-    const pic = coverFromNode($, el, pageUrl);
-    if (pic) cover = pic;
-  });
-  return cover || '';
+  const selectors = [
+    'meta[property="og:image"]',
+    'meta[name="twitter:image"]',
+    '.poster img,.detail img,.video-cover img,.cover img,.post-thumb img,.thumb img,.vodlist_thumb img,article img',
+    'img',
+  ];
+  for (const selector of selectors) {
+    const node = $(selector).first();
+    const raw = selector.startsWith('meta') ? node.attr('content') : (node.attr('data-src') || node.attr('data-original') || node.attr('data-lazy-src') || node.attr('src'));
+    const pic = absoluteUrl(raw, pageUrl);
+    if (pic && !/^data:/i.test(pic)) return pic;
+  }
+  return '';
 }
 
 function pickDescription($) {
@@ -330,8 +231,11 @@ function extractClasses($, pageUrl, source) {
     const $a = $(el);
     const href = absoluteUrl($a.attr('href'), pageUrl);
     if (!href || !sameOrigin(href, source.base) || isAsset(href)) return;
-    const name = cleanText($a.attr('title') || $a.text()).slice(0, 24);
-    if (!name || name.length > 24 || NAV_TEXT_RE.test(name) === false && name.length > 16) return;
+    const name = cleanText($a.attr('title') || $a.attr('aria-label') || $a.text())
+      .replace(/[↗›»→\s]+$/g, '')
+      .trim()
+      .slice(0, 32);
+    if (!name || name.length > 32 || /^\d+$/.test(name) || EXACT_NAV_RE.test(name)) return;
     if (isNoise(name, href) || looksLikeDetail(href, source)) return;
     let path = '';
     try {
@@ -339,8 +243,12 @@ function extractClasses($, pageUrl, source) {
     } catch {
       return;
     }
-    if (!/(?:category|channel|tag|type|label|anime|manga|community|site|new|hot|rank|show|list|video)/i.test(path) && path !== '/') return;
-    if (!found.has(href)) found.set(href, name);
+    if (!path || path === '/' || !CATEGORY_PATH_RE.test(path)) return;
+    if (/\/(?:find|search|login|register|user|account|play|watch|detail|watchclip)(?:\/|$)/i.test(path)) return;
+    const $scope = $a.closest(CATEGORY_CONTAINER_SELECTOR);
+    if (!$scope.length && name.length > 12) return;
+    const key = href.replace(/#.*$/, '');
+    if (!found.has(key)) found.set(key, name);
   });
   const classes = [...found.entries()].map(([type_id, type_name]) => ({ type_id, type_name }));
   return classes.length ? classes : (source.fallbackClasses || [{ type_id: source.base, type_name: '全部' }]);
@@ -353,48 +261,38 @@ function candidateItems($, pageUrl, source) {
     const $a = $(el);
     const href = absoluteUrl($a.attr('href'), pageUrl);
     if (!href || !/^https?:/i.test(href) || !sameOrigin(href, source.base) || isAsset(href)) return;
-    if (isNoise('', href)) return;
+    if (isNoise('', href) || $a.closest('nav,header,footer').length) return;
+    let path = '';
+    try { path = new URL(href).pathname; } catch { return; }
+    if (CATEGORY_PATH_RE.test(path) || /^\/(?:find|search|api)\//i.test(path) || /^\/api\.php/i.test(path)) return;
     const $container = $a.closest(CONTAINER_SELECTOR).first();
-    const context = $container.length ? $container : $a.parent();
-    if (context.find('a[href]').length > 8) return;
-    const titleNode = context.find('h1,h2,h3,h4,.title,.post-card-title,.vcard__ct,.entry-title,.video-title,.card-title,.item-title').first();
-    const rawText = cleanText($a.attr('title') || titleNode.text() || $a.find('img').attr('alt') || $a.text() || context.text());
+    const context = $container.length ? $container : (/card|group|item|video|post|thumb|scard/i.test($a.attr('class') || '') ? $a : $a.parent());
+    if (context.find('a[href]').length > 12) return;
+    const titleNode = context.find('h1,h2,h3,h4,.title,.entry-title,.video-title,.card-title,.item-title,.card-name,.scard-name').first();
+    const rawText = cleanText($a.attr('title') || titleNode.text() || $a.find('img').attr('alt') || context.text() || $a.text());
     const name = normalizeName(rawText);
     if (!name || name.length < 1 || name.length > 120 || isNoise(name, href)) return;
     const detail = looksLikeDetail(href, source);
-    const pic = extractCover($, context, pageUrl);
+    const img = context.find('img').first();
+    const pic = absoluteUrl(img.attr('data-src') || img.attr('data-original') || img.attr('data-lazy-src') || img.attr('src'), pageUrl);
     let score = 0;
     if (detail) score += 7;
     if (pic) score += 3;
     if ($container.length) score += 2;
-    if (/item|card|post|video|vod|list|movie|drama|module|thumb|box/i.test($container.attr('class') || '')) score += 3;
+    if ($container.is('article') || /item|card|post|video|vod|list|movie|drama|module|thumb|box|scard/i.test($container.attr('class') || '')) score += 3;
     if (NAV_TEXT_RE.test(name)) score -= 8;
     if (!detail && !pic) score -= 4;
     if (name.length > 60) score -= 2;
-    if (/\/(?:category|channel|tag|type|label|search|find|site|new|hot|rank|login|register)\//i.test(href) && !detail) score -= 7;
-    if (score < 4 || seen.has(href)) return;
-    seen.add(href);
-    const remark = cleanText(context.find('.remarks,.remark,.note,.duration,.meta,.episode,.card-remark,.status').first().text());
-    items.push({ vod_id: href, vod_name: name, vod_pic: pic, vod_remarks: remark, _score: score, _index: index });
+    if (score < 4) return;
+    const canonical = href.replace(/#.*$/, '');
+    if (seen.has(canonical)) return;
+    seen.add(canonical);
+    const remark = cleanText(context.find('.remarks,.remark,.note,.duration,.meta,.episode,.card-remark,.status,.scard-dur').first().text());
+    items.push({ vod_id: canonical, vod_name: name, vod_pic: pic, vod_remarks: remark, _score: score, _index: index });
   });
-  const nuxtCovers = extractNuxtCovers($);
-  if (nuxtCovers.size) {
-    for (const item of items) {
-      if (item.vod_pic) continue;
-      const title = normalizeName(item.vod_name);
-      let hit = nuxtCovers.get(title);
-      if (!hit) {
-        for (const [key, cover] of nuxtCovers) {
-          if (title.includes(key) || key.includes(title)) { hit = cover; break; }
-        }
-      }
-      if (hit) item.vod_pic = hit;
-    }
-  }
-
   return items
     .sort((a, b) => b._score - a._score || a._index - b._index)
-    .slice(0, 100)
+    .slice(0, 200)
     .map(({ _score, _index, ...item }) => item);
 }
 
@@ -412,25 +310,48 @@ function findNext($, pageUrl) {
   return next;
 }
 
+function findPageLink($, pageUrl, page) {
+  let found = '';
+  $('a[href]').each((_, el) => {
+    if (found) return;
+    const $a = $(el);
+    const text = cleanText($a.text());
+    const dataPage = Number.parseInt(String($a.attr('data-page') || ''), 10);
+    const ariaPage = Number.parseInt((String($a.attr('aria-label') || '').match(/(?:第\s*)?(\d+)\s*页?/) || [])[1] || '', 10);
+    const textPage = /^\d+$/.test(text) ? Number.parseInt(text, 10) : NaN;
+    if (textPage !== page && dataPage !== page && ariaPage !== page) return;
+    const href = absoluteUrl($a.attr('href'), pageUrl);
+    if (href && !isAsset(href) && !/^javascript:/i.test(href)) found = href;
+  });
+  return found;
+}
+
 function pageCount($, pageUrl, page, hasNext) {
-  if (hasNext) return page + 1;
   let max = page;
   $('a[href]').each((_, el) => {
-    const text = cleanText($(el).text());
-    if (!/^\d+$/.test(text)) return;
-    const href = absoluteUrl($(el).attr('href'), pageUrl);
-    if (!href || !sameOrigin(href, pageUrl)) return;
-    max = Math.max(max, Number.parseInt(text, 10) || page);
+    const $a = $(el);
+    const text = cleanText($a.text());
+    const dataPage = Number.parseInt(String($a.attr('data-page') || ''), 10);
+    const href = absoluteUrl($a.attr('href'), pageUrl);
+    let candidate = 0;
+    if (/^\d+$/.test(text)) candidate = Number.parseInt(text, 10);
+    else if (Number.isInteger(dataPage)) candidate = dataPage;
+    if (!candidate && href) {
+      const match = href.match(/[?&]page=(\d+)|\/page\/(\d+)/i);
+      if (match) candidate = Number.parseInt(match[1] || match[2], 10);
+    }
+    if (candidate > max) max = candidate;
   });
-  return max;
+  if (hasNext && max === page) max = page + 1;
+  return Math.min(Math.max(max, page), 999);
 }
 
 function findMediaValue(value, pageUrl, depth = 0) {
   if (depth > 5 || value == null) return '';
   if (typeof value === 'string') {
-    const text = value.replace(/\\u002F/gi, '/').replace(/\\\//g, '/').trim();
-    if (!/(?:m3u8|mp4|manifest|playlist|master)/i.test(text)) return '';
-    const url = absoluteUrl(text, pageUrl);
+    const raw = value.replace(/\\u002F/gi, '/').replace(/\\\//g, '/').trim();
+    if (!/(?:m3u8|mp4|manifest|playlist|master)/i.test(raw)) return '';
+    const url = absoluteUrl(raw, pageUrl);
     return url && isMedia(url) ? url : '';
   }
   if (Array.isArray(value)) {
@@ -441,11 +362,11 @@ function findMediaValue(value, pageUrl, depth = 0) {
     return '';
   }
   if (typeof value === 'object') {
-    const keys = ['video', 'main', 'streams', 'playURL', 'playUrl', 'videoUrl', 'video_url', 'contentUrl', 'streamUrl', 'manifest', 'url', 'src', 'hevc', 'source'];
-    for (const key of keys) {
-      if (!(key in value)) continue;
-      const found = findMediaValue(value[key], pageUrl, depth + 1);
-      if (found) return found;
+    for (const key of ['contentUrl', 'video', 'main', 'streams', 'playURL', 'playUrl', 'videoUrl', 'video_url', 'streamUrl', 'manifest', 'url', 'src']) {
+      if (key in value) {
+        const found = findMediaValue(value[key], pageUrl, depth + 1);
+        if (found) return found;
+      }
     }
     for (const item of Object.values(value)) {
       const found = findMediaValue(item, pageUrl, depth + 1);
@@ -464,55 +385,6 @@ function extractJsonLdMedia($, pageUrl) {
   return found;
 }
 
-function extractConfigMedia($, pageUrl) {
-  let found = '';
-  $('[data-config]').each((_, el) => {
-    if (found) return;
-    try { found = findMediaValue(JSON.parse($(el).attr('data-config') || '{}'), pageUrl); } catch {}
-  });
-  return found;
-}
-
-function extractMacPlayerMedia(html, pageUrl) {
-  const match = String(html || '').match(/var\s+player_data\s*=\s*(\{[\s\S]*?\})<\/script>/i);
-  if (!match) return '';
-  try {
-    const data = JSON.parse(match[1]);
-    let raw = String(data.url || '');
-    if (!raw) return '';
-    const decoded = Buffer.from(raw, 'base64').toString('utf8');
-    if (decoded !== raw && /^%[0-9a-f]{2}/i.test(decoded)) raw = decodeURIComponent(decoded);
-    else raw = decoded;
-    return findMediaValue(raw, pageUrl);
-  } catch {
-    return '';
-  }
-}
-
-async function resolveDynamicPlayback($, html, pageUrl, source) {
-  const episode = String(html || '').match(/data-episode-id=["']([^"']+)/i)?.[1] || '';
-  const videoId = String(html || '').match(/data-video-id=["']([^"']+)/i)?.[1] || '';
-  if (!episode && !videoId) return null;
-  try {
-    const endpoint = episode
-      ? new URL('/api/dm/anime/episodes/' + encodeURIComponent(episode) + '/playback', pageUrl).href
-      : new URL('/api/videos/' + encodeURIComponent(videoId) + '/playback', pageUrl).href;
-    const response = await axios.post(endpoint, {}, {
-      headers: { ...headersFor(pageUrl, source), 'Content-Type': 'application/json' },
-      timeout: source.timeout || 15000,
-      validateStatus: () => true,
-    });
-    if (response.status < 200 || response.status >= 400) return null;
-    const url = findMediaValue(response.data, pageUrl);
-    if (!url) return null;
-    const cdn = response.data?.data?.cdn || {};
-    const header = cdn.authKey && cdn.authValue ? { [cdn.authKey]: cdn.authValue } : {};
-    return { url, header };
-  } catch {
-    return null;
-  }
-}
-
 function extractPlayLinks($, html, pageUrl) {
   const result = new Map();
   const add = (raw, label) => {
@@ -520,39 +392,82 @@ function extractPlayLinks($, html, pageUrl) {
     if (!url || /^(?:javascript|data|blob):/i.test(url)) return;
     if (!isMedia(url) && !/^https?:/i.test(url)) return;
     if (!isMedia(url) && isAsset(url)) return;
-    const key = url;
-    if (!result.has(key)) result.set(key, normalizeName(label) || `第${result.size + 1}集`);
+    if (!result.has(url)) result.set(url, normalizeName(label) || `第${result.size + 1}集`);
   };
   $('video[src],source[src]').each((_, el) => add($(el).attr('src'), '正片'));
   $('iframe[src]').each((_, el) => {
     const raw = $(el).attr('src');
     if (raw && !/广告|ads?|banner|popunder/i.test(raw)) add(raw, '线路');
   });
-  $('a[href]').each((_, el) => {
-    const href = absoluteUrl($(el).attr('href'), pageUrl);
+  const playlist = $('.playlist,.play-list,.episode-list,.episodes,.vodplay,.vod-play,.play-source,.playlist-item,.episode-item,.stui-content__playlist,.module-play-list,.playlist-content').first();
+  const anchors = playlist.length ? playlist.find('a[href]') : $('a[href]');
+  anchors.each((_, el) => {
+    const $a = $(el);
+    const href = absoluteUrl($a.attr('href'), pageUrl);
     if (!href || !/^https?:/i.test(href) || (isAsset(href) && !isMedia(href))) return;
-    const label = cleanText($(el).attr('title') || $(el).text());
-    const isPlayHref = isMedia(href) || /\/(?:play|player|vodplay|watch|episode|video)\//i.test(href);
-    if (!isPlayHref || (isNoise(label, href) && !isMedia(href))) return;
-    if (/\/(?:category|channel|tag|type|label|search|find|site|new|hot|rank)\//i.test(href) && !isMedia(href)) return;
+    if (!/\/(?:play|player|vodplay|watch|episode)\//i.test(href) && !isMedia(href)) return;
+    if (!playlist.length && $a.closest('.scard,.card,.feed,.related,.recommend,.studio-latest-section,.studio-clips-section').length) return;
+    const label = cleanText($a.attr('title') || $a.text());
+    if (isNoise(label, href) && !isMedia(href)) return;
     add(href, label);
   });
-  const plain = String(html || '').replace(/\\\//g, '/').match(/https?:\/\/[^\s"'<>]+?\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?/gi) || [];
-  for (const url of plain) add(url, '直链');
-  return [...result.entries()].map(([url, name]) => `${name}$${url}`).slice(0, 300);
+  const primary = extractJsonLdMedia($, pageUrl);
+  if (primary) add(primary, '正片');
+  return [...result.entries()].map(([url, name]) => name + '$' + url).slice(0, 300);
+}
+
+function extractPlayerScriptMedia(html, pageUrl) {
+  const text = String(html || '').replace(/\\\//g, '/');
+  const token = (text.match(/var\s+token\s*=\s*['"]([^'"]+)/i) || [])[1] || '';
+  const candidates = [];
+  for (const pattern of [
+    /var\s+m3u8\s*=\s*['"]([^'"]+)/i,
+    /(?:url|src|video)\s*:\s*['"]([^'"]+?(?:\.m3u8|\.mp4)[^'"]*)/i,
+  ]) {
+    const match = text.match(pattern);
+    if (match && match[1]) candidates.push(match[1]);
+  }
+  for (const match of text.matchAll(/(?:https?:)?\/\/[^\s"'<>]+?\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?/gi)) candidates.push(match[0]);
+  for (let raw of candidates) {
+    raw = String(raw || '').replace(/\\u002F/gi, '/').replace(/\\\//g, '/');
+    if (!raw) continue;
+    if (token && !raw.includes('token=') && !/^https?:/i.test(raw)) raw += (raw.includes('?') ? '&' : '?') + 'token=' + token;
+    const url = absoluteUrl(raw, pageUrl);
+    if (url && isMedia(url)) return url;
+  }
+  return '';
 }
 
 function extractDirectMedia($, html, pageUrl) {
-  const config = extractConfigMedia($, pageUrl) || extractJsonLdMedia($, pageUrl) || extractMacPlayerMedia(html, pageUrl);
-  if (config) return config;
   const candidates = [];
-  $('video[src],source[src]').each((_, el) => candidates.push($(el).attr('src')));
-  $('iframe[src]').each((_, el) => candidates.push($(el).attr('src')));
+  $('video,source').each((_, el) => {
+    const $el = $(el);
+    for (const attr of ['src', 'data-src', 'data-url', 'data-video', 'data-play', 'data-file', 'data-m3u8']) {
+      const value = $el.attr(attr);
+      if (value && !/^javascript:/i.test(value)) candidates.push(value);
+    }
+  });
+  $('meta[property="og:video"],meta[property="og:video:url"],meta[name="twitter:player:stream"]').each((_, el) => {
+    const value = $(el).attr('content');
+    if (value) candidates.push(value);
+  });
+  $('[data-src],[data-url],[data-video],[data-play],[data-file],[data-m3u8]').slice(0, 120).each((_, el) => {
+    const $el = $(el);
+    for (const attr of ['data-src', 'data-url', 'data-video', 'data-play', 'data-file', 'data-m3u8']) {
+      const value = $el.attr(attr);
+      if (value && !/^javascript:/i.test(value)) candidates.push(value);
+    }
+  });
+  const jsonLd = extractJsonLdMedia($, pageUrl);
+  if (jsonLd) return jsonLd;
+  const scriptMedia = extractPlayerScriptMedia(html, pageUrl);
+  if (scriptMedia) return scriptMedia;
   const text = String(html || '').replace(/\\\//g, '/');
-  const matches = text.match(/(?:https?:)?\/\/[^\s"'<>]+?\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?|\/[^\s"'<>]+?\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?/gi) || [];
+  const matches = text.match(/https?:\/\/[^\s"'<>]+?\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?/gi) || [];
   candidates.push(...matches);
   for (const raw of candidates) {
-    const url = absoluteUrl(raw, pageUrl);
+    const value = String(raw || '').replace(/\\u002F/gi, '/').replace(/\\\//g, '/');
+    const url = absoluteUrl(value, pageUrl);
     if (url && isMedia(url)) return url;
   }
   return '';
@@ -579,6 +494,8 @@ function pathWithPage(url, page) {
       u.searchParams.set('page', String(page));
       return u.href;
     }
+    const findMatch = u.pathname.match(/^\/find\/wd\/([^/]+)\/?$/);
+    if (findMatch) return `${u.origin}/find/page/${page}/wd/${findMatch[1]}/`;
     if (/\/page\/\d+\/?$/i.test(u.pathname)) return u.href.replace(/\/page\/\d+\/?$/i, `/page/${page}/`);
     if (/-\d+\.html?$/i.test(u.pathname)) return u.href.replace(/-\d+(\.html?)$/i, `-${page}$1`);
     if (u.pathname.endsWith('/')) return `${u.href}page/${page}/`;
@@ -589,19 +506,25 @@ function pathWithPage(url, page) {
 }
 
 async function followPage(url, page, source) {
-  let current = url;
-  let last = null;
-  for (let i = 1; i <= page; i += 1) {
+  const first = await fetchPage(url, source);
+  if (!first.html || page <= 1) return first;
+  const first$ = load(first.html);
+  const direct = findPageLink(first$, first.url || url, page);
+  if (direct) {
+    const jumped = await fetchPage(direct, source);
+    if (jumped.html) return jumped;
+  }
+  let current = first.url || url;
+  let last = first;
+  for (let i = 2; i <= page; i += 1) {
+    const $ = load(last.html);
+    const next = findNext($, last.url || current);
+    if (!next) break;
+    current = next;
     last = await fetchPage(current, source);
     if (!last.html) break;
-    if (i < page) {
-      const $ = load(last.html);
-      const next = findNext($, last.url);
-      if (!next) break;
-      current = next;
-    }
   }
-  return last || { url: current, status: 0, html: '' };
+  return last;
 }
 
 function searchCandidates(source, wd) {
@@ -631,6 +554,22 @@ function meaningfulItems(items) {
   return Array.isArray(items) && items.length > 0;
 }
 
+function mergeClasses(primary, extra) {
+  const map = new Map(primary.map((item) => [item.type_id, item]));
+  for (const item of extra) {
+    if (item && item.type_id && item.type_name && !map.has(item.type_id)) map.set(item.type_id, item);
+  }
+  return [...map.values()];
+}
+
+function mergeItems(primary, extra) {
+  const map = new Map(primary.map((item) => [item.vod_id, item]));
+  for (const item of extra) {
+    if (item && item.vod_id && !map.has(item.vod_id)) map.set(item.vod_id, item);
+  }
+  return [...map.values()];
+}
+
 function createGenericSpider(source) {
   const base = normalizeBase(source.base);
   const cfg = { ...source, base };
@@ -642,8 +581,22 @@ function createGenericSpider(source) {
   async function home() {
     const page = await fetchPage(base, cfg);
     const $ = load(page.html || '');
-    const classes = extractClasses($, page.url || base, cfg);
-    return { class: classes, filters: {}, list: [] };
+    let classes = mergeClasses(cfg.extraClasses || [], extractClasses($, page.url || base, cfg));
+    for (const path of cfg.categoryPages || []) {
+      const extra = await fetchPage(path, cfg);
+      if (!extra.html) continue;
+      const extra$ = load(extra.html);
+      classes = mergeClasses(classes, extractClasses(extra$, extra.url || absoluteUrl(path, base) || base, cfg));
+    }
+    let list = candidateItems($, page.url || base, cfg);
+    for (const path of cfg.homePages || []) {
+      const extra = await fetchPage(path, cfg);
+      if (!extra.html) continue;
+      const extra$ = load(extra.html);
+      classes = mergeClasses(classes, extractClasses(extra$, extra.url || absoluteUrl(path, base) || base, cfg));
+      list = mergeItems(list, candidateItems(extra$, extra.url || absoluteUrl(path, base) || base, cfg));
+    }
+    return { class: classes.slice(0, 80), filters: {}, list };
   }
 
   async function category(reqIn) {
@@ -667,8 +620,10 @@ function createGenericSpider(source) {
       const id = absoluteUrl(value, base) || String(value);
       const fetched = await fetchPage(id, cfg);
       const $ = load(fetched.html || '');
-      const playUrls = extractPlayLinks($, fetched.html || '', fetched.url || id);
-      const fallback = `打开详情$${fetched.url || id}`;
+      const direct = extractDirectMedia($, fetched.html || '', fetched.url || id);
+      const embed = direct ? '' : extractEmbed($, fetched.html || '', fetched.url || id);
+      const playUrls = direct ? ['正片$' + direct] : embed ? ['线路$' + embed] : extractPlayLinks($, fetched.html || '', fetched.url || id);
+      const fallback = '打开详情$' + (fetched.url || id);
       list.push({
         vod_id: id,
         vod_name: pickTitle($, id),
@@ -695,18 +650,17 @@ function createGenericSpider(source) {
     const $ = load(fetched.html || '');
     const direct = extractDirectMedia($, fetched.html || '', fetched.url || id);
     if (direct) return { parse: 0, url: direct, header: headersFor(fetched.url || id, cfg) };
-    const dynamic = await resolveDynamicPlayback($, fetched.html || '', fetched.url || id, cfg);
-    if (dynamic?.url) return { parse: 0, url: dynamic.url, header: { ...headersFor(fetched.url || id, cfg), ...(dynamic.header || {}) } };
     const embed = extractEmbed($, fetched.html || '', fetched.url || id);
     if (embed) {
       const embedded = await fetchPage(embed, cfg);
-      const embedded$ = load(embedded.html || '');
-      const embeddedDirect = extractDirectMedia(embedded$, embedded.html || '', embedded.url || embed);
-      if (embeddedDirect) return { parse: 0, url: embeddedDirect, header: headersFor(embedded.url || embed, cfg) };
-      const embeddedDynamic = await resolveDynamicPlayback(embedded$, embedded.html || '', embedded.url || embed, cfg);
-      if (embeddedDynamic?.url) return { parse: 0, url: embeddedDynamic.url, header: { ...headersFor(embedded.url || embed, cfg), ...(embeddedDynamic.header || {}) } };
+      if (embedded.html) {
+        const embedded$ = load(embedded.html);
+        const embeddedDirect = extractDirectMedia(embedded$, embedded.html, embedded.url || embed);
+        if (embeddedDirect) return { parse: 0, url: embeddedDirect, header: headersFor(embedded.url || embed, cfg) };
+      }
+      return { parse: 1, url: embed, header: headersFor(fetched.url || id, cfg) };
     }
-    return { parse: 0, url: '', message: '未获取到可播放直链' };
+    return { parse: 1, url: fetched.url || id, header: headersFor(fetched.url || id, cfg) };
   }
 
   async function search(reqIn) {
@@ -717,7 +671,7 @@ function createGenericSpider(source) {
 
     const candidates = searchCandidates(cfg, wd);
     for (const candidate of candidates) {
-      const fetched = page > 1 ? await followPage(candidate, page, cfg) : await fetchPage(candidate, cfg);
+      const fetched = await followPage(candidate, page, cfg);
       if (!fetched.html) continue;
       const $ = load(fetched.html);
       const list = candidateItems($, fetched.url || candidate, cfg);
@@ -753,7 +707,6 @@ function createGenericSpider(source) {
     check,
   };
 }
-
 
 const SOURCE = {
   "key": "cat_chengguo",

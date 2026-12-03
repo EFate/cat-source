@@ -1,0 +1,11 @@
+{
+  "key": "cat_wangguo",
+  "name": "网果短剧",
+  "base": "https://www.duanju2.com/",
+  "sourceFile": "网果短剧.json",
+  "detailPattern": "/vod/\\d+\\.html",
+  "searchPaths": [
+    "/index.php/vod/search.html?wd={wd}",
+    "/search/{wd}/"
+  ]
+}

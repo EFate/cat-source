@@ -1,0 +1,12 @@
+{
+  "key": "cat_omofun",
+  "name": "OmoFun动漫",
+  "base": "https://www.omofuns.com/",
+  "sourceFile": "OmoFun动漫-视频源.json",
+  "detailPattern": "/(?:anime|detail)/",
+  "searchPaths": [
+    "/search/{wd}.html",
+    "/search/{wd}/",
+    "/?s={wd}"
+  ]
+}

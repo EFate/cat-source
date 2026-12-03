@@ -1,0 +1,11 @@
+{
+  "key": "cat_91rebao",
+  "name": "91热爆",
+  "base": "http://www.rbw203.com/",
+  "sourceFile": "91热爆-视频源.json",
+  "detailPattern": "/(?:videos?|video)/[^?#]*\\d+",
+  "searchPaths": [
+    "/search/{wd}/",
+    "/?s={wd}"
+  ]
+}

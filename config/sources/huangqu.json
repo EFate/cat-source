@@ -1,0 +1,11 @@
+{
+  "key": "cat_huangqu",
+  "name": "黄区",
+  "base": "https://www.hq777.icu/",
+  "sourceFile": "黄区-综合源.json",
+  "detailPattern": "/(?:video|detail|post|article)/",
+  "searchPaths": [
+    "/search/{wd}/",
+    "/?s={wd}"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "key": "cat_91short_video",
+  "name": "91短视频",
+  "base": "https://91short.tv/",
+  "sourceFile": "91短视频-视频源.json",
+  "detailPattern": "(?:/detail/|/watchclip/)\\d+/?$",
+  "searchPaths": [
+    "/find/wd/{wd}/"
+  ],
+  "categoryPages": [
+    "/clips/",
+    "/channel/15/"
+  ]
+}

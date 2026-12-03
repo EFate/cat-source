@@ -1,0 +1,10 @@
+{
+  "key": "cat_avdb",
+  "name": "AVDB",
+  "base": "https://avdbapi.com/",
+  "sourceFile": "AVDB.json",
+  "detailPattern": "/detail/[^/]+/?$",
+  "searchPaths": [
+    "/search/?wd={wd}"
+  ]
+}

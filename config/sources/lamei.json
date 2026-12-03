@@ -1,0 +1,16 @@
+{
+  "key": "cat_lamei",
+  "name": "辣妹视频",
+  "base": "https://www.wwwlameicom1.com/",
+  "sourceFile": "辣妹小说.json",
+  "detailPattern": "/(?:video|detail|drama)/",
+  "searchPaths": [
+    "/search?q={wd}"
+  ],
+  "fallbackClasses": [
+    {
+      "type_id": "https://www.wwwlameicom1.com/",
+      "type_name": "全部"
+    }
+  ]
+}

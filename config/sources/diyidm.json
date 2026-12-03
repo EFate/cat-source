@@ -1,0 +1,11 @@
+{
+  "key": "cat_diyidm",
+  "name": "第一动漫",
+  "base": "https://www.diyidm.cc/",
+  "sourceFile": "第一动漫.json",
+  "detailPattern": "/(?:vod|video|detail|anime)/",
+  "searchPaths": [
+    "/index.php/vod/search.html?wd={wd}",
+    "/search/{wd}/"
+  ]
+}

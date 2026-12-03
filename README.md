@@ -7,7 +7,7 @@ CatPawOpen / 猫源兼容的综合视频订阅仓库。
 只导入这一条链接即可：
 
 ```text
-https://raw.githubusercontent.com/EFate/cat-source/main/sources/subscription.json
+https://raw.githubusercontent.com/EFate/cat-source/main/subscription.json
 ```
 
 `subscription.json` 是一个聚合订阅文件，内部包含：
@@ -25,8 +25,8 @@ https://raw.githubusercontent.com/EFate/cat-source/main/sources/subscription.jso
 cat-source/
 ├── README.md
 ├── .gitignore
+├── subscription.json
 └── sources/
-    ├── subscription.json
     ├── 51shipin.js
     ├── 91dongman.js
     ├── 91short_video.js
@@ -34,7 +34,7 @@ cat-source/
     └── ...
 ```
 
-- `sources/subscription.json`：综合订阅入口。
+- `subscription.json`：综合订阅入口。
 - `sources/*.js`：被综合订阅引用的真实视频源。
 - `.local/`：本地归档、构建产物、ZIP、文档副本，全部不进入 Git。
 - 所有 `.` 开头的文件夹均忽略。
@@ -69,4 +69,5 @@ export default function createSpider() {
 }
 ```
 
-新增或更新视频源时，同时更新 `sources/subscription.json` 的 `sources`、`urls` 和 `customSpiders.urls` 三处清单。
+新增或更新视频源时，同时更新 `subscription.json` 的 `sources`、`urls` 和 `customSpiders.urls` 三处清单。
+

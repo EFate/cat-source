@@ -5,6 +5,7 @@
 /*
 !/.gitignore
 !/README.md
+!/subscription.json
 !/sources/
 !/sources/**
 
@@ -17,3 +18,4 @@ build/
 *.7z
 *.log
 .DS_Store
+

@@ -1,21 +1,49 @@
-# 忽略所有隐藏目录，包括 .git、.github、.vscode、.idea、.codex 等
-.*/
-
-# 仅白名单根目录说明、忽略规则和真实视频源
-/*
-!/.gitignore
-!/README.md
-!/subscription.json
-!/sources/
-!/sources/**
-
-# 防御性忽略
+# Local-only references and generated artifacts
+.local/
+.ref-git/
+.archify/
 node_modules/
+node_modules.legacy-link/
 dist/
-build/
+.test-dist/
 .cache/
+build/
+coverage/
 *.zip
 *.7z
 *.log
 .DS_Store
+db.json
+
+# Keep the repository surface intentional
+/*
+!/.gitignore
+!/README.md
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/tsconfig.test.json
+!/forge.config.json
+!/catvod-config.example.json
+!/LICENSE
+!/sources/
+!/sources/**
+!/src/
+!/src/**
+!/config/
+!/config/**
+!/catpaw/
+!/catpaw/**
+!/release/
+!/release/**
+!/tests/
+!/tests/**
+!/examples/
+!/examples/**
+!/docs/
+!/docs/**
+!/scripts/
+!/scripts/**
+!/templates/
+!/templates/**
 

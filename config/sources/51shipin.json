@@ -1,0 +1,11 @@
+{
+  "key": "cat_51shipin",
+  "name": "51视频网",
+  "base": "https://d2jj9xdphpyf9i.cloudfront.net/",
+  "sourceFile": "51视频网-视频源.json",
+  "detailPattern": "(?:\\d+\\.html|/archives?/|/video/|/detail/)",
+  "searchPaths": [
+    "/search/{wd}/",
+    "/?s={wd}"
+  ]
+}

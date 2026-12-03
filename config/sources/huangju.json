@@ -1,0 +1,17 @@
+{
+  "key": "cat_huangju",
+  "name": "红果黄剧",
+  "base": "https://huangju.net/",
+  "sourceFile": "红果黄剧.json",
+  "detailPattern": "/drama/[^/]+/ep-\\d+$",
+  "searchPaths": [
+    "/search?q={wd}",
+    "/search?wd={wd}"
+  ],
+  "homePages": [
+    "/theater"
+  ],
+  "categoryPages": [
+    "/theater"
+  ]
+}

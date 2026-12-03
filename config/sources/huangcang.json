@@ -1,0 +1,11 @@
+{
+  "key": "cat_huangcang",
+  "name": "黄色仓库",
+  "base": "https://111.9930hsck.cc/",
+  "sourceFile": "黄色仓库-视频源.json",
+  "detailPattern": "/(?:vod|video|detail|play)/",
+  "searchPaths": [
+    "/index.php/vod/search.html?wd={wd}",
+    "/search/{wd}/"
+  ]
+}

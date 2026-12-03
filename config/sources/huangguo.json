@@ -1,0 +1,11 @@
+{
+  "key": "cat_huangguo",
+  "name": "黄果短剧",
+  "base": "https://thu.jxqgmx5ga.cc/",
+  "sourceFile": "黄果短剧-视频源.json",
+  "detailPattern": "/(?:dramas?|video|detail)/",
+  "searchPaths": [
+    "/search?q={wd}",
+    "/search/{wd}/"
+  ]
+}

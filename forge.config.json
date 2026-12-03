@@ -1,0 +1,13 @@
+{
+  "name": "cat-source-forge",
+  "version": "1.2.0",
+  "sourcesDir": "sources",
+  "host": "127.0.0.1",
+  "port": 3006,
+  "apiBaseUrl": "",
+  "publicBaseUrl": "https://raw.githubusercontent.com/EFate/cat-source/main",
+  "sourceTimeoutMs": 20000,
+  "httpTimeoutMs": 12000,
+  "cacheTtlMs": 5000,
+  "maxCacheEntries": 500
+}

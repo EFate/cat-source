@@ -1,0 +1,17 @@
+{
+  "key": "cat_yeguo",
+  "name": "野果短剧",
+  "base": "https://yeguodj.com/",
+  "sourceFile": "野果短剧.json",
+  "detailPattern": "/drama/detail/\\d+/?$",
+  "searchPaths": [
+    "/search/{wd}/",
+    "/search?q={wd}"
+  ],
+  "homePages": [
+    "/explore/drama/"
+  ],
+  "categoryPages": [
+    "/explore/drama/"
+  ]
+}

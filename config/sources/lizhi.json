@@ -1,0 +1,11 @@
+{
+  "key": "cat_lizhi",
+  "name": "荔枝短剧",
+  "base": "https://liz01.com/",
+  "sourceFile": "荔枝短剧-视频源.json",
+  "detailPattern": "/(?:drama|video|detail)/",
+  "searchPaths": [
+    "/search?q={wd}",
+    "/search/{wd}/"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "key": "cat_57cg",
+  "name": "57吃瓜",
+  "base": "https://57cg4.com/",
+  "sourceFile": "57吃瓜.json",
+  "detailPattern": "/events/\\d+/?$",
+  "searchPaths": [
+    "/search/?q={wd}"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://57cg4.com/",
+      "type_name": "最新"
+    },
+    {
+      "type_id": "https://57cg4.com/tags/",
+      "type_name": "热门标签"
+    }
+  ]
+}

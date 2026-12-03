@@ -1,0 +1,29 @@
+{
+  "key": "cat_missav",
+  "name": "MissAV",
+  "base": "https://missav.fans/",
+  "sourceFile": "MissAV.json",
+  "detailPattern": "^/(?:en|ja|zh)/(?!genres|actresses|playlists|labels|makers|series|tags)[^/]+/?$",
+  "searchPaths": [
+    "/search/{wd}/",
+    "/search?q={wd}"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://missav.fans/en",
+      "type_name": "最新"
+    },
+    {
+      "type_id": "https://missav.fans/en/genres",
+      "type_name": "分类"
+    },
+    {
+      "type_id": "https://missav.fans/en/actresses/ranking",
+      "type_name": "演员榜"
+    },
+    {
+      "type_id": "https://missav.fans/en/playlists",
+      "type_name": "播放列表"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const configDir = path.join(root, 'config', 'sources');
+const sourceDir = path.join(root, 'sources');
+const templatePath = path.join(root, 'templates', 'catpaw-generic-spider.js');
+const check = process.argv.includes('--check');
+
+if (!fs.existsSync(templatePath)) {
+  console.error(`Missing template: ${templatePath}`);
+  process.exit(1);
+}
+
+const template = fs.readFileSync(templatePath, 'utf8');
+const configs = fs
+  .readdirSync(configDir)
+  .filter((name) => name.endsWith('.json'))
+  .sort((left, right) => left.localeCompare(right));
+
+if (configs.length === 0) {
+  console.error(`No site configs found in ${configDir}`);
+  process.exit(1);
+}
+
+let changed = 0;
+for (const configFile of configs) {
+  const configPath = path.join(configDir, configFile);
+  const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  const outputName = `${path.basename(configFile, '.json')}.js`;
+  const outputPath = path.join(sourceDir, outputName);
+  const content = template.replace('__SOURCE_CONFIG__', JSON.stringify(config, null, 2));
+  const previous = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, 'utf8') : '';
+
+  if (content !== previous) {
+    changed += 1;
+    if (!check) {
+      fs.writeFileSync(outputPath, content, 'utf8');
+    }
+  }
+}
+
+if (check) {
+  if (changed > 0) {
+    console.error(`Generated source files are out of date: ${changed}`);
+    process.exitCode = 1;
+  } else {
+    console.log(`Source files are up to date: ${configs.length}`);
+  }
+} else {
+  console.log(`Generated ${configs.length} source file(s), changed ${changed}`);
+}

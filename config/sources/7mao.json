@@ -1,0 +1,18 @@
+{
+  "key": "cat_7mao",
+  "name": "7猫短剧",
+  "base": "https://7maodj.com/",
+  "sourceFile": "7猫短剧.json",
+  "detailPattern": "/play/[^/]+/?$",
+  "searchPaths": [
+    "/search/{wd}/",
+    "/search?q={wd}"
+  ],
+  "homePages": [
+    "/channel/"
+  ],
+  "categoryPages": [
+    "/channel/",
+    "/topic/"
+  ]
+}

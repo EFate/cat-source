@@ -1,0 +1,11 @@
+{
+  "key": "cat_huadu",
+  "name": "花都动漫",
+  "base": "https://hd.huadudm.com/",
+  "sourceFile": "花都动漫-视频源.json",
+  "detailPattern": "/(?:voddetail|vod|video|detail)/",
+  "searchPaths": [
+    "/index.php/vod/search.html?wd={wd}",
+    "/search/{wd}/"
+  ]
+}

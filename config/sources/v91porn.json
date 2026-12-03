@@ -1,0 +1,20 @@
+{
+  "key": "cat_v91porn",
+  "name": "v91porn",
+  "base": "https://v91porn.com/",
+  "sourceFile": "v91porn.json",
+  "detailPattern": "^/\\d+$",
+  "searchPaths": [
+    "/search?q={wd}"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://v91porn.com/",
+      "type_name": "最新"
+    },
+    {
+      "type_id": "https://v91porn.com/tag",
+      "type_name": "分类"
+    }
+  ]
+}

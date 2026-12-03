@@ -1,0 +1,13 @@
+{
+  "key": "cat_youzi",
+  "name": "悠子短剧",
+  "base": "https://youzidj.com/",
+  "sourceFile": "悠子短剧.json",
+  "detailPattern": "(?:/ai-adult/|/dramas/)[^/]+/?$",
+  "searchPaths": [
+    "/search/?q={wd}"
+  ],
+  "categoryPages": [
+    "/dramas/"
+  ]
+}

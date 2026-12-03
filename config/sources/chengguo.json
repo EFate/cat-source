@@ -1,0 +1,11 @@
+{
+  "key": "cat_chengguo",
+  "name": "橙果短剧",
+  "base": "https://chengguodj.com/",
+  "sourceFile": "橙果短剧.json",
+  "detailPattern": "/(?:dramas?|video|detail)/",
+  "searchPaths": [
+    "/search?q={wd}",
+    "/search/{wd}/"
+  ]
+}

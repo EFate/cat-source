@@ -1,0 +1,12 @@
+{
+  "key": "cat_madou",
+  "name": "Madou",
+  "base": "https://madou.club/",
+  "sourceFile": "Madou.json",
+  "detailPattern": "\\.html$",
+  "searchPaths": [
+    "/search/{wd}/",
+    "/search?q={wd}",
+    "/?s={wd}"
+  ]
+}

@@ -6,7 +6,7 @@ import { URL } from 'url';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
 const ASSET_MEDIA_RE = /\.(?:m3u8|mp4|webm|flv|mkv)(?:[?#]|$)/i;
 const ASSET_RE = /\.(?:css|js|json|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot)(?:[?#]|$)/i;
-const CONTAINER_SELECTOR = 'article,li,.item,.card,.post,.video-item,.video-elem,.vodlist_item,.vodlist,.module-item,.module-card,.public-list-box,.stui-vodlist__box,.stui-vodlist__item,.rb-card,.card-link,.anime-item,.video-card,.drama-card,.list-item,.thumb,.media,.scard,.studio-drama-card,.studio-clip-card,.clip-card,.short-card,.episode-card,.poster-card,.hero-card,.feed-slide,.video-block,.thumb-block,.entry-card,.media-item,.drama-item,.play-item';
+const CONTAINER_SELECTOR = 'article,li,.item,.card,.post,.video-item,.video-elem,.vodlist_item,.vodlist,.module-item,.module-card,.public-list-box,.stui-vodlist__box,.stui-vodlist__item,.rb-card,.card-link,.anime-item,.video-card,.drama-card,.list-item,.thumb,.media,.scard,.studio-drama-card,.studio-clip-card,.clip-card,.short-card,.episode-card,.poster-card,.hero-card,.feed-slide,.video-block,.thumb-block,.entry-card,.media-item,.drama-item,.play-item,.post-card,.hero-slide,.catalogue-card,.home-drama-card';
 const CATEGORY_PATH_RE = /(?:category|channel|clipcat|clips|tag|label|topic|collection|series|type|sort|genre|rank|game|short|vodtype|show|list|studio|classification|cat|more|moviesets|melonshort|theater|browse)(?:[/?#]|$)/i;
 const CATEGORY_CONTAINER_SELECTOR = 'nav,header,aside,.topnav,.m-nav,.sidebar,.side-nav,.menu,.studio-mobile-nav,.studio-category-grid,.channel-nav,.category-nav,.label-nav,.filter-nav,[class*="category"],[class*="channel"],[class*="sidebar"],[class*="nav"],.nav-scroll';
 const EXACT_NAV_RE = /^(首页|返回首页|登录|注册|搜索|更多|查看全部|全部|上一页|下一页|尾页|末页|关于我们|联系我们|用户协议|隐私政策|APP下载|下载APP|官方公告|最新地址|官方电报|官方推特|加入我们|商务合作|友情链接|站点地图|返回顶部)$/i;
@@ -199,7 +199,7 @@ async function fetchPage(url, source) {
       });
       const finalUrl = response.request?.res?.responseUrl || target;
       const html = decodeBody(response.data, response.headers || {});
-      if (html && response.status < 500) return { url: finalUrl, status: response.status || 0, html };
+      if (html && response.status >= 200 && response.status < 400) return { url: finalUrl, status: response.status || 0, html };
     } catch {
       // try the next transport
     }
@@ -247,20 +247,146 @@ function pickTitle($, fallback = '') {
   return fallback;
 }
 
-function pickPic($, pageUrl) {
-  const selectors = [
+function findImageValue(value, pageUrl, depth = 0) {
+  if (depth > 6 || value == null) return '';
+  if (typeof value === 'string') {
+    const url = absoluteUrl(decodeEmbeddedText(value), pageUrl);
+    return url && !/\.(?:css|js|json|map|ico|woff2?|ttf|eot)(?:[?#]|$)/i.test(url) ? url : '';
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const found = findImageValue(item, pageUrl, depth + 1);
+      if (found) return found;
+    }
+    return '';
+  }
+  if (typeof value === 'object') {
+    for (const key of ['image', 'thumbnailUrl', 'contentUrl', 'url', 'src']) {
+      if (key in value) {
+        const found = findImageValue(value[key], pageUrl, depth + 1);
+        if (found) return found;
+      }
+    }
+    for (const item of Object.values(value)) {
+      const found = findImageValue(item, pageUrl, depth + 1);
+      if (found) return found;
+    }
+  }
+  return '';
+}
+
+function pickImageNode($, node, pageUrl) {
+  const raw = node.attr('data-srcset') || node.attr('srcset') || node.attr('z-image-loader-url') || node.attr('z-bg-loader-url') || node.attr('x-bg-loader-url') || node.attr('data-bg-loader-url') || node.attr('data-original') || node.attr('data-src') || node.attr('data-lazy-src') || node.attr('data-banner') || node.attr('data-cover') || node.attr('data-thumb') || node.attr('data-image') || node.attr('data-poster') || node.attr('poster') || node.attr('src');
+  if (!raw) return '';
+  const srcset = String(raw).split(',').map((part) => part.trim().split(/\s+/)[0]).filter(Boolean).pop();
+  const pic = absoluteUrl(srcset || raw, pageUrl);
+  if (!pic || /^data:/i.test(pic) || /(?:placeholder|loading|default|blank|px\.gif|transparent|spacer)/i.test(pic)) return '';
+  try { if (new URL(pic).pathname === '/') return ''; } catch {}
+  return pic;
+}
+
+function isLikelyCoverImage(value) {
+  if (!value || /^data:/i.test(value) || /\.svg(?:[?#]|$)/i.test(value) || /%3csvg|%3Csvg|<svg|R0lGOD|base64,/i.test(value)) return false;
+  return !/(?:placeholder|loading|default|blank|px\.gif|transparent|spacer|avatar|logo|favicon|emoji|flag|icon|button|sprite|social-|schema\.org|shortcut|figma|\/shared\/|\/themes?\/|\/static\/|\/assets\/|\/comments?\/)/i.test(value);
+}
+
+function coverScore(value) {
+  if (!isLikelyCoverImage(value)) return -100;
+  let score = 0;
+  if (/\.(?:jpe?g|png|webp|gif|avif)(?:[?#]|$)/i.test(value)) score += 2;
+  if (/(?:cover|poster|thumb|upload|uploads|pic|vod|video|image|storage|media)/i.test(value)) score += 3;
+  if (/^https?:/i.test(value)) score += 1;
+  return score;
+}
+
+function pickBestCover(candidates) {
+  const unique = [...new Set(candidates.filter(Boolean))];
+  if (!unique.length) return '';
+  const ranked = unique.map((url) => ({ url, score: coverScore(url) })).filter((item) => item.score >= 0);
+  ranked.sort((left, right) => right.score - left.score);
+  return ranked[0]?.url || '';
+}
+
+function coverFromScripts($, scope, pageUrl) {
+  const candidates = [];
+  scope.find('script').each((_, el) => {
+    const text = decodeEmbeddedText($(el).html() || '');
+    for (const match of text.matchAll(/(?:loadBannerDirect|banner|cover|poster|thumb)[\s\S]{0,120}?["']((?:https?:)?\/\/[^"']+?\.(?:jpe?g|png|webp|gif|avif)(?:\?[^"']*)?)["']/gi)) {
+      candidates.push(absoluteUrl(match[1], pageUrl));
+    }
+  });
+  return pickBestCover(candidates);
+}
+
+function buildStructuredCoverMap($, pageUrl) {
+  const map = new Map();
+  const visit = (value, depth = 0) => {
+    if (depth > 8 || value == null) return;
+    if (Array.isArray(value)) {
+      for (const item of value) visit(item, depth + 1);
+      return;
+    }
+    if (typeof value !== 'object') return;
+    const cover = pickBestCover([
+      absoluteUrl(value.cover, pageUrl),
+      absoluteUrl(value.image, pageUrl),
+      absoluteUrl(value.poster, pageUrl),
+    ]);
+    if (cover) {
+      for (const key of [value.title, value.name, value.slug, value.id, value.url, value.route]) {
+        if (typeof key === 'string' && key.trim()) map.set(key.trim(), cover);
+      }
+    }
+    for (const item of Object.values(value)) visit(item, depth + 1);
+  };
+  $('script[type="application/json"]').each((_, el) => {
+    try { visit(JSON.parse($(el).html() || '{}')); } catch {}
+  });
+  return map;
+}
+
+function pickPic($, pageUrl, source = {}) {
+  const accept = (value) => (isLikelyCoverImage(value) ? value : '');
+  for (const selector of source.picSelectors || []) {
+    const pic = pickImageNode($, $(selector).first(), pageUrl);
+    if (accept(pic)) return pic;
+  }
+  const metas = [
     'meta[property="og:image"]',
+    'meta[property="og:image:secure_url"]',
+    'meta[itemprop="thumbnailUrl"]',
     'meta[name="twitter:image"]',
+    'meta[name="twitter:image:src"]',
+    'link[rel="image_src"]',
+  ];
+  for (const selector of metas) {
+    const raw = $(selector).first().attr('content') || $(selector).first().attr('href');
+    const pic = absoluteUrl(raw, pageUrl);
+    if (accept(pic)) return pic;
+  }
+  let jsonImage = '';
+  $('script[type="application/ld+json"]').each((_, el) => {
+    if (jsonImage) return;
+    try { jsonImage = findImageValue(JSON.parse($(el).html() || '{}'), pageUrl); } catch {}
+  });
+  if (accept(jsonImage)) return jsonImage;
+  const selectors = [
     '.poster img,.detail img,.video-cover img,.cover img,.post-thumb img,.thumb img,.vodlist_thumb img,article img',
     'img',
   ];
   for (const selector of selectors) {
-    const node = $(selector).first();
-    const raw = selector.startsWith('meta') ? node.attr('content') : (node.attr('data-src') || node.attr('data-original') || node.attr('data-lazy-src') || node.attr('src'));
-    const pic = absoluteUrl(raw, pageUrl);
-    if (pic && !/^data:/i.test(pic)) return pic;
+    const nodes = $(selector).slice(0, 30);
+    for (let index = 0; index < nodes.length; index += 1) {
+      const pic = pickImageNode($, nodes.eq(index), pageUrl);
+      if (accept(pic)) return pic;
+    }
   }
-  return '';
+  const styleNode = $('[style*="background-image"]').first();
+  const style = styleNode.attr('style') || '';
+  const match = style.match(/url\((['"]?)([^'")]+)\1\)/i);
+  const stylePic = match ? absoluteUrl(match[2], pageUrl) : '';
+  if (accept(stylePic)) return stylePic;
+  return accept(coverFromScripts($, $.root(), pageUrl));
 }
 
 function pickDescription($) {
@@ -307,6 +433,7 @@ function extractClasses($, pageUrl, source) {
 
 function candidateItems($, pageUrl, source) {
   const found = new Map();
+  const structuredCovers = buildStructuredCoverMap($, pageUrl);
   $('a[href]').each((index, el) => {
     const $a = $(el);
     const href = absoluteUrl($a.attr('href'), pageUrl);
@@ -315,7 +442,8 @@ function candidateItems($, pageUrl, source) {
     let path = '';
     try { path = new URL(href).pathname; } catch { return; }
     if (CATEGORY_PATH_RE.test(path) || /^\/(?:find|search|api)\//i.test(path) || /^\/api\.php/i.test(path)) return;
-    const $container = $a.closest(CONTAINER_SELECTOR).first();
+    const nestedContainer = $a.find(CONTAINER_SELECTOR).first();
+    const $container = nestedContainer.length ? nestedContainer : $a.closest(CONTAINER_SELECTOR).first();
     let context = $container.length ? $container : (/card|group|item|video|post|thumb|scard|drama|hero|feed/i.test($a.attr('class') || '') ? $a : $a.parent());
     if (context.find('a[href]').length > 30) context = $a;
     if (context.find('a[href]').length > 30) return;
@@ -333,7 +461,28 @@ function candidateItems($, pageUrl, source) {
     if (source.detailPattern && !detail) return;
     const segments = path.split('/').filter(Boolean);
     if (!detail && segments.length <= 1) return;
-    const pic = absoluteUrl(image.attr('data-src') || image.attr('data-original') || image.attr('data-lazy-src') || image.attr('src'), pageUrl);
+    const picCandidates = [];
+    picCandidates.push(pickImageNode($, context, pageUrl));
+    context.find('img').slice(0, 12).each((_, node) => picCandidates.push(pickImageNode($, $(node), pageUrl)));
+    $a.find('img').slice(0, 6).each((_, node) => picCandidates.push(pickImageNode($, $(node), pageUrl)));
+    picCandidates.push(pickImageNode($, $a, pageUrl));
+    context.find('[style*="background-image"],[data-bg]').slice(0, 8).each((_, node) => {
+      const $node = $(node);
+      const style = $node.attr('style') || $node.attr('data-bg') || '';
+      const match = style.match(/url\((['"]?)([^'")]+)\1\)/i) || style.match(/^(https?:\/\/.+)$/i);
+      if (match) picCandidates.push(absoluteUrl(match[2] || match[1], pageUrl));
+    });
+    context.find('[z-bg-loader-url],[x-bg-loader-url],[data-bg-loader-url],[data-banner],[data-cover]').slice(0, 8).each((_, node) => picCandidates.push(pickImageNode($, $(node), pageUrl)));
+    picCandidates.push(coverFromScripts($, context, pageUrl));
+    const pic = pickBestCover(picCandidates);
+    let finalPic = pic;
+    if (!finalPic) {
+      for (const key of [name, ...path.split('/').filter(Boolean).slice(-3)]) {
+        const candidate = structuredCovers.get(key) || structuredCovers.get(decodeURIComponent(key));
+        if (candidate) { finalPic = candidate; break; }
+      }
+    }
+    if (!finalPic && !source.coverFromDetail) return;
     let score = 0;
     if (detail) score += 8;
     if (pic) score += 3;
@@ -349,7 +498,7 @@ function candidateItems($, pageUrl, source) {
     const item = {
       vod_id: canonical,
       vod_name: name,
-      vod_pic: pic || '',
+      vod_pic: finalPic || '',
       vod_remarks: cleanText(context.find('.remarks,.remark,.note,.duration,.meta,.episode,.card-remark,.status,.scard-dur,.video-duration,.duration-text').first().text()),
       _score: score,
       _index: index,
@@ -624,6 +773,10 @@ function extractEmbed($, html, pageUrl) {
   return matched && !isAsset(matched) ? matched : '';
 }
 
+function isPlayPage(url) {
+  return /\/(?:play|player|watch|embed|vodplay|e)\//i.test(String(url || ''));
+}
+
 function pathWithPage(url, page) {
   if (!page || page <= 1) return url;
   try {
@@ -711,6 +864,42 @@ function mergeItems(primary, extra) {
 function createGenericSpider(source) {
   const base = normalizeBase(source.base);
   const cfg = { ...source, base };
+  const coverCache = new Map();
+
+  function rememberCovers(list) {
+    for (const item of list || []) {
+      if (!item?.vod_id || !item.vod_pic) continue;
+      coverCache.delete(item.vod_id);
+      coverCache.set(item.vod_id, item.vod_pic);
+    }
+    while (coverCache.size > 2000) coverCache.delete(coverCache.keys().next().value);
+    return list;
+  }
+
+  async function hydrateCovers(list) {
+    if (!Array.isArray(list) || list.length === 0) return [];
+    const need = list.filter((item) => item && item.vod_id && !item.vod_pic).slice(0, cfg.coverLimit || 36);
+    if (cfg.coverFromDetail && need.length) {
+      let cursor = 0;
+      const workers = Array.from({ length: Math.min(cfg.coverConcurrency || 4, need.length) }, async () => {
+        while (cursor < need.length) {
+          const item = need[cursor++];
+          const cached = coverCache.get(item.vod_id);
+          if (cached) {
+            item.vod_pic = cached;
+            continue;
+          }
+          const page = await fetchPage(item.vod_id, cfg);
+          if (!page.html) continue;
+          const $ = load(page.html);
+          const pic = pickPic($, page.url || item.vod_id, cfg);
+          if (pic) item.vod_pic = pic;
+        }
+      });
+      await Promise.all(workers);
+    }
+    return rememberCovers(list.filter((item) => item?.vod_id && item.vod_pic));
+  }
 
   async function init() {
     return {};
@@ -734,6 +923,7 @@ function createGenericSpider(source) {
       classes = mergeClasses(classes, extractClasses(extra$, extra.url || absoluteUrl(path, base) || base, cfg));
       list = mergeItems(list, candidateItems(extra$, extra.url || absoluteUrl(path, base) || base, cfg));
     }
+    list = await hydrateCovers(list);
     return { class: classes.slice(0, 80), filters: {}, list };
   }
 
@@ -744,10 +934,11 @@ function createGenericSpider(source) {
     const target = absoluteUrl(rawId, base) || base;
     const fetched = await followPage(target, page, cfg);
     const $ = load(fetched.html || '');
-    const list = candidateItems($, fetched.url || target, cfg);
+    let list = candidateItems($, fetched.url || target, cfg);
+    list = await hydrateCovers(list);
     const next = findNext($, fetched.url || target);
     const pagecount = pageCount($, fetched.url || target, page, !!next);
-    return { page, pagecount, limit: 24, total: list.length, list };
+    return { page, pagecount, limit: 24, total: list.length, list: rememberCovers(list) };
   }
 
   async function detail(reqIn) {
@@ -763,11 +954,11 @@ function createGenericSpider(source) {
       const playUrls = direct ? ['正片$' + direct] : extractPlayLinks($, fetched.html || '', fetched.url || id);
       const jsonPlay = embed || (playUrls.length === 0 ? extractJsonLdPlay($, fetched.url || id) : '');
       if (jsonPlay && !playUrls.some((entry) => entry.endsWith('$' + jsonPlay))) playUrls.push('线路$' + jsonPlay);
-      const fallback = '打开详情$' + (fetched.url || id);
+      const cover = pickPic($, fetched.url || id, cfg) || coverCache.get(id) || '';
       list.push({
         vod_id: id,
         vod_name: pickTitle($, id),
-        vod_pic: pickPic($, fetched.url || id),
+        vod_pic: cover,
         vod_year: '',
         vod_area: '',
         vod_actor: '',
@@ -775,7 +966,7 @@ function createGenericSpider(source) {
         vod_content: pickDescription($),
         vod_remarks: '',
         vod_play_from: '默认',
-        vod_play_url: (playUrls.length ? playUrls : [fallback]).join('#'),
+        vod_play_url: playUrls.join('#'),
       });
     }
     return { list };
@@ -800,7 +991,8 @@ function createGenericSpider(source) {
       }
       return { parse: 1, url: embed, header: headersFor(fetched.url || id, cfg) };
     }
-    return { parse: 1, url: fetched.url || id, header: headersFor(fetched.url || id, cfg) };
+    if (isPlayPage(fetched.url || id)) return { parse: 1, url: fetched.url || id, header: headersFor(fetched.url || id, cfg), message: '播放页需要客户端嗅探' };
+    return { parse: 0, url: '', message: '未提取到播放地址' };
   }
 
   async function search(reqIn) {
@@ -814,10 +1006,12 @@ function createGenericSpider(source) {
       const fetched = await followPage(candidate, page, cfg);
       if (!fetched.html) continue;
       const $ = load(fetched.html);
-      const list = candidateItems($, fetched.url || candidate, cfg);
+      let list = candidateItems($, fetched.url || candidate, cfg);
+      if (!meaningfulItems(list)) continue;
+      list = await hydrateCovers(list);
       if (!meaningfulItems(list)) continue;
       const next = findNext($, fetched.url || candidate);
-      return { page, pagecount: pageCount($, fetched.url || candidate, page, !!next), limit: 24, total: list.length, list };
+      return { page, pagecount: pageCount($, fetched.url || candidate, page, !!next), limit: 24, total: list.length, list: rememberCovers(list) };
     }
     return { page, pagecount: page, limit: 24, total: 0, list: [] };
   }
@@ -857,6 +1051,10 @@ const SOURCE = {
   "searchPaths": [
     "/index.php/vod/search.html?wd={wd}",
     "/search/{wd}/"
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "video"
   ]
 };
 

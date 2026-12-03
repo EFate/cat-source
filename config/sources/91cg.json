@@ -23,5 +23,10 @@
       "type_id": "https://www.91cg1.com/today/",
       "type_name": "今日"
     }
-  ]
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "video"
+  ],
+  "coverFromDetail": false
 }

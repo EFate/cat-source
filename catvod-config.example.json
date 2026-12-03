@@ -1,3 +1,4 @@
 {
-  "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.js.md5"
+  "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.js.md5",
+  "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.config.js.md5"
 }

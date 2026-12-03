@@ -1,0 +1,330 @@
+{
+  "generatedAt": "2026-12-03T09:51:11.510Z",
+  "startedAt": "2026-12-03T09:50:19.992Z",
+  "durationMs": 51518,
+  "projectRoot": "D:\\BrowserDownloads\\MyGIT\\cat-source",
+  "reportPath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\config\\cover-fixed-report.json",
+  "conclusion": "fail",
+  "message": "封面审计未通过：4/5 个源未达标",
+  "thresholds": {
+    "minCoverage": 1,
+    "minReachability": 1
+  },
+  "settings": {
+    "filters": [
+      "51cg",
+      "91cg",
+      "chengguo",
+      "yeguo",
+      "xanimu"
+    ],
+    "sourceConcurrency": 1,
+    "categoryLimit": 0,
+    "detailLimit": 1,
+    "imageSampleLimit": 1,
+    "callTimeoutMs": 90000,
+    "imageTimeoutMs": 20000,
+    "proxyConfigured": false,
+    "proxy": "",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+    "reportPath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\config\\cover-fixed-report.json"
+  },
+  "summary": {
+    "sources": 5,
+    "passedSources": 1,
+    "failedSources": 4,
+    "list": {
+      "samples": 6,
+      "nonEmptyCovers": 6,
+      "usableCovers": 6,
+      "coverage": 1,
+      "usableCoverage": 1
+    },
+    "detail": {
+      "samples": 1,
+      "nonEmptyCovers": 1,
+      "usableCovers": 1,
+      "coverage": 1,
+      "usableCoverage": 1
+    },
+    "imageReachability": {
+      "checked": 2,
+      "reachable": 2,
+      "unreachable": 0,
+      "reachability": 1
+    },
+    "failedUrls": []
+  },
+  "reasons": [
+    "4 source(s) failed cover audit"
+  ],
+  "fatalError": "",
+  "sources": [
+    {
+      "configFile": "51cg.json",
+      "key": "cat_51cg",
+      "name": "51吃瓜",
+      "base": "https://51cg1.com/",
+      "ok": false,
+      "home": {
+        "classes": 3,
+        "list": 0
+      },
+      "category": [],
+      "list": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 0,
+        "reachable": 0,
+        "unreachable": 0,
+        "reachability": 0,
+        "failedUrls": []
+      },
+      "errors": [
+        "home/category returned no list items",
+        "no detail item was sampled successfully"
+      ],
+      "warnings": [
+        "no usable cover URL available for image reachability sampling"
+      ],
+      "conclusion": "fail",
+      "reasons": [
+        "cover-coverage-below-threshold",
+        "image-reachability-below-threshold",
+        "runtime-errors"
+      ],
+      "ms": 252
+    },
+    {
+      "configFile": "91cg.json",
+      "key": "cat_91cg",
+      "name": "91吃瓜",
+      "base": "https://www.91cg1.com/",
+      "ok": false,
+      "home": {
+        "classes": 3,
+        "list": 0
+      },
+      "category": [],
+      "list": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 0,
+        "reachable": 0,
+        "unreachable": 0,
+        "reachability": 0,
+        "failedUrls": []
+      },
+      "errors": [
+        "home/category returned no list items",
+        "no detail item was sampled successfully"
+      ],
+      "warnings": [
+        "no usable cover URL available for image reachability sampling"
+      ],
+      "conclusion": "fail",
+      "reasons": [
+        "cover-coverage-below-threshold",
+        "image-reachability-below-threshold",
+        "runtime-errors"
+      ],
+      "ms": 30015
+    },
+    {
+      "configFile": "chengguo.json",
+      "key": "cat_chengguo",
+      "name": "橙果短剧",
+      "base": "https://chengguodj.com/",
+      "ok": false,
+      "home": {
+        "classes": 1,
+        "list": 0
+      },
+      "category": [],
+      "list": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 0,
+        "reachable": 0,
+        "unreachable": 0,
+        "reachability": 0,
+        "failedUrls": []
+      },
+      "errors": [
+        "home/category returned no list items",
+        "no detail item was sampled successfully"
+      ],
+      "warnings": [
+        "no usable cover URL available for image reachability sampling"
+      ],
+      "conclusion": "fail",
+      "reasons": [
+        "cover-coverage-below-threshold",
+        "image-reachability-below-threshold",
+        "runtime-errors"
+      ],
+      "ms": 6
+    },
+    {
+      "configFile": "xanimu.json",
+      "key": "cat_xanimu",
+      "name": "xanimu",
+      "base": "https://xanimu.ws/",
+      "ok": true,
+      "home": {
+        "classes": 43,
+        "list": 6
+      },
+      "category": [],
+      "list": {
+        "samples": 6,
+        "nonEmptyCovers": 6,
+        "usableCovers": 6,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 2,
+        "reachable": 2,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://jre1cpolr1frc.vcwinford.cc/storage/2025/09/68d536d0-315b-46b6-9581-c88fdc472a56.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://xanimu.ws/"
+          },
+          {
+            "url": "https://jre1cpolr1frc.vcwinford.cc/storage/2020/05/amber-x-horse-by-slipperyt-minecraft-sex-320x180.jpg",
+            "kind": "detail",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://xanimu.ws/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 7534
+    },
+    {
+      "configFile": "yeguo.json",
+      "key": "cat_yeguo",
+      "name": "野果短剧",
+      "base": "https://yeguodj.com/",
+      "ok": false,
+      "home": {
+        "classes": 80,
+        "list": 0
+      },
+      "category": [],
+      "list": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 0,
+        "reachable": 0,
+        "unreachable": 0,
+        "reachability": 0,
+        "failedUrls": []
+      },
+      "errors": [
+        "home/category returned no list items",
+        "no detail item was sampled successfully"
+      ],
+      "warnings": [
+        "no usable cover URL available for image reachability sampling"
+      ],
+      "conclusion": "fail",
+      "reasons": [
+        "cover-coverage-below-threshold",
+        "image-reachability-below-threshold",
+        "runtime-errors"
+      ],
+      "ms": 13704
+    }
+  ]
+}

@@ -6,5 +6,9 @@
   "detailPattern": "/detail/[^/]+/?$",
   "searchPaths": [
     "/search/?wd={wd}"
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "video"
   ]
 }

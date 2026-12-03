@@ -1,0 +1,299 @@
+{
+  "generatedAt": "2026-12-03T17:49:20.7029497+08:00",
+  "workspace": "D:\\BrowserDownloads\\MyGIT\\cat-source",
+  "execution": {
+    "isolation": "temporary-copy",
+    "tempRoot": "C:\\Users\\EFate\\AppData\\Local\\Temp\\cat-source-final-check-20261203-174726",
+    "reason": "commands that write generated sources/release artifacts were run outside the workspace so only the report file was created"
+  },
+  "commands": [
+    {
+      "name": "npm test",
+      "exitCode": 0,
+      "passed": true,
+      "summary": "14/14 tests passed",
+      "note": "The first temporary-copy run lacked release/subscriptions.json; after copying the existing release fixture into the temporary copy, the complete test suite passed."
+    },
+    {
+      "name": "node scripts/validate-catpaw-standard.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "summary": "39/39 sources passed; failed=0; globalErrors=0"
+    },
+    {
+      "name": "npm run build:catpaw",
+      "exitCode": 0,
+      "passed": true,
+      "summary": "Generated 39 sources; changed=0; pruned=0; fresh build produced r18=38, general=1, anime=1, catpaw=39"
+    },
+    {
+      "name": "npm run sources:check",
+      "exitCode": 0,
+      "passed": true,
+      "summary": "Source files are up to date: 39",
+      "additionalCheck": true
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "r18",
+      "actual": {
+        "path": "release/r18",
+        "files": [
+          "index.config.js",
+          "index.config.js.md5",
+          "index.js",
+          "index.js.md5",
+          "manifest.json",
+          "package.json"
+        ],
+        "missing": [],
+        "hashes": {
+          "index.config.js": {
+            "computed": "8c1838adc3f98281fb69a3d174037ad7",
+            "declared": "8c1838adc3f98281fb69a3d174037ad7",
+            "declaredMatches": true
+          },
+          "index.js": {
+            "computed": "4f0a47d5d26af0fd72c5b93c787eaa57",
+            "declared": "4f0a47d5d26af0fd72c5b93c787eaa57",
+            "declaredMatches": true
+          }
+        },
+        "manifest": {
+          "generatedAt": "2026-12-03T09:15:01.142Z",
+          "count": 38,
+          "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.js.md5"
+        }
+      },
+      "freshBuild": {
+        "path": "C:\\Users\\EFate\\AppData\\Local\\Temp\\cat-source-final-check-20261203-174726\\release\\r18",
+        "files": [
+          "index.config.js",
+          "index.config.js.md5",
+          "index.js",
+          "index.js.md5",
+          "manifest.json",
+          "package.json"
+        ],
+        "missing": [],
+        "hashes": {
+          "index.config.js": {
+            "computed": "dd568c78a021a674e3b63588a58d57bb",
+            "declared": "dd568c78a021a674e3b63588a58d57bb",
+            "declaredMatches": true
+          },
+          "index.js": {
+            "computed": "1eb4bca0e512308facf37f56e412c73b",
+            "declared": "1eb4bca0e512308facf37f56e412c73b",
+            "declaredMatches": true
+          }
+        },
+        "manifest": {
+          "generatedAt": "2026-12-03T09:48:15.729Z",
+          "count": 38,
+          "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.js.md5"
+        }
+      }
+    },
+    {
+      "profile": "general",
+      "actual": {
+        "path": "release/general",
+        "files": [
+          "index.config.js",
+          "index.config.js.md5",
+          "index.js",
+          "index.js.md5",
+          "manifest.json",
+          "package.json"
+        ],
+        "missing": [],
+        "hashes": {
+          "index.config.js": {
+            "computed": "3aaba46f853ab26b474546560b108317",
+            "declared": "3aaba46f853ab26b474546560b108317",
+            "declaredMatches": true
+          },
+          "index.js": {
+            "computed": "b73dca7aec87992d00b00d6c95a3d623",
+            "declared": "b73dca7aec87992d00b00d6c95a3d623",
+            "declaredMatches": true
+          }
+        },
+        "manifest": {
+          "generatedAt": "2026-12-03T09:15:01.274Z",
+          "count": 1,
+          "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.js.md5"
+        }
+      },
+      "freshBuild": {
+        "path": "C:\\Users\\EFate\\AppData\\Local\\Temp\\cat-source-final-check-20261203-174726\\release\\general",
+        "files": [
+          "index.config.js",
+          "index.config.js.md5",
+          "index.js",
+          "index.js.md5",
+          "manifest.json",
+          "package.json"
+        ],
+        "missing": [],
+        "hashes": {
+          "index.config.js": {
+            "computed": "292f77fff77cb91b1207811b49c4c9d7",
+            "declared": "292f77fff77cb91b1207811b49c4c9d7",
+            "declaredMatches": true
+          },
+          "index.js": {
+            "computed": "f00d0e4f0063d81d2b1505430d42e38a",
+            "declared": "f00d0e4f0063d81d2b1505430d42e38a",
+            "declaredMatches": true
+          }
+        },
+        "manifest": {
+          "generatedAt": "2026-12-03T09:48:15.877Z",
+          "count": 1,
+          "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.js.md5"
+        }
+      }
+    },
+    {
+      "profile": "anime",
+      "actual": {
+        "path": "release/anime",
+        "files": [
+          "index.config.js",
+          "index.config.js.md5",
+          "index.js",
+          "index.js.md5",
+          "manifest.json",
+          "package.json"
+        ],
+        "missing": [],
+        "hashes": {
+          "index.config.js": {
+            "computed": "b834d18f5d15990f4a5c56fb5d597cba",
+            "declared": "b834d18f5d15990f4a5c56fb5d597cba",
+            "declaredMatches": true
+          },
+          "index.js": {
+            "computed": "b73dca7aec87992d00b00d6c95a3d623",
+            "declared": "b73dca7aec87992d00b00d6c95a3d623",
+            "declaredMatches": true
+          }
+        },
+        "manifest": {
+          "generatedAt": "2026-12-03T09:15:01.417Z",
+          "count": 1,
+          "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.js.md5"
+        }
+      },
+      "freshBuild": {
+        "path": "C:\\Users\\EFate\\AppData\\Local\\Temp\\cat-source-final-check-20261203-174726\\release\\anime",
+        "files": [
+          "index.config.js",
+          "index.config.js.md5",
+          "index.js",
+          "index.js.md5",
+          "manifest.json",
+          "package.json"
+        ],
+        "missing": [],
+        "hashes": {
+          "index.config.js": {
+            "computed": "19d825b78c1ce3f29809e6316ce8fb41",
+            "declared": "19d825b78c1ce3f29809e6316ce8fb41",
+            "declaredMatches": true
+          },
+          "index.js": {
+            "computed": "f00d0e4f0063d81d2b1505430d42e38a",
+            "declared": "f00d0e4f0063d81d2b1505430d42e38a",
+            "declaredMatches": true
+          }
+        },
+        "manifest": {
+          "generatedAt": "2026-12-03T09:48:16.034Z",
+          "count": 1,
+          "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.js.md5"
+        }
+      }
+    },
+    {
+      "profile": "catpaw",
+      "actual": {
+        "path": "release/catpaw",
+        "files": [
+          "index.config.js",
+          "index.config.js.md5",
+          "index.js",
+          "index.js.md5",
+          "manifest.json",
+          "package.json"
+        ],
+        "missing": [],
+        "hashes": {
+          "index.config.js": {
+            "computed": "9a7d9c717f24c2852a328f52b0838eb9",
+            "declared": "9a7d9c717f24c2852a328f52b0838eb9",
+            "declaredMatches": true
+          },
+          "index.js": {
+            "computed": "971fcf97c3ffcdabeb819499f26fd833",
+            "declared": "971fcf97c3ffcdabeb819499f26fd833",
+            "declaredMatches": true
+          }
+        },
+        "manifest": {
+          "generatedAt": "2026-12-03T09:15:01.562Z",
+          "count": 39,
+          "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.js.md5"
+        }
+      },
+      "freshBuild": {
+        "path": "C:\\Users\\EFate\\AppData\\Local\\Temp\\cat-source-final-check-20261203-174726\\release\\catpaw",
+        "files": [
+          "index.config.js",
+          "index.config.js.md5",
+          "index.js",
+          "index.js.md5",
+          "manifest.json",
+          "package.json"
+        ],
+        "missing": [],
+        "hashes": {
+          "index.config.js": {
+            "computed": "a969e9679eb2ffb24f73119c0daeaa31",
+            "declared": "a969e9679eb2ffb24f73119c0daeaa31",
+            "declaredMatches": true
+          },
+          "index.js": {
+            "computed": "70a8102d09eb45cbc102d1d662b82f89",
+            "declared": "70a8102d09eb45cbc102d1d662b82f89",
+            "declaredMatches": true
+          }
+        },
+        "manifest": {
+          "generatedAt": "2026-12-03T09:48:16.232Z",
+          "count": 39,
+          "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.js.md5"
+        }
+      }
+    }
+  ],
+  "checks": {
+    "actualRequiredFilesPresent": true,
+    "freshBuildRequiredFilesPresent": true,
+    "actualMd5SelfConsistent": true,
+    "freshBuildMd5SelfConsistent": true,
+    "actualMatchesFreshBuild": false,
+    "sourceFilesCurrent": true
+  },
+  "warnings": [
+    "The four actual release directories contain all required files and their MD5 files match the bytes, but their index.js/index.config.js hashes differ from a fresh build of the current working tree. The actual release packages are therefore older than current source and should be rebuilt before publishing.",
+    "release/subscriptions.json exists at release root; it is outside the four checked profile directories and was not modified."
+  ],
+  "scope": [
+    "No source, release, package, or other workspace file was modified by this check.",
+    "No commit or push was performed."
+  ]
+}

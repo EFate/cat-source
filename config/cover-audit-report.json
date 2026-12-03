@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-12-03T09:11:08.589Z",
+  "startedAt": "2026-12-03T09:10:08.430Z",
+  "durationMs": 60159,
+  "projectRoot": "D:\\BrowserDownloads\\MyGIT\\cat-source",
+  "reportPath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\config\\cover-audit-report.json",
+  "conclusion": "fail",
+  "message": "封面审计未通过：1/1 个源未达标",
+  "thresholds": {
+    "minCoverage": 0,
+    "minReachability": 0
+  },
+  "settings": {
+    "filters": [
+      "91cg"
+    ],
+    "sourceConcurrency": 5,
+    "categoryLimit": 2,
+    "detailLimit": 2,
+    "imageSampleLimit": 1,
+    "callTimeoutMs": 45000,
+    "imageTimeoutMs": 15000,
+    "proxyConfigured": false,
+    "proxy": "",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+    "reportPath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\config\\cover-audit-report.json"
+  },
+  "summary": {
+    "sources": 1,
+    "passedSources": 0,
+    "failedSources": 1,
+    "list": {
+      "samples": 0,
+      "nonEmptyCovers": 0,
+      "usableCovers": 0,
+      "coverage": 0,
+      "usableCoverage": 0
+    },
+    "detail": {
+      "samples": 0,
+      "nonEmptyCovers": 0,
+      "usableCovers": 0,
+      "coverage": 0,
+      "usableCoverage": 0
+    },
+    "imageReachability": {
+      "checked": 0,
+      "reachable": 0,
+      "unreachable": 0,
+      "reachability": 0
+    },
+    "failedUrls": []
+  },
+  "reasons": [
+    "1 source(s) failed cover audit",
+    "cover coverage below 0.0%",
+    "image reachability below 0.0%"
+  ],
+  "fatalError": "",
+  "sources": [
+    {
+      "configFile": "91cg.json",
+      "key": "cat_91cg",
+      "name": "91吃瓜",
+      "base": "https://www.91cg1.com/",
+      "ok": false,
+      "home": {
+        "classes": 3,
+        "list": 0
+      },
+      "category": [
+        {
+          "id": "https://www.91cg1.com/",
+          "name": "最新",
+          "list": 0,
+          "page": 1,
+          "pagecount": 1
+        },
+        {
+          "id": "https://www.91cg1.com/hot/",
+          "name": "热门",
+          "list": 0,
+          "page": 1,
+          "pagecount": 1
+        }
+      ],
+      "list": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 0,
+        "reachable": 0,
+        "unreachable": 0,
+        "reachability": 0,
+        "failedUrls": []
+      },
+      "errors": [
+        "home/category returned no list items",
+        "no detail item was sampled successfully"
+      ],
+      "warnings": [
+        "no usable cover URL available for image reachability sampling"
+      ],
+      "conclusion": "fail",
+      "reasons": [
+        "cover-coverage-below-threshold",
+        "image-reachability-below-threshold",
+        "runtime-errors"
+      ],
+      "ms": 60154
+    }
+  ]
+}

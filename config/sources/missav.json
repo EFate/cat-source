@@ -25,5 +25,9 @@
       "type_id": "https://missav.fans/en/playlists",
       "type_name": "播放列表"
     }
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "video"
   ]
 }

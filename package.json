@@ -21,6 +21,9 @@
     "prepublishOnly": "npm run build && npm test",
     "sources:generate": "node scripts/generate-sources.mjs",
     "sources:check": "node scripts/generate-sources.mjs --check",
+    "sources:validate": "node scripts/validate-catpaw-standard.mjs",
+    "sources:smoke": "node scripts/smoke-sources.mjs",
+    "sources:covers": "node scripts/audit-covers.mjs",
     "build:catpaw": "node scripts/build-catpaw.mjs",
     "release": "npm run sources:generate && npm run build:catpaw",
     "audit:sites": "node scripts/audit-sites.mjs"

@@ -13,5 +13,12 @@
   ],
   "categoryPages": [
     "/explore/drama/"
-  ]
+  ],
+  "contentRating": "r18",
+  "genres": [
+    "short-drama"
+  ],
+  "coverFromDetail": true,
+  "coverLimit": 24,
+  "coverConcurrency": 5
 }

@@ -8,7 +8,7 @@ const ASSET_MEDIA_RE = /\.(?:m3u8|mp4|webm|flv|mkv)(?:[?#]|$)/i;
 const ASSET_RE = /\.(?:css|js|json|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot)(?:[?#]|$)/i;
 const CONTAINER_SELECTOR = 'article,li,.item,.card,.post,.video-item,.vodlist_item,.vodlist,.module-item,.module-card,.public-list-box,.stui-vodlist__box,.stui-vodlist__item,.rb-card,.card-link,.anime-item,.video-card,.drama-card,.list-item,.thumb,.media';
 const NAV_TEXT_RE = /^(首页|分类|最新|热门|排行|排行榜|全部|更多|查看全部|上一页|下一页|登录|注册|搜索|标签|专题|频道|动漫|漫画|社区|短剧|视频|电影|剧集|综艺)$/i;
-const NOISE_RE = /登录|注册|忘记密码|找回密码|发布页|下载APP|APP下载|商务合作|广告|友情链接|投稿|常见问题|隐私政策|服务条款|举报|客服|返回首页|上一页|下一页/i;
+const NOISE_RE = /登录|注册|忘记密码|找回密码|发布页|下载APP|APP下载|商务合作|广告|友情链接|投稿|常见问题|隐私政策|服务条款|举报|客服|返回首页|上一页|下一页|导航|包养|嗨聊|求瓜|福利应用|合规声明|回家的路|加入我们|关于我们|联系我们|用户协议|版权声明|站点地图|\{\{|\}\}/i;
 
 function cleanText(value) {
   let text = String(value == null ? '' : value).replace(/<[^>]*>/g, ' ');
@@ -191,20 +191,124 @@ function pickTitle($, fallback = '') {
   return fallback;
 }
 
-function pickPic($, pageUrl) {
-  const selectors = [
-    'meta[property="og:image"]',
-    'meta[name="twitter:image"]',
-    '.poster img,.detail img,.video-cover img,.cover img,.post-thumb img,.thumb img,.vodlist_thumb img,article img',
-    'img',
-  ];
-  for (const selector of selectors) {
-    const node = $(selector).first();
-    const raw = selector.startsWith('meta') ? node.attr('content') : (node.attr('data-src') || node.attr('data-original') || node.attr('data-lazy-src') || node.attr('src'));
+const COVER_ATTRS = ['data-src', 'data-original', 'data-lazy-src', 'data-lazy', 'data-echo', 'data-url', 'data-img', 'data-image', 'data-cover', 'data-poster', 'data-banner', 'data-background-image', 'data-background', 'z-image-loader-url', 'img', 'poster', 'srcset', 'src', 'style'];
+const BAD_COVER_RE = /(?:loading|placeholder|spacer|blank|transparent|1x1|social-default|default-image|no-image|nopic|no_pic|icon-black|icon-close|logo|navbar|search@|@3x|flags\/|avatar|favicon|close\.png|loading\.gif|\.svg(?:\?|$))/i;
+
+function cssCover(value) {
+  const match = String(value || '').match(/url\((['"]?)(.*?)\1\)/i);
+  return match ? match[2] : '';
+}
+
+function coverFromNode($, node, pageUrl) {
+  const $node = $(node);
+  for (const attr of COVER_ATTRS) {
+    let raw = $node.attr(attr);
+    if (!raw) continue;
+    if (attr === 'style') raw = cssCover(raw);
+    if (attr === 'srcset') raw = String(raw).split(',')[0].trim().split(/\s+/)[0];
+    raw = String(raw).replace(/\\u002F/gi, '/').replace(/\\\//g, '/').trim();
     const pic = absoluteUrl(raw, pageUrl);
-    if (pic && !/^data:/i.test(pic)) return pic;
+    if (pic && !/^data:/i.test(pic) && !BAD_COVER_RE.test(pic)) return pic;
   }
   return '';
+}
+
+function extractNuxtCovers($) {
+  const map = new Map();
+  const raw = $('script#__NUXT_DATA__').html() || $('script[type="application/json"][data-nuxt-data]').html();
+  if (!raw) return map;
+  let data;
+  try { data = JSON.parse(raw); } catch { return map; }
+  const resolve = (value, depth = 0) => {
+    if (depth > 3) return value;
+    if (typeof value === 'number' && value >= 0 && value < data.length) return resolve(data[value], depth + 1);
+    return value;
+  };
+  for (const item of data) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const title = resolve(item.title ?? item.name ?? item.dramaName ?? item.coverTitle);
+    const cover = resolve(item.coverUrl ?? item.imageUrl ?? item.thumbUrl ?? item.thumbImageUrl ?? item.poster ?? item.cover);
+    if (typeof title === 'string' && typeof cover === 'string' && /^https?:/i.test(cover) && !BAD_COVER_RE.test(cover)) {
+      const key = normalizeName(title);
+      if (key && !map.has(key)) map.set(key, cover);
+    }
+  }
+  return map;
+}
+
+function extractJsonLdCover($, pageUrl) {
+  let found = '';
+  $('script[type="application/ld+json"]').each((_, el) => {
+    if (found) return;
+    try {
+      const data = JSON.parse($(el).html() || '{}');
+      const queue = [data];
+      while (queue.length && !found) {
+        const current = queue.shift();
+        if (!current || typeof current !== 'object') continue;
+        for (const key of ['thumbnailUrl', 'image', 'poster', 'cover']) {
+          const value = current[key];
+          if (typeof value === 'string') {
+            const pic = absoluteUrl(value, pageUrl);
+            if (pic && !/^data:/i.test(pic) && !BAD_COVER_RE.test(pic)) found = pic;
+          } else if (value && typeof value === 'object') queue.push(value);
+        }
+      }
+    } catch {}
+  });
+  return found;
+}
+
+function extractCover($, context, pageUrl, includeParents = false) {
+  const scopes = [];
+  if (context && context.length) {
+    scopes.push(context);
+    if (includeParents) {
+      const parent = context.parent();
+      if (parent.length) scopes.push(parent);
+      const grand = parent.parent();
+      if (grand.length) scopes.push(grand);
+    }
+  }
+  for (const scope of scopes) {
+    let pic = '';
+    const nodes = scope.find('img,source,video,[data-banner],[data-background-image],[data-cover],[data-poster],[style]').addBack('img,source,video,[data-banner],[data-background-image],[data-cover],[data-poster],[style]');
+    nodes.each((_, el) => {
+      if (!pic) pic = coverFromNode($, el, pageUrl);
+    });
+    if (pic) return pic;
+  }
+  const jsonLd = extractJsonLdCover($, pageUrl);
+  if (jsonLd) return jsonLd;
+  const nuxtCovers = extractNuxtCovers($);
+  if (context && context.length && nuxtCovers.size) {
+    const name = normalizeName(context.text());
+    if (name) {
+      const exact = nuxtCovers.get(name);
+      if (exact) return exact;
+      for (const [key, cover] of nuxtCovers) {
+        if (name.includes(key) || key.includes(name)) return cover;
+      }
+    }
+  }
+  return '';
+}
+
+function pickPic($, pageUrl) {
+  const meta = $('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content');
+  const metaPic = absoluteUrl(meta, pageUrl);
+  if (metaPic && !/^data:/i.test(metaPic) && !BAD_COVER_RE.test(metaPic)) return metaPic;
+  const jsonLd = extractJsonLdCover($, pageUrl);
+  if (jsonLd) return jsonLd;
+  const root = $('article,.post-card,.detail,.video-detail,.video-cover,.detail-content,#main,body').first();
+  let cover = extractCover($, root, pageUrl);
+  if (cover) return cover;
+  $('img').each((_, el) => {
+    if (cover) return;
+    const pic = coverFromNode($, el, pageUrl);
+    if (pic) cover = pic;
+  });
+  return cover || '';
 }
 
 function pickDescription($) {
@@ -252,12 +356,13 @@ function candidateItems($, pageUrl, source) {
     if (isNoise('', href)) return;
     const $container = $a.closest(CONTAINER_SELECTOR).first();
     const context = $container.length ? $container : $a.parent();
-    const rawText = cleanText($a.attr('title') || $a.find('img').attr('alt') || context.text() || $a.text());
+    if (context.find('a[href]').length > 8) return;
+    const titleNode = context.find('h1,h2,h3,h4,.title,.post-card-title,.vcard__ct,.entry-title,.video-title,.card-title,.item-title').first();
+    const rawText = cleanText($a.attr('title') || titleNode.text() || $a.find('img').attr('alt') || $a.text() || context.text());
     const name = normalizeName(rawText);
     if (!name || name.length < 1 || name.length > 120 || isNoise(name, href)) return;
     const detail = looksLikeDetail(href, source);
-    const img = context.find('img').first();
-    const pic = absoluteUrl(img.attr('data-src') || img.attr('data-original') || img.attr('data-lazy-src') || img.attr('src'), pageUrl);
+    const pic = extractCover($, context, pageUrl);
     let score = 0;
     if (detail) score += 7;
     if (pic) score += 3;
@@ -272,6 +377,21 @@ function candidateItems($, pageUrl, source) {
     const remark = cleanText(context.find('.remarks,.remark,.note,.duration,.meta,.episode,.card-remark,.status').first().text());
     items.push({ vod_id: href, vod_name: name, vod_pic: pic, vod_remarks: remark, _score: score, _index: index });
   });
+  const nuxtCovers = extractNuxtCovers($);
+  if (nuxtCovers.size) {
+    for (const item of items) {
+      if (item.vod_pic) continue;
+      const title = normalizeName(item.vod_name);
+      let hit = nuxtCovers.get(title);
+      if (!hit) {
+        for (const [key, cover] of nuxtCovers) {
+          if (title.includes(key) || key.includes(title)) { hit = cover; break; }
+        }
+      }
+      if (hit) item.vod_pic = hit;
+    }
+  }
+
   return items
     .sort((a, b) => b._score - a._score || a._index - b._index)
     .slice(0, 100)
@@ -305,6 +425,94 @@ function pageCount($, pageUrl, page, hasNext) {
   return max;
 }
 
+function findMediaValue(value, pageUrl, depth = 0) {
+  if (depth > 5 || value == null) return '';
+  if (typeof value === 'string') {
+    const text = value.replace(/\\u002F/gi, '/').replace(/\\\//g, '/').trim();
+    if (!/(?:m3u8|mp4|manifest|playlist|master)/i.test(text)) return '';
+    const url = absoluteUrl(text, pageUrl);
+    return url && isMedia(url) ? url : '';
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const found = findMediaValue(item, pageUrl, depth + 1);
+      if (found) return found;
+    }
+    return '';
+  }
+  if (typeof value === 'object') {
+    const keys = ['video', 'main', 'streams', 'playURL', 'playUrl', 'videoUrl', 'video_url', 'contentUrl', 'streamUrl', 'manifest', 'url', 'src', 'hevc', 'source'];
+    for (const key of keys) {
+      if (!(key in value)) continue;
+      const found = findMediaValue(value[key], pageUrl, depth + 1);
+      if (found) return found;
+    }
+    for (const item of Object.values(value)) {
+      const found = findMediaValue(item, pageUrl, depth + 1);
+      if (found) return found;
+    }
+  }
+  return '';
+}
+
+function extractJsonLdMedia($, pageUrl) {
+  let found = '';
+  $('script[type="application/ld+json"]').each((_, el) => {
+    if (found) return;
+    try { found = findMediaValue(JSON.parse($(el).html() || '{}'), pageUrl); } catch {}
+  });
+  return found;
+}
+
+function extractConfigMedia($, pageUrl) {
+  let found = '';
+  $('[data-config]').each((_, el) => {
+    if (found) return;
+    try { found = findMediaValue(JSON.parse($(el).attr('data-config') || '{}'), pageUrl); } catch {}
+  });
+  return found;
+}
+
+function extractMacPlayerMedia(html, pageUrl) {
+  const match = String(html || '').match(/var\s+player_data\s*=\s*(\{[\s\S]*?\})<\/script>/i);
+  if (!match) return '';
+  try {
+    const data = JSON.parse(match[1]);
+    let raw = String(data.url || '');
+    if (!raw) return '';
+    const decoded = Buffer.from(raw, 'base64').toString('utf8');
+    if (decoded !== raw && /^%[0-9a-f]{2}/i.test(decoded)) raw = decodeURIComponent(decoded);
+    else raw = decoded;
+    return findMediaValue(raw, pageUrl);
+  } catch {
+    return '';
+  }
+}
+
+async function resolveDynamicPlayback($, html, pageUrl, source) {
+  const episode = String(html || '').match(/data-episode-id=["']([^"']+)/i)?.[1] || '';
+  const videoId = String(html || '').match(/data-video-id=["']([^"']+)/i)?.[1] || '';
+  if (!episode && !videoId) return null;
+  try {
+    const endpoint = episode
+      ? new URL('/api/dm/anime/episodes/' + encodeURIComponent(episode) + '/playback', pageUrl).href
+      : new URL('/api/videos/' + encodeURIComponent(videoId) + '/playback', pageUrl).href;
+    const response = await axios.post(endpoint, {}, {
+      headers: { ...headersFor(pageUrl, source), 'Content-Type': 'application/json' },
+      timeout: source.timeout || 15000,
+      validateStatus: () => true,
+    });
+    if (response.status < 200 || response.status >= 400) return null;
+    const url = findMediaValue(response.data, pageUrl);
+    if (!url) return null;
+    const cdn = response.data?.data?.cdn || {};
+    const header = cdn.authKey && cdn.authValue ? { [cdn.authKey]: cdn.authValue } : {};
+    return { url, header };
+  } catch {
+    return null;
+  }
+}
+
 function extractPlayLinks($, html, pageUrl) {
   const result = new Map();
   const add = (raw, label) => {
@@ -335,11 +543,13 @@ function extractPlayLinks($, html, pageUrl) {
 }
 
 function extractDirectMedia($, html, pageUrl) {
+  const config = extractConfigMedia($, pageUrl) || extractJsonLdMedia($, pageUrl) || extractMacPlayerMedia(html, pageUrl);
+  if (config) return config;
   const candidates = [];
   $('video[src],source[src]').each((_, el) => candidates.push($(el).attr('src')));
   $('iframe[src]').each((_, el) => candidates.push($(el).attr('src')));
   const text = String(html || '').replace(/\\\//g, '/');
-  const matches = text.match(/https?:\/\/[^\s"'<>]+?\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?/gi) || [];
+  const matches = text.match(/(?:https?:)?\/\/[^\s"'<>]+?\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?|\/[^\s"'<>]+?\.(?:m3u8|mp4)(?:\?[^\s"'<>]*)?/gi) || [];
   candidates.push(...matches);
   for (const raw of candidates) {
     const url = absoluteUrl(raw, pageUrl);
@@ -485,9 +695,18 @@ function createGenericSpider(source) {
     const $ = load(fetched.html || '');
     const direct = extractDirectMedia($, fetched.html || '', fetched.url || id);
     if (direct) return { parse: 0, url: direct, header: headersFor(fetched.url || id, cfg) };
+    const dynamic = await resolveDynamicPlayback($, fetched.html || '', fetched.url || id, cfg);
+    if (dynamic?.url) return { parse: 0, url: dynamic.url, header: { ...headersFor(fetched.url || id, cfg), ...(dynamic.header || {}) } };
     const embed = extractEmbed($, fetched.html || '', fetched.url || id);
-    if (embed) return { parse: 1, url: embed, header: headersFor(fetched.url || id, cfg) };
-    return { parse: 1, url: fetched.url || id, header: headersFor(fetched.url || id, cfg) };
+    if (embed) {
+      const embedded = await fetchPage(embed, cfg);
+      const embedded$ = load(embedded.html || '');
+      const embeddedDirect = extractDirectMedia(embedded$, embedded.html || '', embedded.url || embed);
+      if (embeddedDirect) return { parse: 0, url: embeddedDirect, header: headersFor(embedded.url || embed, cfg) };
+      const embeddedDynamic = await resolveDynamicPlayback(embedded$, embedded.html || '', embedded.url || embed, cfg);
+      if (embeddedDynamic?.url) return { parse: 0, url: embeddedDynamic.url, header: { ...headersFor(embedded.url || embed, cfg), ...(embeddedDynamic.header || {}) } };
+    }
+    return { parse: 0, url: '', message: '未获取到可播放直链' };
   }
 
   async function search(reqIn) {

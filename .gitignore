@@ -1,0 +1,19 @@
+# 忽略所有隐藏目录，包括 .git、.github、.vscode、.idea、.codex 等
+.*/
+
+# 仅白名单根目录说明、忽略规则和真实视频源
+/*
+!/.gitignore
+!/README.md
+!/sources/
+!/sources/**
+
+# 防御性忽略
+node_modules/
+dist/
+build/
+.cache/
+*.zip
+*.7z
+*.log
+.DS_Store

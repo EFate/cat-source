@@ -1,0 +1,31 @@
+{
+  "key": "cat_popjav",
+  "name": "Popjav",
+  "base": "https://popjav.in/",
+  "sourceFile": "Popjav.json",
+  "detailPattern": "/(?:censored|uncensored|amature|fc2ppv)/[^/]+/?$",
+  "searchPaths": [
+    "/?s={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://popjav.in/censored/",
+      "type_name": "Censored"
+    },
+    {
+      "type_id": "https://popjav.in/uncensored/",
+      "type_name": "Uncensored"
+    },
+    {
+      "type_id": "https://popjav.in/amature/",
+      "type_name": "Amateur"
+    },
+    {
+      "type_id": "https://popjav.in/fc2ppv/",
+      "type_name": "FC2PPV"
+    }
+  ]
+}

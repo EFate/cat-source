@@ -1,0 +1,23 @@
+{
+  "key": "cat_avbebe",
+  "name": "AVBebe",
+  "base": "https://avbebe.com/",
+  "sourceFile": "AVBebe.json",
+  "detailPattern": "/archives/\\d+/?$",
+  "searchPaths": [
+    "/?s={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://avbebe.com/",
+      "type_name": "最新"
+    },
+    {
+      "type_id": "https://avbebe.com/archives/category/new",
+      "type_name": "新番"
+    }
+  ]
+}

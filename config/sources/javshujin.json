@@ -1,0 +1,27 @@
+{
+  "key": "cat_javshujin",
+  "name": "JavShujin",
+  "base": "https://javshujin.com/",
+  "sourceFile": "JavShujin.json",
+  "detailPattern": "/(?:censored|uncensored|english-subtitle|reducing-mosaic)/[^/]+/?$",
+  "searchPaths": [
+    "/?s={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://javshujin.com/category/censored/",
+      "type_name": "Censored"
+    },
+    {
+      "type_id": "https://javshujin.com/category/english-subtitle/",
+      "type_name": "English Subtitle"
+    },
+    {
+      "type_id": "https://javshujin.com/category/reducing-mosaic/",
+      "type_name": "Reducing Mosaic"
+    }
+  ]
+}

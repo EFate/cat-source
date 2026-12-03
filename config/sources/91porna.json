@@ -1,0 +1,44 @@
+{
+  "key": "cat_91porna",
+  "name": "91porna",
+  "base": "https://91porna.com/",
+  "sourceFile": "91porna.json",
+  "detailPattern": "/comic/index/detail\\?video_key=\\d+",
+  "searchPaths": [
+    "/comic/index/search?keyword={wd}"
+  ],
+  "homePages": [
+    "/comic/index/video?category=play"
+  ],
+  "categoryPages": [
+    "/comic/index/video?category=play",
+    "/ai",
+    "/melonshort"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://91porna.com/comic/index/video?category=play",
+      "type_name": "91视频"
+    },
+    {
+      "type_id": "https://91porna.com/comic/index/video?category=now_month_hot",
+      "type_name": "热门排行榜"
+    },
+    {
+      "type_id": "https://91porna.com/comic/index/video?category=original",
+      "type_name": "国产原创"
+    },
+    {
+      "type_id": "https://91porna.com/comic/index/av",
+      "type_name": "日本AV"
+    },
+    {
+      "type_id": "https://91porna.com/ai",
+      "type_name": "91AI短剧"
+    },
+    {
+      "type_id": "https://91porna.com/melonshort",
+      "type_name": "91短视频"
+    }
+  ]
+}

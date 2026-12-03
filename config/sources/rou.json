@@ -3,15 +3,20 @@
   "name": "Rou",
   "base": "https://rou.video/home",
   "sourceFile": "Rou.json",
-  "detailPattern": "^/(?:v|s)/[^/]+$",
+  "detailPattern": "^/v/[^/]+$",
   "searchPaths": [
     "/search?q={wd}"
   ],
-  "homePages": [
-    "/v"
-  ],
-  "categoryPages": [
-    "/cat",
-    "/series"
+  "homePages": [],
+  "categoryPages": [],
+  "extraClasses": [
+    {
+      "type_id": "https://rou.video/v",
+      "type_name": "最新视频"
+    },
+    {
+      "type_id": "https://rou.video/home",
+      "type_name": "首页"
+    }
   ]
 }

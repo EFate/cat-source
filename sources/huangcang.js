@@ -6,9 +6,9 @@ import { URL } from 'url';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
 const ASSET_MEDIA_RE = /\.(?:m3u8|mp4|webm|flv|mkv)(?:[?#]|$)/i;
 const ASSET_RE = /\.(?:css|js|json|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot)(?:[?#]|$)/i;
-const CONTAINER_SELECTOR = 'article,li,.item,.card,.post,.video-item,.vodlist_item,.vodlist,.module-item,.module-card,.public-list-box,.stui-vodlist__box,.stui-vodlist__item,.rb-card,.card-link,.anime-item,.video-card,.drama-card,.list-item,.thumb,.media,.scard,.studio-drama-card,.studio-clip-card,.clip-card,.short-card,.episode-card';
-const CATEGORY_PATH_RE = /(?:category|channel|clipcat|clips|dramas|tag|label|topic|collection|series|type|sort|genre|rank|game|short|vodtype|show|list|studio|classification|cat)(?:[/?#]|$)/i;
-const CATEGORY_CONTAINER_SELECTOR = 'nav,header,aside,.topnav,.m-nav,.sidebar,.side-nav,.menu,.studio-mobile-nav,.studio-category-grid,.channel-nav,.category-nav,.label-nav,.filter-nav,[class*="category"],[class*="channel"],[class*="sidebar"],[class*="nav"]';
+const CONTAINER_SELECTOR = 'article,li,.item,.card,.post,.video-item,.video-elem,.vodlist_item,.vodlist,.module-item,.module-card,.public-list-box,.stui-vodlist__box,.stui-vodlist__item,.rb-card,.card-link,.anime-item,.video-card,.drama-card,.list-item,.thumb,.media,.scard,.studio-drama-card,.studio-clip-card,.clip-card,.short-card,.episode-card,.poster-card,.hero-card,.feed-slide,.video-block,.thumb-block,.entry-card,.media-item,.drama-item,.play-item';
+const CATEGORY_PATH_RE = /(?:category|channel|clipcat|clips|tag|label|topic|collection|series|type|sort|genre|rank|game|short|vodtype|show|list|studio|classification|cat|more|moviesets|melonshort|theater|browse)(?:[/?#]|$)/i;
+const CATEGORY_CONTAINER_SELECTOR = 'nav,header,aside,.topnav,.m-nav,.sidebar,.side-nav,.menu,.studio-mobile-nav,.studio-category-grid,.channel-nav,.category-nav,.label-nav,.filter-nav,[class*="category"],[class*="channel"],[class*="sidebar"],[class*="nav"],.nav-scroll';
 const EXACT_NAV_RE = /^(首页|返回首页|登录|注册|搜索|更多|查看全部|全部|上一页|下一页|尾页|末页|关于我们|联系我们|用户协议|隐私政策|APP下载|下载APP|官方公告|最新地址|官方电报|官方推特|加入我们|商务合作|友情链接|站点地图|返回顶部)$/i;
 const NAV_TEXT_RE = /^(首页|分类|最新|热门|排行|排行榜|全部|更多|查看全部|上一页|下一页|登录|注册|搜索|标签|专题|频道|动漫|漫画|社区|短剧|视频|电影|剧集|综艺)$/i;
 const NOISE_RE = /登录|注册|忘记密码|找回密码|发布页|下载APP|APP下载|商务合作|广告|友情链接|投稿|常见问题|隐私政策|服务条款|举报|客服|返回首页|上一页|下一页|导航|包养|嗨聊|求瓜|福利应用|合规声明|回家的路|加入我们|关于我们|联系我们|用户协议|版权声明|站点地图|官方QQ群|官方电报|官方推特|官方公告|最新地址|\{\{|\}\}/i;
@@ -123,6 +123,17 @@ function looksLikeDetail(url, source) {
   return false;
 }
 
+function proxyFor(source) {
+  const raw = String(source.proxy || process.env.CAT_SOURCE_PROXY || '').trim();
+  if (!raw) return undefined;
+  try {
+    const url = new URL(raw);
+    return { host: url.hostname, port: Number(url.port) || (url.protocol === 'https:' ? 443 : 80), protocol: url.protocol };
+  } catch {
+    return undefined;
+  }
+}
+
 function headersFor(url, source) {
   const referer = originOf(url) || originOf(source.base) || source.base;
   return {
@@ -130,11 +141,24 @@ function headersFor(url, source) {
     Accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
     'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.6',
     Referer: `${referer}/`,
+    ...(source.headers || {}),
   };
 }
 
+function unwrapStringBody(value) {
+  const text = String(value || '');
+  const trimmed = text.trim();
+  if (trimmed.length > 2 && trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (typeof parsed === 'string') return parsed;
+    } catch {}
+  }
+  return text;
+}
+
 function decodeBody(data, headers) {
-  if (typeof data === 'string') return data;
+  if (typeof data === 'string') return unwrapStringBody(data);
   if (!Buffer.isBuffer(data)) {
     try {
       return JSON.stringify(data);
@@ -155,26 +179,32 @@ function decodeBody(data, headers) {
       // fall through
     }
   }
-  return data.toString('utf8');
+  return unwrapStringBody(data.toString('utf8'));
 }
 
 async function fetchPage(url, source) {
   const target = absoluteUrl(url, source.base) || source.base;
-  try {
-    const response = await axios.get(target, {
-      headers: headersFor(target, source),
-      timeout: source.timeout || 15000,
-      maxRedirects: 5,
-      responseType: 'arraybuffer',
-      transformResponse: [(data) => data],
-      validateStatus: () => true,
-    });
-    const finalUrl = response.request?.res?.responseUrl || target;
-    const html = decodeBody(response.data, response.headers || {});
-    return { url: finalUrl, status: response.status || 0, html: html || '' };
-  } catch {
-    return { url: target, status: 0, html: '' };
+  const proxy = proxyFor(source);
+  const modes = proxy ? (source.proxyFirst ? [proxy, undefined] : [undefined, proxy]) : [undefined];
+  for (const mode of modes) {
+    try {
+      const response = await axios.get(target, {
+        headers: headersFor(target, source),
+        timeout: source.timeout || 15000,
+        maxRedirects: 5,
+        responseType: 'arraybuffer',
+        transformResponse: [(data) => data],
+        validateStatus: () => true,
+        proxy: mode,
+      });
+      const finalUrl = response.request?.res?.responseUrl || target;
+      const html = decodeBody(response.data, response.headers || {});
+      if (html && response.status < 500) return { url: finalUrl, status: response.status || 0, html };
+    } catch {
+      // try the next transport
+    }
   }
+  return { url: target, status: 0, html: '' };
 }
 
 function textOf($, selector, limit = 2000) {
@@ -182,7 +212,28 @@ function textOf($, selector, limit = 2000) {
 }
 
 function pickTitle($, fallback = '') {
+  let jsonTitle = '';
+  const jsonNames = [];
+  $('script[type="application/ld+json"]').each((_, el) => {
+    if (jsonTitle) return;
+    try {
+      const data = JSON.parse($(el).html() || '{}');
+      const queue = Array.isArray(data) ? [...data] : [data];
+      while (queue.length && !jsonTitle) {
+        const value = queue.shift();
+        if (!value || typeof value !== 'object') continue;
+        const headline = cleanText(value.headline);
+        if (headline) jsonTitle = headline;
+        const type = Array.isArray(value['@type']) ? value['@type'].join(' ') : String(value['@type'] || '');
+        const name = cleanText(value.name);
+        if (name && !/Organization|WebSite|ImageObject|BreadcrumbList|ListItem/i.test(type)) jsonNames.push(name);
+        queue.push(...Object.values(value).filter((item) => item && typeof item === 'object'));
+      }
+    } catch {}
+  });
+  if (!jsonTitle && jsonNames.length) jsonTitle = jsonNames.find((name) => name.length > 8) || '';
   const candidates = [
+    jsonTitle,
     $('meta[property="og:title"]').attr('content'),
     $('meta[name="twitter:title"]').attr('content'),
     $('h1').first().text(),
@@ -190,8 +241,8 @@ function pickTitle($, fallback = '') {
     $('title').first().text(),
   ];
   for (const value of candidates) {
-    const title = cleanText(value);
-    if (title) return title.replace(/\s*[-_|｜].*$/, '').trim() || title;
+    const title = cleanText(value).replace(/\s+(?:[-–|｜])\s+[^–|｜]{1,60}$/, '').trim();
+    if (title && title.length > 2) return title;
   }
   return fallback;
 }
@@ -255,8 +306,7 @@ function extractClasses($, pageUrl, source) {
 }
 
 function candidateItems($, pageUrl, source) {
-  const items = [];
-  const seen = new Set();
+  const found = new Map();
   $('a[href]').each((index, el) => {
     const $a = $(el);
     const href = absoluteUrl($a.attr('href'), pageUrl);
@@ -266,33 +316,57 @@ function candidateItems($, pageUrl, source) {
     try { path = new URL(href).pathname; } catch { return; }
     if (CATEGORY_PATH_RE.test(path) || /^\/(?:find|search|api)\//i.test(path) || /^\/api\.php/i.test(path)) return;
     const $container = $a.closest(CONTAINER_SELECTOR).first();
-    const context = $container.length ? $container : (/card|group|item|video|post|thumb|scard/i.test($a.attr('class') || '') ? $a : $a.parent());
-    if (context.find('a[href]').length > 12) return;
-    const titleNode = context.find('h1,h2,h3,h4,.title,.entry-title,.video-title,.card-title,.item-title,.card-name,.scard-name').first();
-    const rawText = cleanText($a.attr('title') || titleNode.text() || $a.find('img').attr('alt') || context.text() || $a.text());
-    const name = normalizeName(rawText);
-    if (!name || name.length < 1 || name.length > 120 || isNoise(name, href)) return;
-    const detail = looksLikeDetail(href, source);
-    const img = context.find('img').first();
-    const pic = absoluteUrl(img.attr('data-src') || img.attr('data-original') || img.attr('data-lazy-src') || img.attr('src'), pageUrl);
+    let context = $container.length ? $container : (/card|group|item|video|post|thumb|scard|drama|hero|feed/i.test($a.attr('class') || '') ? $a : $a.parent());
+    if (context.find('a[href]').length > 30) context = $a;
+    if (context.find('a[href]').length > 30) return;
+    const titleNode = context.find('h1,h2,h3,h4,h5,h6,.title,.entry-title,.video-title,.card-title,.item-title,.card-name,.scard-name,.hg-drama-card__title,.hero-title').first();
+    const image = context.find('img').first();
+    const raws = [titleNode.text(), image.attr('alt'), $a.attr('title'), $a.text(), context.find('.title,.name,.drama-name,.card-name,.item-title,.video-title').first().text()];
+    let name = '';
+    for (const raw of raws.map(cleanText).filter(Boolean)) {
+      const candidate = normalizeName(raw);
+      if (!candidate || /^\d+$/.test(candidate) || /^\d{1,2}:\d{2}(?::\d{2})?\s*(?:高清)?$/i.test(candidate)) continue;
+      if (candidate.length > name.length) name = candidate;
+    }
+    if (!name || name.length > 120 || isNoise(name, href)) return;
+    const detail = source.detailPattern ? (detailRegex(source).test(href) || detailRegex(source).test(path)) : looksLikeDetail(href, source);
+    if (source.detailPattern && !detail) return;
+    const segments = path.split('/').filter(Boolean);
+    if (!detail && segments.length <= 1) return;
+    const pic = absoluteUrl(image.attr('data-src') || image.attr('data-original') || image.attr('data-lazy-src') || image.attr('src'), pageUrl);
     let score = 0;
-    if (detail) score += 7;
+    if (detail) score += 8;
     if (pic) score += 3;
     if ($container.length) score += 2;
-    if ($container.is('article') || /item|card|post|video|vod|list|movie|drama|module|thumb|box|scard/i.test($container.attr('class') || '')) score += 3;
+    if (titleNode.length) score += 2;
+    if ($container.is('article') || /item|card|post|video|vod|list|movie|drama|module|thumb|box|scard|poster|hero|feed|entry|media|play/i.test($container.attr('class') || '')) score += 3;
     if (NAV_TEXT_RE.test(name)) score -= 8;
-    if (!detail && !pic) score -= 4;
-    if (name.length > 60) score -= 2;
+    if (/^(?:播放|查看|详情|更多|立即播放|立即观看|预览中|查看详情)$/i.test(name)) score -= 8;
+    if (!detail && !pic) score -= 5;
+    if (name.length > 80) score -= 1;
     if (score < 4) return;
     const canonical = href.replace(/#.*$/, '');
-    if (seen.has(canonical)) return;
-    seen.add(canonical);
-    const remark = cleanText(context.find('.remarks,.remark,.note,.duration,.meta,.episode,.card-remark,.status,.scard-dur').first().text());
-    items.push({ vod_id: canonical, vod_name: name, vod_pic: pic, vod_remarks: remark, _score: score, _index: index });
+    const item = {
+      vod_id: canonical,
+      vod_name: name,
+      vod_pic: pic || '',
+      vod_remarks: cleanText(context.find('.remarks,.remark,.note,.duration,.meta,.episode,.card-remark,.status,.scard-dur,.video-duration,.duration-text').first().text()),
+      _score: score,
+      _index: index,
+    };
+    const previous = found.get(canonical);
+    if (!previous || score > previous._score || (name.length > previous.vod_name.length && !/^\d/.test(name))) {
+      if (previous && previous.vod_pic && !item.vod_pic) item.vod_pic = previous.vod_pic;
+      if (previous && previous.vod_remarks && !item.vod_remarks) item.vod_remarks = previous.vod_remarks;
+      found.set(canonical, item);
+    } else {
+      if (!previous.vod_pic && item.vod_pic) previous.vod_pic = item.vod_pic;
+      if (!previous.vod_remarks && item.vod_remarks) previous.vod_remarks = item.vod_remarks;
+    }
   });
-  return items
+  return [...found.values()]
     .sort((a, b) => b._score - a._score || a._index - b._index)
-    .slice(0, 200)
+    .slice(0, 240)
     .map(({ _score, _index, ...item }) => item);
 }
 
@@ -376,6 +450,44 @@ function findMediaValue(value, pageUrl, depth = 0) {
   return '';
 }
 
+function decodeEmbeddedText(value) {
+  return String(value || '')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#x2F;/gi, '/')
+    .replace(/&amp;/gi, '&')
+    .replace(/\\u002F/gi, '/')
+    .replace(/\\\//g, '/');
+}
+
+function findPlayUrl(value, pageUrl, depth = 0) {
+  if (depth > 6 || value == null) return '';
+  if (typeof value === 'string') {
+    const url = absoluteUrl(decodeEmbeddedText(value).trim(), pageUrl);
+    if (!url || isMedia(url) || isAsset(url) || /^data:/i.test(url)) return '';
+    return /\/(?:play|player|watch|embed|e|vodplay)\/|video_key=|\/detail\//i.test(url) ? url : '';
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const found = findPlayUrl(item, pageUrl, depth + 1);
+      if (found) return found;
+    }
+    return '';
+  }
+  if (typeof value === 'object') {
+    for (const key of ['embedUrl', 'watchUrl', 'playUrl', 'videoUrl', 'urlTemplate', 'url', 'target']) {
+      if (key in value) {
+        const found = findPlayUrl(value[key], pageUrl, depth + 1);
+        if (found) return found;
+      }
+    }
+    for (const item of Object.values(value)) {
+      const found = findPlayUrl(item, pageUrl, depth + 1);
+      if (found) return found;
+    }
+  }
+  return '';
+}
+
 function extractJsonLdMedia($, pageUrl) {
   let found = '';
   $('script[type="application/ld+json"]').each((_, el) => {
@@ -385,27 +497,37 @@ function extractJsonLdMedia($, pageUrl) {
   return found;
 }
 
+function extractJsonLdPlay($, pageUrl) {
+  let found = '';
+  $('script[type="application/ld+json"]').each((_, el) => {
+    if (found) return;
+    try { found = findPlayUrl(JSON.parse($(el).html() || '{}'), pageUrl); } catch {}
+  });
+  return found;
+}
+
 function extractPlayLinks($, html, pageUrl) {
   const result = new Map();
   const add = (raw, label) => {
-    const url = absoluteUrl(raw, pageUrl);
+    const url = absoluteUrl(decodeEmbeddedText(raw), pageUrl);
     if (!url || /^(?:javascript|data|blob):/i.test(url)) return;
     if (!isMedia(url) && !/^https?:/i.test(url)) return;
     if (!isMedia(url) && isAsset(url)) return;
     if (!result.has(url)) result.set(url, normalizeName(label) || `第${result.size + 1}集`);
   };
   $('video[src],source[src]').each((_, el) => add($(el).attr('src'), '正片'));
+  $('video[data-src],source[data-src]').each((_, el) => add($(el).attr('data-src'), '正片'));
   $('iframe[src]').each((_, el) => {
     const raw = $(el).attr('src');
-    if (raw && !/广告|ads?|banner|popunder/i.test(raw)) add(raw, '线路');
+    if (raw && !/广告|ads?|advert|doubleclick|googlesyndication|whitetrafsa|shukriya|banner|popunder|creative\./i.test(raw)) add(raw, '线路');
   });
-  const playlist = $('.playlist,.play-list,.episode-list,.episodes,.vodplay,.vod-play,.play-source,.playlist-item,.episode-item,.stui-content__playlist,.module-play-list,.playlist-content').first();
+  const playlist = $('.playlist,.play-list,.episode-list,.episodes,.vodplay,.vod-play,.play-source,.playlist-item,.episode-item,.stui-content__playlist,.module-play-list,.playlist-content,.detail-episodes').first();
   const anchors = playlist.length ? playlist.find('a[href]') : $('a[href]');
   anchors.each((_, el) => {
     const $a = $(el);
     const href = absoluteUrl($a.attr('href'), pageUrl);
     if (!href || !/^https?:/i.test(href) || (isAsset(href) && !isMedia(href))) return;
-    if (!/\/(?:play|player|vodplay|watch|episode)\//i.test(href) && !isMedia(href)) return;
+    if (!/\/(?:play|player|vodplay|watch|episode|detail)\//i.test(href) && !isMedia(href) && !/video_key=/i.test(href)) return;
     if (!playlist.length && $a.closest('.scard,.card,.feed,.related,.recommend,.studio-latest-section,.studio-clips-section').length) return;
     const label = cleanText($a.attr('title') || $a.text());
     if (isNoise(label, href) && !isMedia(href)) return;
@@ -413,11 +535,13 @@ function extractPlayLinks($, html, pageUrl) {
   });
   const primary = extractJsonLdMedia($, pageUrl);
   if (primary) add(primary, '正片');
+  const jsonPlay = extractJsonLdPlay($, pageUrl);
+  if (jsonPlay) add(jsonPlay, '线路');
   return [...result.entries()].map(([url, name]) => name + '$' + url).slice(0, 300);
 }
 
 function extractPlayerScriptMedia(html, pageUrl) {
-  const text = String(html || '').replace(/\\\//g, '/');
+  const text = decodeEmbeddedText(html);
   const token = (text.match(/var\s+token\s*=\s*['"]([^'"]+)/i) || [])[1] || '';
   const candidates = [];
   for (const pattern of [
@@ -475,15 +599,29 @@ function extractDirectMedia($, html, pageUrl) {
 
 function extractEmbed($, html, pageUrl) {
   let embed = '';
+  $('meta[property="og:video"],meta[property="og:video:secure_url"],meta[property="og:video:url"],meta[name="twitter:player"]').each((_, el) => {
+    if (embed) return;
+    const url = absoluteUrl($(el).attr('content'), pageUrl);
+    if (url && !isAsset(url) && !/广告|ads?|advert|doubleclick|googlesyndication|whitetrafsa|shukriya|banner|popunder|creative\./i.test(url)) embed = url;
+  });
+  if (embed) return embed;
   $('iframe[src]').each((_, el) => {
     if (embed) return;
     const url = absoluteUrl($(el).attr('src'), pageUrl);
-    if (url && !/广告|ads?|banner|popunder/i.test(url)) embed = url;
+    if (url && !isAsset(url) && !/广告|ads?|advert|doubleclick|googlesyndication|whitetrafsa|shukriya|banner|popunder|creative\./i.test(url)) embed = url;
   });
   if (embed) return embed;
-  const text = String(html || '').replace(/\\\//g, '/');
+  $('iframe[data-src],iframe[data-lazy-src]').each((_, el) => {
+    if (embed) return;
+    const url = absoluteUrl($(el).attr('data-src') || $(el).attr('data-lazy-src'), pageUrl);
+    if (url && !isAsset(url) && !/广告|ads?|advert|doubleclick|googlesyndication|whitetrafsa|shukriya|banner|popunder|creative\./i.test(url)) embed = url;
+  });
+  if (embed) return embed;
+  const text = decodeEmbeddedText(html);
   const match = text.match(/(?:https?:)?\/\/[^\s"'<>]+(?:\/embed\/|\/e\/|\/player\/)[^\s"'<>]*/i);
-  return match ? absoluteUrl(match[0], pageUrl) : '';
+  if (!match) return '';
+  const matched = absoluteUrl(match[0], pageUrl);
+  return matched && !isAsset(matched) ? matched : '';
 }
 
 function pathWithPage(url, page) {
@@ -622,7 +760,9 @@ function createGenericSpider(source) {
       const $ = load(fetched.html || '');
       const direct = extractDirectMedia($, fetched.html || '', fetched.url || id);
       const embed = direct ? '' : extractEmbed($, fetched.html || '', fetched.url || id);
-      const playUrls = direct ? ['正片$' + direct] : embed ? ['线路$' + embed] : extractPlayLinks($, fetched.html || '', fetched.url || id);
+      const playUrls = direct ? ['正片$' + direct] : extractPlayLinks($, fetched.html || '', fetched.url || id);
+      const jsonPlay = embed || (playUrls.length === 0 ? extractJsonLdPlay($, fetched.url || id) : '');
+      if (jsonPlay && !playUrls.some((entry) => entry.endsWith('$' + jsonPlay))) playUrls.push('线路$' + jsonPlay);
       const fallback = '打开详情$' + (fetched.url || id);
       list.push({
         vod_id: id,
@@ -711,12 +851,32 @@ function createGenericSpider(source) {
 const SOURCE = {
   "key": "cat_huangcang",
   "name": "黄色仓库",
-  "base": "https://111.9930hsck.cc/",
+  "base": "https://444.9945hsck.cc/",
   "sourceFile": "黄色仓库-视频源.json",
-  "detailPattern": "/(?:vod|video|detail|play)/",
+  "detailPattern": "/v5/\\d+-\\d+-\\d+\\.html$",
   "searchPaths": [
-    "/index.php/vod/search.html?wd={wd}",
-    "/search/{wd}/"
+    "/vodsearch/-------------.html?wd={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://444.9945hsck.cc/",
+      "type_name": "最新"
+    },
+    {
+      "type_id": "https://444.9945hsck.cc/vodtype/1.html",
+      "type_name": "日韩AV"
+    },
+    {
+      "type_id": "https://444.9945hsck.cc/vodtype/15.html",
+      "type_name": "国产视频"
+    },
+    {
+      "type_id": "https://444.9945hsck.cc/vodtype/4.html",
+      "type_name": "成人动漫"
+    }
   ]
 };
 

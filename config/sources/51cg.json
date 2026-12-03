@@ -1,0 +1,27 @@
+{
+  "key": "cat_51cg",
+  "name": "51吃瓜",
+  "base": "https://51cg1.com/",
+  "sourceFile": "51吃瓜.json",
+  "detailPattern": "/archives/\\d+/?$",
+  "searchPaths": [
+    "/?s={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://51cg1.com/",
+      "type_name": "最新"
+    },
+    {
+      "type_id": "https://51cg1.com/hot/",
+      "type_name": "热门"
+    },
+    {
+      "type_id": "https://51cg1.com/today/",
+      "type_name": "今日"
+    }
+  ]
+}

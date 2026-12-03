@@ -1,0 +1,35 @@
+{
+  "key": "cat_porncgw",
+  "name": "PornCGW",
+  "base": "https://porncgw.com/",
+  "sourceFile": "PornCGW.json",
+  "detailPattern": "/(?:drama|video)/\\d+/?$",
+  "searchPaths": [
+    "/search/?q={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://porncgw.com/",
+      "type_name": "推荐"
+    },
+    {
+      "type_id": "https://porncgw.com/recommend/",
+      "type_name": "精选推荐"
+    },
+    {
+      "type_id": "https://porncgw.com/today/",
+      "type_name": "今日吃瓜"
+    },
+    {
+      "type_id": "https://porncgw.com/ai/",
+      "type_name": "AI成人"
+    },
+    {
+      "type_id": "https://porncgw.com/long-video/",
+      "type_name": "长视频"
+    }
+  ]
+}

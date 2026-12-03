@@ -1,0 +1,23 @@
+{
+  "key": "cat_chiguo",
+  "name": "赤果短剧",
+  "base": "https://chiguoduanju.com/",
+  "sourceFile": "赤果短剧.json",
+  "detailPattern": "/detail/[^/]+/?$",
+  "searchPaths": [
+    "/search?q={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://chiguoduanju.com/",
+      "type_name": "最新"
+    },
+    {
+      "type_id": "https://chiguoduanju.com/list/chiguoduanjuPqD",
+      "type_name": "成人短剧"
+    }
+  ]
+}

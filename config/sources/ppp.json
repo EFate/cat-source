@@ -1,0 +1,23 @@
+{
+  "key": "cat_ppp",
+  "name": "PPP",
+  "base": "https://ppp.porn/pp1/",
+  "sourceFile": "PPP.json",
+  "detailPattern": "/v/[^/]+/?$",
+  "searchPaths": [
+    "/search?q={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://ppp.porn/pp1/",
+      "type_name": "最新"
+    },
+    {
+      "type_id": "https://ppp.porn/categories/91-tanhua/",
+      "type_name": "探花"
+    }
+  ]
+}

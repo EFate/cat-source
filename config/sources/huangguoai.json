@@ -1,0 +1,19 @@
+{
+  "key": "cat_huangguoai",
+  "name": "黄果AI",
+  "base": "https://huangguoai.com/",
+  "sourceFile": "黄果AI.json",
+  "detailPattern": "/video/\\d+/?$",
+  "searchPaths": [
+    "/search/?keyword={wd}"
+  ],
+  "categoryPages": [
+    "/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://huangguoai.com/",
+      "type_name": "最新"
+    }
+  ]
+}

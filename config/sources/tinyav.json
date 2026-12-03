@@ -1,0 +1,46 @@
+{
+  "key": "cat_tinyav",
+  "name": "TinyAV",
+  "base": "https://tinyavideo.com/",
+  "sourceFile": "TinyAV.json",
+  "detailPattern": "/video/\\d+/?$",
+  "searchPaths": [
+    "/search?fulltext={wd}"
+  ],
+  "homePages": [
+    "/japanese/new",
+    "/asian/new",
+    "/ai/new"
+  ],
+  "categoryPages": [
+    "/japanese/new",
+    "/asian/new",
+    "/ai/new"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://tinyavideo.com/japanese/new",
+      "type_name": "日本 最近更新"
+    },
+    {
+      "type_id": "https://tinyavideo.com/asian/new",
+      "type_name": "亚洲 最近更新"
+    },
+    {
+      "type_id": "https://tinyavideo.com/ai/new",
+      "type_name": "AI短剧"
+    },
+    {
+      "type_id": "https://tinyavideo.com/uncensored-leak/new",
+      "type_name": "无码流出"
+    },
+    {
+      "type_id": "https://tinyavideo.com/fc2/new",
+      "type_name": "FC2"
+    },
+    {
+      "type_id": "https://tinyavideo.com/hentai/new",
+      "type_name": "Hentai"
+    }
+  ]
+}

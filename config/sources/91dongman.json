@@ -7,5 +7,30 @@
   "searchPaths": [
     "/search/?wd={wd}",
     "/search/{wd}/"
+  ],
+  "categoryPages": [
+    "/anime/"
+  ],
+  "extraClasses": [
+    {
+      "type_id": "https://91dongman.net/anime/lifan/",
+      "type_name": "里番动漫"
+    },
+    {
+      "type_id": "https://91dongman.net/anime/3d/",
+      "type_name": "3D动漫"
+    },
+    {
+      "type_id": "https://91dongman.net/anime/paomian/",
+      "type_name": "泡面番"
+    },
+    {
+      "type_id": "https://91dongman.net/ai/chengren-duanju/",
+      "type_name": "AI成人短剧"
+    },
+    {
+      "type_id": "https://91dongman.net/ai/chengren-manju/",
+      "type_name": "AI成人漫剧"
+    }
   ]
 }

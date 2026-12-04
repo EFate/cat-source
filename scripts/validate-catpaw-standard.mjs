@@ -10,6 +10,12 @@ const sourceDir = path.join(root, 'sources');
 const emitJson = process.argv.includes('--json');
 const showHelp = process.argv.includes('--help') || process.argv.includes('-h');
 const requiredRoutes = ['/init', '/home', '/category', '/detail', '/play', '/search'];
+const validRatings = new Set(['r18', 'general']);
+const validGenres = new Set(['video', 'short-drama', 'anime']);
+const allowedBareImports = new Set(['axios', 'cheerio', 'iconv-lite', 'url']);
+const nodeBuiltins = new Set(['url', 'crypto', 'http', 'https', 'http2', 'stream', 'zlib', 'buffer', 'util']);
+const templatePath = path.join(root, 'templates', 'catpaw-generic-spider.js');
+const templateText = fs.readFileSync(templatePath, 'utf8');
 
 if (showHelp) {
   console.log('Usage: node scripts/validate-catpaw-standard.mjs [--json]');
@@ -36,10 +42,12 @@ function createResult(configFile) {
       genres: false,
       sourceFile: false,
       generatedSourceSync: false,
+      imports: false,
       defaultExport: false,
       factory: false,
       meta: false,
       routes: false,
+      checkFunction: false,
       uniqueKey: false,
     },
     errors: [],
@@ -52,21 +60,27 @@ function addError(result, code, message) {
 }
 
 function checkConfigFields(config, result) {
-  if (Object.prototype.hasOwnProperty.call(config, 'contentRating')
-    && typeof config.contentRating === 'string'
-    && config.contentRating.trim()) {
+  if (typeof config.key !== 'string' || !/^[A-Za-z0-9_-]+$/.test(config.key)) {
+    addError(result, 'CONFIG_KEY_INVALID', 'config.key 只能包含字母、数字、下划线和短横线');
+  }
+  if (typeof config.name !== 'string' || !config.name.trim()) {
+    addError(result, 'CONFIG_NAME_INVALID', 'config.name 必须是非空字符串');
+  }
+  if (typeof config.base !== 'string' || !/^https?:\/\//i.test(config.base)) {
+    addError(result, 'CONFIG_BASE_INVALID', 'config.base 必须是 http(s) URL');
+  }
+  if (validRatings.has(config.contentRating)) {
     result.checks.contentRating = true;
   } else {
-    addError(result, 'CONFIG_CONTENT_RATING_INVALID', 'config.contentRating 必须是非空字符串');
+    addError(result, 'CONFIG_CONTENT_RATING_INVALID', 'config.contentRating 必须是 r18 或 general');
   }
 
-  if (Object.prototype.hasOwnProperty.call(config, 'genres')
-    && Array.isArray(config.genres)
+  if (Array.isArray(config.genres)
     && config.genres.length > 0
-    && config.genres.every((genre) => typeof genre === 'string' && genre.trim())) {
+    && config.genres.every((genre) => validGenres.has(genre))) {
     result.checks.genres = true;
   } else {
-    addError(result, 'CONFIG_GENRES_INVALID', 'config.genres 必须是非空字符串数组');
+    addError(result, 'CONFIG_GENRES_INVALID', `config.genres 只能包含 ${[...validGenres].join(', ')}`);
   }
 }
 
@@ -155,8 +169,8 @@ function checkMeta(config, spider, result) {
   }
 
   let valid = true;
-  if (typeof meta.key !== 'string' || !meta.key.trim()) {
-    addError(result, 'META_KEY_INVALID', 'meta.key 必须是非空字符串');
+  if (typeof meta.key !== 'string' || !/^[A-Za-z0-9_-]+$/.test(meta.key)) {
+    addError(result, 'META_KEY_INVALID', 'meta.key 必须只包含字母、数字、下划线和短横线');
     valid = false;
   } else {
     result.key = meta.key.trim();
@@ -171,6 +185,10 @@ function checkMeta(config, spider, result) {
     valid = false;
   } else {
     result.name = meta.name.trim();
+    if (meta.name !== config.name) {
+      addError(result, 'META_NAME_CONFIG_MISMATCH', `meta.name (${meta.name}) 与 config.name (${config.name || ''}) 不一致`);
+      valid = false;
+    }
   }
 
   if (meta.type !== 3) {
@@ -181,6 +199,24 @@ function checkMeta(config, spider, result) {
   return valid;
 }
 
+function checkImports(sourceText, result) {
+  const imports = [...sourceText.matchAll(/\bfrom\s+['"]([^'"]+)['"]/g)].map((match) => match[1]);
+  const invalid = imports.filter((specifier) => {
+    if (specifier.startsWith('node:')) return !nodeBuiltins.has(specifier.slice(5));
+    if (specifier.startsWith('.') || specifier.startsWith('/')) return true;
+    return !allowedBareImports.has(specifier) && !nodeBuiltins.has(specifier);
+  });
+  if (/\brequire\s*\(/.test(sourceText)) {
+    addError(result, 'SOURCE_REQUIRE_FORBIDDEN', '上传源不能使用 require()');
+  }
+  if (/\bimport\s*\(/.test(sourceText)) {
+    addError(result, 'SOURCE_DYNAMIC_IMPORT_FORBIDDEN', '上传源不能使用动态 import()');
+  }
+  if (invalid.length > 0) {
+    addError(result, 'SOURCE_IMPORT_NOT_ALLOWED', `存在白名单外依赖: ${[...new Set(invalid)].join(', ')}`);
+  }
+  result.checks.imports = invalid.length === 0 && !/\brequire\s*\(/.test(sourceText) && !/\bimport\s*\(/.test(sourceText);
+}
 async function validateSource(configFile, result, importSequence, keyOwners) {
   const configPath = path.join(configDir, configFile);
   const sourceName = `${path.basename(configFile, '.json')}.js`;
@@ -208,14 +244,19 @@ async function validateSource(configFile, result, importSequence, keyOwners) {
   const sourceText = fs.readFileSync(sourcePath, 'utf8');
   try {
     const embeddedConfig = extractEmbeddedSource(sourceText);
-    if (isDeepStrictEqual(embeddedConfig, config)) {
-      result.checks.generatedSourceSync = true;
+    if (!isDeepStrictEqual(embeddedConfig, config)) {
+      addError(result, 'SOURCE_CONFIG_OUT_OF_SYNC', '生成文件内嵌 SOURCE 与 config/sources 配置不一致');
+    }
+    const expectedSource = templateText.replace('__SOURCE_CONFIG__', JSON.stringify(config, null, 2));
+    if (sourceText !== expectedSource) {
+      addError(result, 'SOURCE_TEMPLATE_OUT_OF_SYNC', '生成文件与 templates/catpaw-generic-spider.js 不一致，请运行 sources:generate');
     } else {
-      addError(result, 'SOURCE_OUT_OF_SYNC', '生成文件内嵌 SOURCE 与 config/sources 配置不一致');
+      result.checks.generatedSourceSync = true;
     }
   } catch (error) {
     addError(result, 'SOURCE_CONFIG_PARSE_FAILED', `解析生成文件内嵌 SOURCE 失败: ${error instanceof Error ? error.message : String(error)}`);
   }
+  checkImports(sourceText, result);
 
   let module;
   try {
@@ -246,6 +287,11 @@ async function validateSource(configFile, result, importSequence, keyOwners) {
   }
   result.checks.factory = true;
   result.checks.meta = checkMeta(config, spider, result);
+  if (spider.check !== undefined && typeof spider.check !== 'function') {
+    addError(result, 'CHECK_NOT_FUNCTION', 'Spider.check 必须是函数');
+  } else {
+    result.checks.checkFunction = true;
+  }
 
   if (typeof spider.api !== 'function') {
     addError(result, 'API_NOT_FUNCTION', 'Spider.api 必须是函数');

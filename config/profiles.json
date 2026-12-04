@@ -1,55 +1,52 @@
 {
-  "version": 1,
-  "defaultProfile": "all",
+  "version": 2,
+  "defaultProfile": "r18",
   "profiles": {
     "r18": {
       "label": "R18",
       "description": "成人内容订阅源",
+      "outputDir": "r18",
+      "contentBoundary": "r18",
       "match": {
         "all": [
-          {
-            "field": "contentRating",
-            "op": "eq",
-            "value": "r18"
-          }
+          { "field": "contentRating", "op": "eq", "value": "r18" }
         ]
       }
     },
     "general": {
       "label": "常规",
       "description": "一般向内容订阅源",
+      "outputDir": "general",
+      "contentBoundary": "general",
       "match": {
         "all": [
-          {
-            "field": "contentRating",
-            "op": "eq",
-            "value": "general"
-          }
+          { "field": "contentRating", "op": "eq", "value": "general" }
         ]
       }
     },
     "anime": {
       "label": "动漫",
       "description": "一般向动漫订阅源",
+      "outputDir": "anime",
+      "contentBoundary": "general:anime",
       "match": {
         "all": [
-          {
-            "field": "contentRating",
-            "op": "eq",
-            "value": "general"
-          },
-          {
-            "field": "genres",
-            "op": "contains",
-            "value": "anime"
-          }
+          { "field": "contentRating", "op": "eq", "value": "general" },
+          { "field": "genres", "op": "contains", "value": "anime" }
         ]
       }
     },
     "all": {
       "label": "全部",
-      "description": "不过滤内容，收录全部站点",
-      "match": {}
+      "description": "显式聚合 r18 与 general 的兼容订阅",
+      "outputDir": "catpaw",
+      "contentBoundary": "all",
+      "legacy": true,
+      "match": {
+        "all": [
+          { "field": "contentRating", "op": "in", "value": ["r18", "general"] }
+        ]
+      }
     }
   }
 }

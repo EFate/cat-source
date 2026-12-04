@@ -40,6 +40,9 @@ function normalizeName(value) {
   return name.slice(0, 120);
 }
 
+function decodeUriSafe(value) {
+  try { return decodeURIComponent(value); } catch { return value; }
+}
 function normalizeBase(value) {
   const raw = String(value || '').trim();
   try {
@@ -187,26 +190,28 @@ async function fetchPage(url, source) {
   const proxy = proxyFor(source);
   const modes = proxy ? (source.proxyFirst ? [proxy, undefined] : [undefined, proxy]) : [undefined];
   for (const mode of modes) {
-    try {
-      const response = await axios.get(target, {
-        headers: headersFor(target, source),
-        timeout: source.timeout || 15000,
-        maxRedirects: 5,
-        responseType: 'arraybuffer',
-        transformResponse: [(data) => data],
-        validateStatus: () => true,
-        proxy: mode,
-      });
-      const finalUrl = response.request?.res?.responseUrl || target;
-      const html = decodeBody(response.data, response.headers || {});
-      if (html && response.status >= 200 && response.status < 400) return { url: finalUrl, status: response.status || 0, html };
-    } catch {
-      // try the next transport
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const response = await axios.get(target, {
+          headers: headersFor(target, source),
+          timeout: source.timeout || 15000,
+          maxRedirects: 5,
+          responseType: 'arraybuffer',
+          transformResponse: [(data) => data],
+          validateStatus: () => true,
+          proxy: mode,
+        });
+        const finalUrl = response.request?.res?.responseUrl || target;
+        const html = decodeBody(response.data, response.headers || {});
+        if (html && response.status >= 200 && response.status < 400) return { url: finalUrl, status: response.status || 0, html };
+        if (response.status >= 400) break;
+      } catch {
+        if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, source.retryDelay || 250));
+      }
     }
   }
   return { url: target, status: 0, html: '' };
 }
-
 function textOf($, selector, limit = 2000) {
   return cleanText($(selector).first().text()).slice(0, limit);
 }
@@ -247,54 +252,72 @@ function pickTitle($, fallback = '') {
   return fallback;
 }
 
-function findImageValue(value, pageUrl, depth = 0) {
-  if (depth > 6 || value == null) return '';
+function findImageCandidates(value, pageUrl, out = [], depth = 0) {
+  if (depth > 8 || value == null) return out;
   if (typeof value === 'string') {
     const url = absoluteUrl(decodeEmbeddedText(value), pageUrl);
-    return url && !/\.(?:css|js|json|map|ico|woff2?|ttf|eot)(?:[?#]|$)/i.test(url) ? url : '';
+    if (url && !/\.(?:css|js|json|map|ico|woff2?|ttf|eot)(?:[?#]|$)/i.test(url)) out.push(url);
+    return out;
   }
   if (Array.isArray(value)) {
-    for (const item of value) {
-      const found = findImageValue(item, pageUrl, depth + 1);
-      if (found) return found;
-    }
-    return '';
+    for (const item of value) findImageCandidates(item, pageUrl, out, depth + 1);
+    return out;
   }
   if (typeof value === 'object') {
-    for (const key of ['image', 'thumbnailUrl', 'contentUrl', 'url', 'src']) {
-      if (key in value) {
-        const found = findImageValue(value[key], pageUrl, depth + 1);
-        if (found) return found;
-      }
+    for (const key of ['image', 'thumbnail', 'thumbnailUrl', 'poster', 'cover', 'coverUrl', 'imageUrl', 'pic', 'vod_pic', 'contentUrl', 'url', 'src', 'fallback_url', 'fallbackUrl']) {
+      if (key in value) findImageCandidates(value[key], pageUrl, out, depth + 1);
     }
-    for (const item of Object.values(value)) {
-      const found = findImageValue(item, pageUrl, depth + 1);
-      if (found) return found;
+  }
+  return out;
+}
+
+function findImageValue(value, pageUrl) {
+  return pickBestCover(findImageCandidates(value, pageUrl));
+}
+
+function pickImageNode($, node, pageUrl) {
+  const alt = cleanText(node.attr('alt') || '');
+  if (EXACT_NAV_RE.test(alt) || NAV_TEXT_RE.test(alt)) return '';
+  const attrs = [
+    'data-srcset', 'srcset', 'data-lazy-srcset',
+    'z-image-loader-url', 'z-bg-loader-url', 'x-bg-loader-url', 'data-bg-loader-url',
+    'data-original', 'data-original-src', 'data-src', 'data-lazy-src', 'data-lazy',
+    'data-echo', 'data-actualsrc', 'data-banner', 'data-cover', 'data-thumb', 'data-image',
+    'data-poster', 'poster', 'data-bg', 'src',
+  ];
+  for (const name of attrs) {
+    let raw = node.attr(name);
+    if (!raw) continue;
+    if (name === 'data-bg') {
+      const match = String(raw).match(/url\((['"]?)([^'")]+)\1\)/i);
+      raw = match ? match[2] : raw;
+    }
+    const parts = /srcset/i.test(name)
+      ? String(raw).split(',').map((part) => part.trim().split(/\s+/)[0]).filter(Boolean)
+      : [raw];
+    for (const part of parts) {
+      if (!part || /^data:/i.test(part)) continue;
+      const pic = absoluteUrl(part, pageUrl);
+      if (!pic) continue;
+      try { if (new URL(pic).pathname === '/') continue; } catch {}
+      if (isLikelyCoverImage(pic)) return pic;
     }
   }
   return '';
 }
 
-function pickImageNode($, node, pageUrl) {
-  const raw = node.attr('data-srcset') || node.attr('srcset') || node.attr('z-image-loader-url') || node.attr('z-bg-loader-url') || node.attr('x-bg-loader-url') || node.attr('data-bg-loader-url') || node.attr('data-original') || node.attr('data-src') || node.attr('data-lazy-src') || node.attr('data-banner') || node.attr('data-cover') || node.attr('data-thumb') || node.attr('data-image') || node.attr('data-poster') || node.attr('poster') || node.attr('src');
-  if (!raw) return '';
-  const srcset = String(raw).split(',').map((part) => part.trim().split(/\s+/)[0]).filter(Boolean).pop();
-  const pic = absoluteUrl(srcset || raw, pageUrl);
-  if (!pic || /^data:/i.test(pic) || /(?:placeholder|loading|default|blank|px\.gif|transparent|spacer)/i.test(pic)) return '';
-  try { if (new URL(pic).pathname === '/') return ''; } catch {}
-  return pic;
-}
-
 function isLikelyCoverImage(value) {
   if (!value || /^data:/i.test(value) || /\.svg(?:[?#]|$)/i.test(value) || /%3csvg|%3Csvg|<svg|R0lGOD|base64,/i.test(value)) return false;
-  return !/(?:placeholder|loading|default|blank|px\.gif|transparent|spacer|avatar|logo|favicon|emoji|flag|icon|button|sprite|social-default|schema\.org|shortcut|figma|\/shared\/|\/themes?\/|\/assets\/|\/comments?\/)/i.test(value);
+  return !/(?:placeholder|loading|default|blank|px\.gif|transparent|spacer|avatar(?:-default)?|logo|favicon|emoji|flag(?:_|[-/])|icon(?:-|[/.]|$)|button|sprite|social-default|cover-placeholder|list_count|schema\.org|shortcut|figma|\/shared\/|\/themes?\/|\/assets\/|\/comments?\/)/i.test(value);
 }
 
 function coverScore(value) {
   if (!isLikelyCoverImage(value)) return -100;
+  if (/(?:^|[/_.-])(?:banner|advert|ads?|nav|header|footer|share|sprite)(?:[/_.-]|$)/i.test(value)) return -100;
   let score = 0;
   if (/\.(?:jpe?g|png|webp|gif|avif)(?:[?#]|$)/i.test(value)) score += 2;
-  if (/(?:cover|poster|thumb|upload|uploads|pic|vod|video|image|storage|media)/i.test(value)) score += 3;
+  if (/(?:cover|poster|thumb|vod_pic)/i.test(value)) score += 8;
+  if (/(?:image|upload|uploads|storage|media|pic|photo)/i.test(value)) score += 2;
   if (/^https?:/i.test(value)) score += 1;
   return score;
 }
@@ -302,7 +325,7 @@ function coverScore(value) {
 function pickBestCover(candidates) {
   const unique = [...new Set(candidates.filter(Boolean))];
   if (!unique.length) return '';
-  const ranked = unique.map((url) => ({ url, score: coverScore(url) })).filter((item) => item.score >= 0);
+  const ranked = unique.map((url) => ({ url, score: coverScore(url) })).filter((item) => item.score > 0);
   ranked.sort((left, right) => right.score - left.score);
   return ranked[0]?.url || '';
 }
@@ -310,8 +333,8 @@ function pickBestCover(candidates) {
 function coverFromScripts($, scope, pageUrl) {
   const candidates = [];
   scope.find('script').each((_, el) => {
-    const text = decodeEmbeddedText($(el).html() || '');
-    for (const match of text.matchAll(/(?:loadBannerDirect|banner|cover|poster|thumb)[\s\S]{0,120}?["']((?:https?:)?\/\/[^"']+?\.(?:jpe?g|png|webp|gif|avif)(?:\?[^"']*)?)["']/gi)) {
+    const source = decodeEmbeddedText($(el).html() || '');
+    for (const match of source.matchAll(/(?:loadBannerDirect|banner|cover|poster|thumb)[\s\S]{0,160}?["']((?:https?:)?\/\/[^"']+?\.(?:jpe?g|png|webp|gif|avif)(?:\?[^"']*)?|(?:\/|\.{1,2}\/)[^"']+?\.(?:jpe?g|png|webp|gif|avif)(?:\?[^"']*)?)["']/gi)) {
       candidates.push(absoluteUrl(match[1], pageUrl));
     }
   });
@@ -321,35 +344,55 @@ function coverFromScripts($, scope, pageUrl) {
 function buildStructuredCoverMap($, pageUrl) {
   const map = new Map();
   const visit = (value, depth = 0) => {
-    if (depth > 8 || value == null) return;
+    if (depth > 10 || value == null) return;
     if (Array.isArray(value)) {
       for (const item of value) visit(item, depth + 1);
       return;
     }
     if (typeof value !== 'object') return;
     const cover = pickBestCover([
-      absoluteUrl(value.cover, pageUrl),
-      absoluteUrl(value.image, pageUrl),
-      absoluteUrl(value.poster, pageUrl),
+      ...findImageCandidates(value.cover, pageUrl),
+      ...findImageCandidates(value.coverUrl, pageUrl),
+      ...findImageCandidates(value.fallback_url, pageUrl),
+      ...findImageCandidates(value.fallbackUrl, pageUrl),
+      ...findImageCandidates(value.image, pageUrl),
+      ...findImageCandidates(value.imageUrl, pageUrl),
+      ...findImageCandidates(value.thumbnail, pageUrl),
+      ...findImageCandidates(value.thumbnailUrl, pageUrl),
+      ...findImageCandidates(value.poster, pageUrl),
+      ...findImageCandidates(value.pic, pageUrl),
+      ...findImageCandidates(value.vod_pic, pageUrl),
     ]);
     if (cover) {
-      for (const key of [value.title, value.name, value.slug, value.id, value.url, value.route]) {
-        if (typeof key === 'string' && key.trim()) map.set(key.trim(), cover);
+      for (const key of [value.title, value.name, value.slug, value.id, value.url, value.route, value.detail_route, value.detailRoute, value.play_route, value.playRoute]) {
+        if (typeof key !== 'string' || !key.trim()) continue;
+        const normalized = key.trim();
+        map.set(normalized, cover);
+        try {
+          const parsed = new URL(normalized, pageUrl);
+          map.set(parsed.pathname, cover);
+          map.set(parsed.pathname.replace(/\/+$/, ''), cover);
+        } catch {}
       }
     }
     for (const item of Object.values(value)) visit(item, depth + 1);
   };
-  $('script[type="application/json"]').each((_, el) => {
-    try { visit(JSON.parse($(el).html() || '{}')); } catch {}
-  });
+  for (const selector of ['script[type="application/ld+json"]', 'script[type="application/json"]', 'script#__NUXT_DATA__', 'script#__NEXT_DATA__']) {
+    $(selector).each((_, el) => {
+      try { visit(JSON.parse($(el).html() || '{}')); } catch {}
+    });
+  }
   return map;
 }
 
 function pickPic($, pageUrl, source = {}) {
   const accept = (value) => (isLikelyCoverImage(value) ? value : '');
   for (const selector of source.picSelectors || []) {
-    const pic = pickImageNode($, $(selector).first(), pageUrl);
-    if (accept(pic)) return pic;
+    const nodes = $(selector).slice(0, 12);
+    for (let index = 0; index < nodes.length; index += 1) {
+      const pic = pickImageNode($, nodes.eq(index), pageUrl);
+      if (accept(pic)) return pic;
+    }
   }
   const metas = [
     'meta[property="og:image"]',
@@ -370,6 +413,37 @@ function pickPic($, pageUrl, source = {}) {
     try { jsonImage = findImageValue(JSON.parse($(el).html() || '{}'), pageUrl); } catch {}
   });
   if (accept(jsonImage)) return jsonImage;
+
+  const scopes = [
+    source.detailScope,
+    'article',
+    'main',
+    '.detail',
+    '.video-detail',
+    '.entry-content',
+    '.post-content',
+    '.vod-info',
+    '.player-info',
+    '.content',
+  ].filter(Boolean);
+  const seen = new Set();
+  for (const scope of scopes) {
+    const $scope = $(scope).first();
+    if (!$scope.length) continue;
+    const candidates = [];
+    $scope.find('img,[style*="background-image"],[data-bg]').slice(0, 40).each((_, node) => {
+      const $node = $(node);
+      if ($node.closest('header,nav,aside,footer').length) return;
+      const pic = pickImageNode($, $node, pageUrl);
+      if (pic && !seen.has(pic)) {
+        seen.add(pic);
+        candidates.push(pic);
+      }
+    });
+    const scoped = pickBestCover(candidates);
+    if (accept(scoped)) return scoped;
+  }
+
   const selectors = [
     '.poster img,.detail img,.video-cover img,.cover img,.post-thumb img,.thumb img,.vodlist_thumb img,article img',
     'img',
@@ -377,7 +451,9 @@ function pickPic($, pageUrl, source = {}) {
   for (const selector of selectors) {
     const nodes = $(selector).slice(0, 30);
     for (let index = 0; index < nodes.length; index += 1) {
-      const pic = pickImageNode($, nodes.eq(index), pageUrl);
+      const node = nodes.eq(index);
+      if (node.closest('header,nav,aside,footer').length) continue;
+      const pic = pickImageNode($, node, pageUrl);
       if (accept(pic)) return pic;
     }
   }
@@ -388,7 +464,6 @@ function pickPic($, pageUrl, source = {}) {
   if (accept(stylePic)) return stylePic;
   return accept(coverFromScripts($, $.root(), pageUrl));
 }
-
 function pickDescription($) {
   const candidates = [
     $('meta[name="description"]').attr('content'),
@@ -478,7 +553,7 @@ function candidateItems($, pageUrl, source) {
     let finalPic = pic;
     if (!finalPic) {
       for (const key of [name, ...path.split('/').filter(Boolean).slice(-3)]) {
-        const candidate = structuredCovers.get(key) || structuredCovers.get(decodeURIComponent(key));
+        const candidate = structuredCovers.get(key) || structuredCovers.get(decodeUriSafe(key));
         if (candidate) { finalPic = candidate; break; }
       }
     }
@@ -603,8 +678,12 @@ function decodeEmbeddedText(value) {
   return String(value || '')
     .replace(/&quot;/gi, '"')
     .replace(/&#x2F;/gi, '/')
+    .replace(/&#x3A;/gi, ':')
+    .replace(/&#x2E;/gi, '.')
     .replace(/&amp;/gi, '&')
     .replace(/\\u002F/gi, '/')
+    .replace(/\\u003A/gi, ':')
+    .replace(/\\u002E/gi, '.')
     .replace(/\\\//g, '/');
 }
 
@@ -777,6 +856,15 @@ function isPlayPage(url) {
   return /\/(?:play|player|watch|embed|vodplay|e)\//i.test(String(url || ''));
 }
 
+function isBadDetailPage($, finalUrl, source) {
+  const title = cleanText($('title').first().text());
+  if (/(?:404|not\s+found|页面不存在|访问出错|出错了|首页)/i.test(title)) return true;
+  if (source.detailPattern) {
+    try { return !detailRegex(source).test(new URL(finalUrl).pathname); } catch {}
+  }
+  return false;
+}
+
 function pathWithPage(url, page) {
   if (!page || page <= 1) return url;
   try {
@@ -798,15 +886,17 @@ function pathWithPage(url, page) {
 
 async function followPage(url, page, source) {
   const first = await fetchPage(url, source);
-  if (!first.html || page <= 1) return first;
+  const firstUrl = first.url || url;
+  if (!first.html || page <= 1) return { ...first, reachedPage: 1 };
   const first$ = load(first.html);
-  const direct = findPageLink(first$, first.url || url, page);
-  if (direct) {
+  const direct = findPageLink(first$, firstUrl, page) || pathWithPage(firstUrl, page);
+  if (direct && direct !== firstUrl) {
     const jumped = await fetchPage(direct, source);
-    if (jumped.html) return jumped;
+    if (jumped.html) return { ...jumped, reachedPage: page };
   }
-  let current = first.url || url;
+  let current = firstUrl;
   let last = first;
+  let reachedPage = 1;
   for (let i = 2; i <= page; i += 1) {
     const $ = load(last.html);
     const next = findNext($, last.url || current);
@@ -814,8 +904,9 @@ async function followPage(url, page, source) {
     current = next;
     last = await fetchPage(current, source);
     if (!last.html) break;
+    reachedPage = i;
   }
-  return last;
+  return { ...last, reachedPage };
 }
 
 function searchCandidates(source, wd) {
@@ -878,8 +969,8 @@ function createGenericSpider(source) {
 
   async function hydrateCovers(list) {
     if (!Array.isArray(list) || list.length === 0) return [];
-    const need = list.filter((item) => item && item.vod_id && !item.vod_pic).slice(0, cfg.coverLimit || 36);
-    if (cfg.coverFromDetail && need.length) {
+    const need = list.filter((item) => item && item.vod_id && !item.vod_pic);
+    if (cfg.coverFromDetail !== false && need.length) {
       let cursor = 0;
       const workers = Array.from({ length: Math.min(cfg.coverConcurrency || 4, need.length) }, async () => {
         while (cursor < need.length) {
@@ -923,8 +1014,9 @@ function createGenericSpider(source) {
       classes = mergeClasses(classes, extractClasses(extra$, extra.url || absoluteUrl(path, base) || base, cfg));
       list = mergeItems(list, candidateItems(extra$, extra.url || absoluteUrl(path, base) || base, cfg));
     }
+    list = list.slice(0, Math.max(1, Number.parseInt(cfg.homeLimit, 10) || 36));
     list = await hydrateCovers(list);
-    return { class: classes.slice(0, 80), filters: {}, list };
+    return { class: classes.slice(0, 80), filters: cfg.filters && typeof cfg.filters === 'object' ? cfg.filters : {}, list };
   }
 
   async function category(reqIn) {
@@ -933,12 +1025,15 @@ function createGenericSpider(source) {
     const rawId = String(body.id || base).trim();
     const target = absoluteUrl(rawId, base) || base;
     const fetched = await followPage(target, page, cfg);
+    if (!fetched.html || fetched.reachedPage < page) return { page, pagecount: page, limit: 24, total: 0, list: [] };
     const $ = load(fetched.html || '');
     let list = candidateItems($, fetched.url || target, cfg);
+    const limit = Math.max(1, Number.parseInt(cfg.pageSize, 10) || 24);
+    list = list.slice(0, limit);
     list = await hydrateCovers(list);
     const next = findNext($, fetched.url || target);
     const pagecount = pageCount($, fetched.url || target, page, !!next);
-    return { page, pagecount, limit: 24, total: list.length, list: rememberCovers(list) };
+    return { page, pagecount, limit, total: Math.max(list.length, pagecount * limit), list: rememberCovers(list) };
   }
 
   async function detail(reqIn) {
@@ -948,16 +1043,21 @@ function createGenericSpider(source) {
     for (const value of ids.filter(Boolean)) {
       const id = absoluteUrl(value, base) || String(value);
       const fetched = await fetchPage(id, cfg);
+      if (!fetched.html || fetched.status < 200 || fetched.status >= 400) continue;
       const $ = load(fetched.html || '');
+      if (isBadDetailPage($, fetched.url || id, cfg)) continue;
       const direct = extractDirectMedia($, fetched.html || '', fetched.url || id);
       const embed = direct ? '' : extractEmbed($, fetched.html || '', fetched.url || id);
       const playUrls = direct ? ['正片$' + direct] : extractPlayLinks($, fetched.html || '', fetched.url || id);
       const jsonPlay = embed || (playUrls.length === 0 ? extractJsonLdPlay($, fetched.url || id) : '');
       if (jsonPlay && !playUrls.some((entry) => entry.endsWith('$' + jsonPlay))) playUrls.push('线路$' + jsonPlay);
       const cover = pickPic($, fetched.url || id, cfg) || coverCache.get(id) || '';
+      const title = pickTitle($, id);
+      if (!cover || !title) continue;
+      const playUrl = playUrls.length > 0 ? playUrls.join('#') : '正片$' + id;
       list.push({
         vod_id: id,
-        vod_name: pickTitle($, id),
+        vod_name: title,
         vod_pic: cover,
         vod_year: '',
         vod_area: '',
@@ -966,7 +1066,7 @@ function createGenericSpider(source) {
         vod_content: pickDescription($),
         vod_remarks: '',
         vod_play_from: '默认',
-        vod_play_url: playUrls.join('#'),
+        vod_play_url: playUrl,
       });
     }
     return { list };
@@ -978,6 +1078,7 @@ function createGenericSpider(source) {
     if (!id) return { parse: 0, url: '' };
     if (isMedia(id)) return { parse: 0, url: id, header: headersFor(id, cfg) };
     const fetched = await fetchPage(id, cfg);
+    if (!fetched.html || fetched.status < 200 || fetched.status >= 400) return { parse: 0, url: '', message: '播放页不可访问' };
     const $ = load(fetched.html || '');
     const direct = extractDirectMedia($, fetched.html || '', fetched.url || id);
     if (direct) return { parse: 0, url: direct, header: headersFor(fetched.url || id, cfg) };
@@ -1004,21 +1105,24 @@ function createGenericSpider(source) {
     const candidates = searchCandidates(cfg, wd);
     for (const candidate of candidates) {
       const fetched = await followPage(candidate, page, cfg);
-      if (!fetched.html) continue;
+      if (!fetched.html || fetched.reachedPage < page) continue;
       const $ = load(fetched.html);
       let list = candidateItems($, fetched.url || candidate, cfg);
       if (!meaningfulItems(list)) continue;
+      const limit = Math.max(1, Number.parseInt(cfg.pageSize, 10) || 24);
+      list = list.slice(0, limit);
       list = await hydrateCovers(list);
       if (!meaningfulItems(list)) continue;
       const next = findNext($, fetched.url || candidate);
-      return { page, pagecount: pageCount($, fetched.url || candidate, page, !!next), limit: 24, total: list.length, list: rememberCovers(list) };
+      const pagecount = pageCount($, fetched.url || candidate, page, !!next);
+      return { page, pagecount, limit, total: Math.max(list.length, pagecount * limit), list: rememberCovers(list) };
     }
     return { page, pagecount: page, limit: 24, total: 0, list: [] };
   }
 
   async function check() {
     const result = await fetchPage(base, cfg);
-    return result.status >= 200 && result.status < 500 && !!result.html;
+    return result.status >= 200 && result.status < 400 && !!result.html;
   }
 
   return {
@@ -1026,9 +1130,9 @@ function createGenericSpider(source) {
       key: cfg.key,
       name: cfg.name,
       type: 3,
-      searchable: 1,
-      quickSearch: 1,
-      filterable: 1,
+      searchable: cfg.searchable === false ? 0 : 1,
+      quickSearch: cfg.quickSearch === true ? 1 : 0,
+      filterable: cfg.filters && typeof cfg.filters === 'object' && Object.keys(cfg.filters).length > 0 ? 1 : 0,
     },
     api: async (fastify) => {
       fastify.post('/init', init);
@@ -1055,7 +1159,12 @@ const SOURCE = {
   "contentRating": "r18",
   "genres": [
     "short-drama"
-  ]
+  ],
+  "picSelectors": [
+    ".img-box img",
+    "article.post img.lazyload[data-src]"
+  ],
+  "detailScope": ".img-box,article.post"
 };
 
 export default function createSpider() {

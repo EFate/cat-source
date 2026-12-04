@@ -170,7 +170,7 @@ export default function createSpider() {
 
 ## 7. 批量源的配置与生成
 
-现在的 31 个通用源不再手工维护整份 JS。每个站点在 `config/sources/<name>.json` 中维护：
+现在的 20 个通用源不再手工维护整份 JS。每个站点在 `config/sources/<name>.json` 中维护：
 
 ```json
 {
@@ -191,7 +191,7 @@ npm run sources:generate
 npm run sources:check
 ```
 
-`scripts/generate-sources.mjs` 会把配置注入 `templates/catpaw-generic-spider.js`，生成 `sources/*.js`。这样修复分类、翻页、详情播放等通用逻辑时，只改模板，再统一生成 31 个单文件源。
+`scripts/generate-sources.mjs` 会把配置注入 `templates/catpaw-generic-spider.js`，生成 `sources/*.js`。这样修复分类、翻页、详情播放等通用逻辑时，只改模板，再统一生成 20 个单文件源。
 
 可选配置：
 

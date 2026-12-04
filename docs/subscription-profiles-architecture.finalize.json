@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "ok": true,
+  "ok": false,
   "command": "finalize",
-  "status": "pass",
+  "status": "fail",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-12-03T09:01:16.375Z",
+  "startedAt": "2026-12-04T01:17:04.467Z",
   "specification": {
-    "path": "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-subscription-profiles-20261203-170116\\candidate.json",
-    "sha256": "90ce885c33a8f9143ad3b973970518abce302f022e6d2c96095e9367ff997a25",
-    "bytes": 7745
+    "path": "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-catsource-optimized-20261204-091614\\candidate.json",
+    "sha256": "e607e1551081bda76bab2f0133505c044d60afd5aee059d0a89bec8294a1e48f",
+    "bytes": 9223
   },
   "artifact": {
     "path": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.html",
-    "sha256": "f5739429e262c86eeb20a9cffd1d33e3bebb6f95df4aa55e6fcc80fdc8329f11",
-    "bytes": 979428
+    "sha256": "05163823bef4a0a0c276c846ff96a34a307fe353293deaadf68ae14670e457ce",
+    "bytes": 988701
   },
   "stages": {
     "validate": {
@@ -27,7 +27,7 @@
         "C:\\Users\\EFate\\.skills-manager\\skills\\archify\\bin\\archify.mjs",
         "deliver",
         "architecture",
-        "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-subscription-profiles-20261203-170116\\candidate.json",
+        "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-catsource-optimized-20261204-091614\\candidate.json",
         "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.html",
         "--quality",
         "showcase",
@@ -40,8 +40,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "90ce885c33a8f9143ad3b973970518abce302f022e6d2c96095e9367ff997a25",
-          "bytes": 7745
+          "sha256": "e607e1551081bda76bab2f0133505c044d60afd5aee059d0a89bec8294a1e48f",
+          "bytes": 9223
         },
         "validation": {
           "checksPassed": 9,
@@ -56,13 +56,13 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 5378,
+      "durationMs": 6609,
       "command": [
         "D:\\Programs\\nodejs\\node.exe",
         "C:\\Users\\EFate\\.skills-manager\\skills\\archify\\bin\\archify.mjs",
         "deliver",
         "architecture",
-        "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-subscription-profiles-20261203-170116\\candidate.json",
+        "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-catsource-optimized-20261204-091614\\candidate.json",
         "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.html",
         "--quality",
         "showcase",
@@ -72,19 +72,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "e8a14e73-d1aa-4e01-bd64-300e6daf0bb7",
+        "receiptId": "5450f1d5-c1e3-456d-a252-33d8c82853cf",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
-        "input": "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-subscription-profiles-20261203-170116\\candidate.json",
+        "input": "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-catsource-optimized-20261204-091614\\candidate.json",
         "output": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.html",
         "specification": {
-          "sha256": "90ce885c33a8f9143ad3b973970518abce302f022e6d2c96095e9367ff997a25",
-          "bytes": 7745
+          "sha256": "e607e1551081bda76bab2f0133505c044d60afd5aee059d0a89bec8294a1e48f",
+          "bytes": 9223
         },
         "artifact": {
-          "sha256": "f5739429e262c86eeb20a9cffd1d33e3bebb6f95df4aa55e6fcc80fdc8329f11",
-          "bytes": 979428
+          "sha256": "05163823bef4a0a0c276c846ff96a34a307fe353293deaadf68ae14670e457ce",
+          "bytes": 988701
         },
         "validation": {
           "checksPassed": 9,
@@ -97,8 +97,8 @@
         "evidence": {
           "verified": true,
           "repository": "https://github.com/EFate/cat-source",
-          "revision": "2d43c72fad807168ca2341e8d7dcade8b91c1128",
-          "references": 26
+          "revision": "6712a86af58b4e86343d2be32b7c7eaed6862f79",
+          "references": 20
         },
         "updateNotice": {
           "embedded": true,
@@ -121,7 +121,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 206,
+      "durationMs": 239,
       "command": [
         "D:\\Programs\\nodejs\\node.exe",
         "C:\\Users\\EFate\\.skills-manager\\skills\\archify\\bin\\archify.mjs",
@@ -133,8 +133,8 @@
         "ok": true,
         "file": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.html",
         "artifact": {
-          "sha256": "f5739429e262c86eeb20a9cffd1d33e3bebb6f95df4aa55e6fcc80fdc8329f11",
-          "bytes": 979428
+          "sha256": "05163823bef4a0a0c276c846ff96a34a307fe353293deaadf68ae14670e457ce",
+          "bytes": 988701
         },
         "checks": [
           {
@@ -195,22 +195,22 @@
           },
           "metrics": {
             "properCrossings": 0,
-            "resolvedCrossovers": 1,
+            "resolvedCrossovers": 0,
             "ambiguousCorridors": 0,
             "arrowheadCollisions": 0,
             "containerBorderRuns": 0,
             "labelRouteClearanceIssues": 0,
             "labelCanvasOverflowIssues": 0,
-            "minLabelRouteClearance": 19,
+            "minLabelRouteClearance": 16,
             "desktopReadabilityIssues": 0,
             "viewportHeightIssues": 0,
-            "minProjectedNodeTextPx": 7.847720659553831,
+            "minProjectedNodeTextPx": 6.7425,
             "maxBends": 2,
             "routesOverSuggestedBends": 0,
-            "maxStretch": 1.076,
+            "maxStretch": 1.124,
             "routesOverSuggestedStretch": 0,
-            "minSegmentPx": 16,
-            "minInteriorSegmentPx": 402,
+            "minSegmentPx": 24,
+            "minInteriorSegmentPx": 140,
             "shortSegmentCount": 0,
             "shortEndpointSegmentCount": 0,
             "shortInteriorSegmentCount": 0,
@@ -223,40 +223,16 @@
             "microSegmentPx": 8
           },
           "routeReview": {
-            "crossings": [
-              {
-                "left": {
-                  "id": "selector-bundler",
-                  "from": "selector",
-                  "to": "bundler",
-                  "label": "按 Profile 选源",
-                  "collectionIndex": 5,
-                  "artifactIndex": 6
-                },
-                "right": {
-                  "id": "bundler-all",
-                  "from": "bundler",
-                  "to": "all",
-                  "label": "all sources",
-                  "collectionIndex": 9,
-                  "artifactIndex": 10
-                },
-                "point": [
-                  525.5,
-                  592
-                ],
-                "sharedNode": "bundler"
-              }
-            ],
+            "crossings": [],
             "detours": []
           },
           "leadingSpace": {
             "measured": true,
             "emptyTopPx": 48,
-            "emptyTopRatio": 0.037,
+            "emptyTopRatio": 0.03,
             "occupiedTop": 48,
             "viewBoxTop": 0,
-            "canvasHeight": 1284,
+            "canvasHeight": 1584,
             "typicalNodeHeight": 72,
             "reviewSuggested": false
           },
@@ -267,7 +243,7 @@
             "actualBudgetPx": 930,
             "limit": "legacy",
             "requestedTargetPx": 7.5,
-            "requestedTargetMet": true,
+            "requestedTargetMet": false,
             "hardFloorPx": 6,
             "hardFloorMet": true,
             "minimumOwner": {
@@ -275,19 +251,19 @@
               "id": "template"
             },
             "minimumSourceTextPx": 8.7,
-            "minimumProjectedTextPx": 7.847720659553831,
-            "semanticTextCount": 44
+            "minimumProjectedTextPx": 6.7425,
+            "semanticTextCount": 54
           },
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "e8a14e73-d1aa-4e01-bd64-300e6daf0bb7"
+        "deliveryReceiptId": "5450f1d5-c1e3-456d-a252-33d8c82853cf"
       }
     },
     "browser-check": {
-      "status": "pass",
-      "exitCode": 0,
-      "durationMs": 2268,
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 53,
       "command": [
         "D:\\Programs\\nodejs\\node.exe",
         "C:\\Users\\EFate\\.skills-manager\\skills\\archify\\bin\\archify.mjs",
@@ -299,690 +275,62 @@
       "execution": "in-process",
       "receipt": {
         "schemaVersion": 1,
-        "ok": true,
+        "ok": false,
         "command": "browser-check",
         "evidenceKind": "automated-browser",
-        "status": "pass",
+        "status": "fail",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "e8a14e73-d1aa-4e01-bd64-300e6daf0bb7",
+        "deliveryReceiptId": "5450f1d5-c1e3-456d-a252-33d8c82853cf",
         "artifact": {
           "path": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.html",
-          "sha256": "f5739429e262c86eeb20a9cffd1d33e3bebb6f95df4aa55e6fcc80fdc8329f11",
-          "bytes": 979428
+          "sha256": "05163823bef4a0a0c276c846ff96a34a307fe353293deaadf68ae14670e457ce",
+          "bytes": 988701
         },
         "state": {
           "detail": "read",
           "motion": "still"
         },
         "chrome": {
-          "status": "available",
-          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+          "status": "not-checked",
+          "executable": null
         },
-        "diagnostics": [],
+        "diagnostics": [
+          {
+            "code": "viewer/evidence-path-conflict",
+            "severity": "error",
+            "message": "browser-check will not replace the existing unowned evidence path \"D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.browser-check.json\".",
+            "subject": {
+              "artifact": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.html",
+              "evidencePath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.browser-check.json"
+            },
+            "evidence": {
+              "reason": {
+                "code": "ownership-artifact-mismatch"
+              }
+            },
+            "supportedFixes": [
+              "move the conflicting file aside, or choose a separate --out-dir, then rerun browser-check"
+            ]
+          }
+        ],
         "containment": {
-          "status": "pass",
+          "status": "fail",
           "policy": "fit-or-reader-declared-readable-vertical-scroll",
-          "viewports": [
-            {
-              "width": 1440,
-              "height": 900,
-              "theme": "light",
-              "innerWidth": 1440,
-              "innerHeight": 900,
-              "scrollWidth": 1440,
-              "scrollHeight": 1276,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 12,
-                "headerPx": 78,
-                "diagramChromePx": 78,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1600,
-              "height": 1000,
-              "theme": "light",
-              "innerWidth": 1600,
-              "innerHeight": 1000,
-              "scrollWidth": 1600,
-              "scrollHeight": 1342,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 86,
-                "diagramChromePx": 84,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1920,
-              "height": 1080,
-              "theme": "light",
-              "innerWidth": 1920,
-              "innerHeight": 1080,
-              "scrollWidth": 1920,
-              "scrollHeight": 1342,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 86,
-                "diagramChromePx": 84,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "theme": "light",
-              "innerWidth": 2048,
-              "innerHeight": 1320,
-              "scrollWidth": 2048,
-              "scrollHeight": 1360,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 94,
-                "diagramChromePx": 94,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 44,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            }
-          ]
+          "viewports": []
         },
         "themeStates": {
-          "status": "pass",
-          "viewports": [
-            {
-              "width": 1440,
-              "height": 900,
-              "requestedTheme": "light",
-              "resolvedTheme": "light",
-              "ok": true
-            },
-            {
-              "width": 1600,
-              "height": 1000,
-              "requestedTheme": "light",
-              "resolvedTheme": "light",
-              "ok": true
-            },
-            {
-              "width": 1920,
-              "height": 1080,
-              "requestedTheme": "light",
-              "resolvedTheme": "light",
-              "ok": true
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "requestedTheme": "light",
-              "resolvedTheme": "light",
-              "ok": true
-            },
-            {
-              "width": 1440,
-              "height": 900,
-              "requestedTheme": "dark",
-              "resolvedTheme": "dark",
-              "ok": true
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "requestedTheme": "dark",
-              "resolvedTheme": "dark",
-              "ok": true
-            }
-          ]
+          "status": "fail",
+          "viewports": []
         },
         "readability": {
-          "status": "pass",
+          "status": "fail",
           "minimumProjectedNodeTextPx": 6,
-          "viewports": [
-            {
-              "width": 1440,
-              "height": 900,
-              "theme": "light",
-              "innerWidth": 1440,
-              "innerHeight": 900,
-              "scrollWidth": 1440,
-              "scrollHeight": 1276,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 12,
-                "headerPx": 78,
-                "diagramChromePx": 78,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1600,
-              "height": 1000,
-              "theme": "light",
-              "innerWidth": 1600,
-              "innerHeight": 1000,
-              "scrollWidth": 1600,
-              "scrollHeight": 1342,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 86,
-                "diagramChromePx": 84,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1920,
-              "height": 1080,
-              "theme": "light",
-              "innerWidth": 1920,
-              "innerHeight": 1080,
-              "scrollWidth": 1920,
-              "scrollHeight": 1342,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 86,
-                "diagramChromePx": 84,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "theme": "light",
-              "innerWidth": 2048,
-              "innerHeight": 1320,
-              "scrollWidth": 2048,
-              "scrollHeight": 1360,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 94,
-                "diagramChromePx": 94,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 44,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            }
-          ]
+          "viewports": []
         },
         "viewerChrome": {
-          "status": "pass",
-          "viewports": [
-            {
-              "width": 1440,
-              "height": 900,
-              "theme": "light",
-              "innerWidth": 1440,
-              "innerHeight": 900,
-              "scrollWidth": 1440,
-              "scrollHeight": 1276,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 12,
-                "headerPx": 78,
-                "diagramChromePx": 78,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1600,
-              "height": 1000,
-              "theme": "light",
-              "innerWidth": 1600,
-              "innerHeight": 1000,
-              "scrollWidth": 1600,
-              "scrollHeight": 1342,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 86,
-                "diagramChromePx": 84,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 1920,
-              "height": 1080,
-              "theme": "light",
-              "innerWidth": 1920,
-              "innerHeight": 1080,
-              "scrollWidth": 1920,
-              "scrollHeight": 1342,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 86,
-                "diagramChromePx": 84,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 54,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            },
-            {
-              "width": 2048,
-              "height": 1320,
-              "theme": "light",
-              "innerWidth": 2048,
-              "innerHeight": 1320,
-              "scrollWidth": 2048,
-              "scrollHeight": 1360,
-              "overflowX": false,
-              "overflowY": true,
-              "verticalScrollAccepted": true,
-              "overflowDisposition": "readable-vertical-scroll",
-              "readerLayout": "adaptive",
-              "readerOverflow": "authored",
-              "readerFit": "intrinsic-height",
-              "ok": true,
-              "readerWidth": 960,
-              "diagramWidth": 889,
-              "pageComposition": {
-                "bodyPaddingPx": 64,
-                "headerPx": 94,
-                "diagramChromePx": 94,
-                "svgPx": 1107,
-                "cardsPx": 0,
-                "viewBoxHeight": 1284
-              },
-              "viewBoxWidth": 1031,
-              "minimumProjectedNodeTextPx": 7.501745877788554,
-              "minimumProjectedNonEdgeTextPx": 7.501745877788554,
-              "minimumProjectedEdgeTextPx": 7.67419980601358,
-              "minimumProjectedNodeText": "init / home / category / detail / play / search",
-              "minimumProjectedNodeTextDetail": "context",
-              "minimumProjectedNodeTextOwner": {
-                "kind": "node",
-                "id": "template"
-              },
-              "minimumRequiredNodeTextPx": 6,
-              "readabilityOk": true,
-              "hasLegend": true,
-              "hasNavigationDock": true,
-              "legendDockIntersectionArea": 0,
-              "dockStageIntersectionArea": 0,
-              "dockStageGap": 10,
-              "requiredDockStageGap": 10,
-              "viewerChromeStageOk": true,
-              "viewerChromeReserve": 44,
-              "viewerChromeActive": true,
-              "viewerChromeOk": true,
-              "resolvedTheme": "light"
-            }
-          ]
+          "status": "fail",
+          "viewports": []
         },
         "captures": {
           "status": "not-requested",
@@ -992,49 +340,43 @@
         "sidecars": {
           "receipt": "subscription-profiles-architecture.browser-check.json",
           "files": []
-        }
+        },
+        "error": "browser-check will not replace the existing unowned evidence path \"D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.browser-check.json\"."
       }
     }
   },
   "browserCheck": {
     "requested": true,
-    "ran": true
+    "ran": false
   },
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "code": "viewer/evidence-path-conflict",
+      "severity": "error",
+      "message": "browser-check will not replace the existing unowned evidence path \"D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.browser-check.json\".",
+      "subject": {
+        "artifact": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.html",
+        "evidencePath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.browser-check.json"
+      },
+      "evidence": {
+        "reason": {
+          "code": "ownership-artifact-mismatch"
+        }
+      },
+      "supportedFixes": [
+        "move the conflicting file aside, or choose a separate --out-dir, then rerun browser-check"
+      ]
+    }
+  ],
   "evidence": {
     "receipt": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.finalize.json",
     "summaryReceipt": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.finalize-summary.json",
     "browserCheckReceipt": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.browser-check.json"
   },
   "visualReview": "not-requested",
-  "repositoryReferences": {
-    "status": "verified",
-    "revision": "2d43c72fad807168ca2341e8d7dcade8b91c1128",
-    "count": 26
-  },
-  "codeAnalysisOffer": {
-    "action": "offer-code-analysis",
-    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
-    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
-    "dependencies": "installed",
-    "diagramButton": true,
-    "quality": "showcase",
-    "start": {
-      "argv": [
-        "D:\\Programs\\nodejs\\node.exe",
-        "C:\\Users\\EFate\\.skills-manager\\skills\\archify\\bin\\archify.mjs",
-        "start",
-        "D:\\BrowserDownloads\\MyGIT\\cat-source",
-        "--ir",
-        "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-subscription-profiles-20261203-170116\\candidate.json",
-        "--quality",
-        "showcase"
-      ]
-    },
-    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
-  },
-  "finishedAt": "2026-12-03T09:01:24.771Z",
-  "durationMs": 8396,
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-04T01:17:11.799Z",
+  "durationMs": 7331,
   "update": {
     "status": "update_available",
     "installedVersion": "3.3.2",

@@ -25,8 +25,9 @@
     "sources:smoke": "node scripts/smoke-sources.mjs",
     "sources:covers": "node scripts/audit-covers.mjs",
     "build:catpaw": "node scripts/build-catpaw.mjs",
-    "release": "npm run sources:generate && npm run build:catpaw",
-    "audit:sites": "node scripts/audit-sites.mjs"
+    "release": "npm run build:catpaw",
+    "audit:sites": "node scripts/audit-sites.mjs",
+    "check": "npm run sources:check && npm run sources:validate && npm test"
   },
   "dependencies": {
     "axios": "^1.22.0",

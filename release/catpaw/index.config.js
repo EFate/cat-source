@@ -26,45 +26,18 @@ module.exports = __toCommonJS(index_config_exports);
 var index_config_default = {
   "name": "cat-source 全部",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T10:05:54.170Z",
   "profile": "all",
   "type": 3,
   "video": {
     "sites": [
-      {
-        "key": "nodejs_cat_51cg",
-        "name": "51吃瓜",
-        "type": 3,
-        "api": "/spider/cat_51cg/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_51shipin",
-        "name": "51视频网",
-        "type": 3,
-        "api": "/spider/cat_51shipin/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
       {
         "key": "nodejs_cat_57cg",
         "name": "57吃瓜",
         "type": 3,
         "api": "/spider/cat_57cg/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -76,50 +49,11 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_7mao/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "short-drama"
-        ]
-      },
-      {
-        "key": "nodejs_cat_91cg",
-        "name": "91吃瓜",
-        "type": 3,
-        "api": "/spider/cat_91cg/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_91dongman",
-        "name": "91动漫",
-        "type": 3,
-        "api": "/spider/cat_91dongman/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "anime"
-        ]
-      },
-      {
-        "key": "nodejs_cat_91porna",
-        "name": "91porna",
-        "type": 3,
-        "api": "/spider/cat_91porna/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
         ]
       },
       {
@@ -128,8 +62,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_91rebao/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -141,8 +75,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_91short_video/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -154,8 +88,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_91short/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -167,8 +101,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_avbebe/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -180,37 +114,11 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_avdb/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_chengguo",
-        "name": "橙果短剧",
-        "type": 3,
-        "api": "/spider/cat_chengguo/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "short-drama"
-        ]
-      },
-      {
-        "key": "nodejs_cat_chiguo",
-        "name": "赤果短剧",
-        "type": 3,
-        "api": "/spider/cat_chiguo/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "short-drama"
         ]
       },
       {
@@ -219,34 +127,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_huangcang/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_huangguo",
-        "name": "黄果短剧",
-        "type": 3,
-        "api": "/spider/cat_huangguo/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "short-drama"
-        ]
-      },
-      {
-        "key": "nodejs_cat_huangguoai",
-        "name": "黄果AI",
-        "type": 3,
-        "api": "/spider/cat_huangguoai/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -258,50 +140,11 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_huangju/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_javshujin",
-        "name": "JavShujin",
-        "type": 3,
-        "api": "/spider/cat_javshujin/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_kanav",
-        "name": "KanAV",
-        "type": 3,
-        "api": "/spider/cat_kanav/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_lizhi",
-        "name": "荔枝短剧",
-        "type": 3,
-        "api": "/spider/cat_lizhi/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "short-drama"
         ]
       },
       {
@@ -310,8 +153,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_madou/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -323,8 +166,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_missav/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -336,8 +179,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_mrds/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -349,37 +192,11 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_omofun/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "general",
         "genres": [
           "anime"
-        ]
-      },
-      {
-        "key": "nodejs_cat_porncgw",
-        "name": "PornCGW",
-        "type": 3,
-        "api": "/spider/cat_porncgw/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_ppp",
-        "name": "PPP",
-        "type": 3,
-        "api": "/spider/cat_ppp/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
         ]
       },
       {
@@ -388,34 +205,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_qinav/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_rou",
-        "name": "Rou",
-        "type": 3,
-        "api": "/spider/cat_rou/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_tinyav",
-        "name": "TinyAV",
-        "type": 3,
-        "api": "/spider/cat_tinyav/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -427,8 +218,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_v91porn/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -440,8 +231,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_wangguo/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "short-drama"
@@ -453,8 +244,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_xanimu/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "anime"
@@ -466,8 +257,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_yeguo/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "short-drama"
@@ -479,8 +270,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_youzhi_fennen/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -492,8 +283,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_youzi/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "short-drama"
@@ -504,39 +295,13 @@ var index_config_default = {
   "sites": {
     "list": [
       {
-        "key": "nodejs_cat_51cg",
-        "name": "51吃瓜",
-        "type": 3,
-        "api": "/spider/cat_51cg/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_51shipin",
-        "name": "51视频网",
-        "type": 3,
-        "api": "/spider/cat_51shipin/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
         "key": "nodejs_cat_57cg",
         "name": "57吃瓜",
         "type": 3,
         "api": "/spider/cat_57cg/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -548,50 +313,11 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_7mao/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "short-drama"
-        ]
-      },
-      {
-        "key": "nodejs_cat_91cg",
-        "name": "91吃瓜",
-        "type": 3,
-        "api": "/spider/cat_91cg/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_91dongman",
-        "name": "91动漫",
-        "type": 3,
-        "api": "/spider/cat_91dongman/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "anime"
-        ]
-      },
-      {
-        "key": "nodejs_cat_91porna",
-        "name": "91porna",
-        "type": 3,
-        "api": "/spider/cat_91porna/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
         ]
       },
       {
@@ -600,8 +326,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_91rebao/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -613,8 +339,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_91short_video/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -626,8 +352,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_91short/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -639,8 +365,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_avbebe/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -652,37 +378,11 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_avdb/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_chengguo",
-        "name": "橙果短剧",
-        "type": 3,
-        "api": "/spider/cat_chengguo/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "short-drama"
-        ]
-      },
-      {
-        "key": "nodejs_cat_chiguo",
-        "name": "赤果短剧",
-        "type": 3,
-        "api": "/spider/cat_chiguo/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "short-drama"
         ]
       },
       {
@@ -691,34 +391,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_huangcang/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_huangguo",
-        "name": "黄果短剧",
-        "type": 3,
-        "api": "/spider/cat_huangguo/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "short-drama"
-        ]
-      },
-      {
-        "key": "nodejs_cat_huangguoai",
-        "name": "黄果AI",
-        "type": 3,
-        "api": "/spider/cat_huangguoai/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -730,50 +404,11 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_huangju/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_javshujin",
-        "name": "JavShujin",
-        "type": 3,
-        "api": "/spider/cat_javshujin/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_kanav",
-        "name": "KanAV",
-        "type": 3,
-        "api": "/spider/cat_kanav/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_lizhi",
-        "name": "荔枝短剧",
-        "type": 3,
-        "api": "/spider/cat_lizhi/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "short-drama"
         ]
       },
       {
@@ -782,8 +417,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_madou/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -795,8 +430,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_missav/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -808,8 +443,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_mrds/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -821,37 +456,11 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_omofun/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "general",
         "genres": [
           "anime"
-        ]
-      },
-      {
-        "key": "nodejs_cat_porncgw",
-        "name": "PornCGW",
-        "type": 3,
-        "api": "/spider/cat_porncgw/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_ppp",
-        "name": "PPP",
-        "type": 3,
-        "api": "/spider/cat_ppp/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
         ]
       },
       {
@@ -860,34 +469,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_qinav/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_rou",
-        "name": "Rou",
-        "type": 3,
-        "api": "/spider/cat_rou/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "contentRating": "r18",
-        "genres": [
-          "video"
-        ]
-      },
-      {
-        "key": "nodejs_cat_tinyav",
-        "name": "TinyAV",
-        "type": 3,
-        "api": "/spider/cat_tinyav/3",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -899,8 +482,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_v91porn/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -912,8 +495,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_wangguo/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "short-drama"
@@ -925,8 +508,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_xanimu/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "anime"
@@ -938,8 +521,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_yeguo/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "short-drama"
@@ -951,8 +534,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_youzhi_fennen/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "video"
@@ -964,8 +547,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_youzi/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "r18",
         "genres": [
           "short-drama"
@@ -973,5 +556,36 @@ var index_config_default = {
       }
     ]
   },
+  "pans": {
+    "list": []
+  },
+  "danmu": {
+    "urls": [],
+    "format": "xml",
+    "autoPush": false,
+    "debug": false
+  },
+  "t4": {
+    "list": []
+  },
+  "cms": {
+    "list": []
+  },
+  "customSpiders": {
+    "enabled": false,
+    "dir": "",
+    "urls": [],
+    "strict": false,
+    "allowOverride": false,
+    "cacheTtlMs": 5e3,
+    "factoryTimeoutMs": 1e4,
+    "urlTimeoutMs": 1e4
+  },
+  "live2vod": {
+    "sources": [],
+    "showMode": "groups",
+    "def_pic": ""
+  },
+  "alist": [],
   "color": []
 };

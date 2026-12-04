@@ -1,32 +1,53 @@
 {
   "name": "cat-source subscriptions",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T10:05:54.304Z",
-  "defaultProfile": "all",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T10:07:33.000Z",
+  "defaultProfile": "r18",
   "profiles": {
     "r18": {
+      "label": "R18",
+      "description": "成人内容订阅源",
+      "contentBoundary": "r18",
+      "legacy": false,
       "dir": "r18",
-      "count": 35,
+      "count": 19,
       "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.js.md5",
-      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.config.js.md5"
+      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.config.js.md5",
+      "manifest": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/manifest.json"
     },
     "general": {
+      "label": "常规",
+      "description": "一般向内容订阅源",
+      "contentBoundary": "general",
+      "legacy": false,
       "dir": "general",
       "count": 1,
       "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.js.md5",
-      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.config.js.md5"
+      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.config.js.md5",
+      "manifest": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/manifest.json"
     },
     "anime": {
+      "label": "动漫",
+      "description": "一般向动漫订阅源",
+      "contentBoundary": "general:anime",
+      "legacy": false,
       "dir": "anime",
       "count": 1,
       "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.js.md5",
-      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.config.js.md5"
+      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.config.js.md5",
+      "manifest": "https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/manifest.json"
     },
     "all": {
+      "label": "全部",
+      "description": "显式聚合 r18 与 general 的兼容订阅",
+      "contentBoundary": "all",
+      "legacy": true,
       "dir": "catpaw",
-      "count": 36,
+      "count": 20,
       "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.js.md5",
-      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.config.js.md5"
+      "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/index.config.js.md5",
+      "manifest": "https://raw.githubusercontent.com/EFate/cat-source/main/release/catpaw/manifest.json"
     }
   }
 }

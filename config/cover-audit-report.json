@@ -1,24 +1,22 @@
 {
-  "generatedAt": "2026-12-03T09:11:08.589Z",
-  "startedAt": "2026-12-03T09:10:08.430Z",
-  "durationMs": 60159,
+  "generatedAt": "2026-12-04T02:11:41.327Z",
+  "startedAt": "2026-12-04T02:07:29.946Z",
+  "durationMs": 251381,
   "projectRoot": "D:\\BrowserDownloads\\MyGIT\\cat-source",
   "reportPath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\config\\cover-audit-report.json",
   "conclusion": "fail",
-  "message": "封面审计未通过：1/1 个源未达标",
+  "message": "封面审计未通过：2/20 个源未达标",
   "thresholds": {
-    "minCoverage": 0,
-    "minReachability": 0
+    "minCoverage": 1,
+    "minReachability": 1
   },
   "settings": {
-    "filters": [
-      "91cg"
-    ],
-    "sourceConcurrency": 5,
-    "categoryLimit": 2,
-    "detailLimit": 2,
+    "filters": [],
+    "sourceConcurrency": 1,
+    "categoryLimit": 1,
+    "detailLimit": 1,
     "imageSampleLimit": 1,
-    "callTimeoutMs": 45000,
+    "callTimeoutMs": 90000,
     "imageTimeoutMs": 15000,
     "proxyConfigured": false,
     "proxy": "",
@@ -26,59 +24,355 @@
     "reportPath": "D:\\BrowserDownloads\\MyGIT\\cat-source\\config\\cover-audit-report.json"
   },
   "summary": {
-    "sources": 1,
-    "passedSources": 0,
-    "failedSources": 1,
+    "sources": 20,
+    "passedSources": 18,
+    "failedSources": 2,
     "list": {
-      "samples": 0,
-      "nonEmptyCovers": 0,
-      "usableCovers": 0,
-      "coverage": 0,
-      "usableCoverage": 0
+      "samples": 711,
+      "nonEmptyCovers": 711,
+      "usableCovers": 711,
+      "coverage": 1,
+      "usableCoverage": 1
     },
     "detail": {
-      "samples": 0,
-      "nonEmptyCovers": 0,
-      "usableCovers": 0,
-      "coverage": 0,
-      "usableCoverage": 0
+      "samples": 18,
+      "nonEmptyCovers": 18,
+      "usableCovers": 18,
+      "coverage": 1,
+      "usableCoverage": 1
     },
     "imageReachability": {
-      "checked": 0,
-      "reachable": 0,
+      "checked": 24,
+      "reachable": 24,
       "unreachable": 0,
-      "reachability": 0
+      "reachability": 1
     },
     "failedUrls": []
   },
   "reasons": [
-    "1 source(s) failed cover audit",
-    "cover coverage below 0.0%",
-    "image reachability below 0.0%"
+    "2 source(s) failed cover audit"
   ],
   "fatalError": "",
   "sources": [
     {
-      "configFile": "91cg.json",
-      "key": "cat_91cg",
-      "name": "91吃瓜",
-      "base": "https://www.91cg1.com/",
+      "configFile": "57cg.json",
+      "key": "cat_57cg",
+      "name": "57吃瓜",
+      "base": "https://57cg4.com/",
+      "ok": true,
+      "home": {
+        "classes": 2,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://57cg4.com/",
+          "name": "最新",
+          "list": 24,
+          "page": 1,
+          "pagecount": 561
+        }
+      ],
+      "list": {
+        "samples": 36,
+        "nonEmptyCovers": 36,
+        "usableCovers": 36,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://s.chigua.media/media/_l3NtwnPyYtGbs9Zm0xS1.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://57cg4.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 9300
+    },
+    {
+      "configFile": "7mao.json",
+      "key": "cat_7mao",
+      "name": "7猫短剧",
+      "base": "https://7maodj.com/",
+      "ok": true,
+      "home": {
+        "classes": 14,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://7maodj.com/browse/",
+          "name": "分类",
+          "list": 18,
+          "page": 1,
+          "pagecount": 328
+        }
+      ],
+      "list": {
+        "samples": 54,
+        "nonEmptyCovers": 54,
+        "usableCovers": 54,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://7cat-pic.bedfpk.cn/cover-compression/variants/v1/cover/b537ebae5e85694fb9a79312d0984965b8c7db0d16a35f1cb75f87d54f04b277.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://7maodj.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 6497
+    },
+    {
+      "configFile": "91rebao.json",
+      "key": "cat_91rebao",
+      "name": "91热爆",
+      "base": "http://www.rbw203.com/",
+      "ok": true,
+      "home": {
+        "classes": 1,
+        "list": 25
+      },
+      "category": [
+        {
+          "id": "http://www.rbw203.com/",
+          "name": "全部",
+          "list": 24,
+          "page": 1,
+          "pagecount": 1
+        }
+      ],
+      "list": {
+        "samples": 25,
+        "nonEmptyCovers": 25,
+        "usableCovers": 25,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://imga.yunimg.org/vimg/12/c/305312-eynmaf5i2aokre4t4nxw/cover.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "http://www.rbw203.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 3784
+    },
+    {
+      "configFile": "91short.json",
+      "key": "cat_91short",
+      "name": "91short",
+      "base": "https://91short.tv/",
+      "ok": true,
+      "home": {
+        "classes": 14,
+        "list": 20
+      },
+      "category": [
+        {
+          "id": "https://91short.tv/channel/15/",
+          "name": "91短剧",
+          "list": 23,
+          "page": 1,
+          "pagecount": 5
+        }
+      ],
+      "list": {
+        "samples": 31,
+        "nonEmptyCovers": 31,
+        "usableCovers": 31,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://img.cdn202608.com/poster/6b0fe339316ac1bd491dc445/poster2.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://91short.tv/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 3510
+    },
+    {
+      "configFile": "91short_video.json",
+      "key": "cat_91short_video",
+      "name": "91短视频",
+      "base": "https://91short.tv/",
+      "ok": true,
+      "home": {
+        "classes": 14,
+        "list": 20
+      },
+      "category": [
+        {
+          "id": "https://91short.tv/channel/15/",
+          "name": "91短剧",
+          "list": 23,
+          "page": 1,
+          "pagecount": 5
+        }
+      ],
+      "list": {
+        "samples": 31,
+        "nonEmptyCovers": 31,
+        "usableCovers": 31,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://img.cdn202608.com/poster/6b0fe339316ac1bd491dc445/poster2.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://91short.tv/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 2365
+    },
+    {
+      "configFile": "avbebe.json",
+      "key": "cat_avbebe",
+      "name": "AVBebe",
+      "base": "https://avbebe.com/",
       "ok": false,
       "home": {
-        "classes": 3,
+        "classes": 2,
         "list": 0
       },
       "category": [
         {
-          "id": "https://www.91cg1.com/",
+          "id": "https://avbebe.com/",
           "name": "最新",
-          "list": 0,
-          "page": 1,
-          "pagecount": 1
-        },
-        {
-          "id": "https://www.91cg1.com/hot/",
-          "name": "热门",
           "list": 0,
           "page": 1,
           "pagecount": 1
@@ -122,7 +416,913 @@
         "image-reachability-below-threshold",
         "runtime-errors"
       ],
-      "ms": 60154
+      "ms": 90850
+    },
+    {
+      "configFile": "avdb.json",
+      "key": "cat_avdb",
+      "name": "AVDB",
+      "base": "https://avdbapi.com/",
+      "ok": true,
+      "home": {
+        "classes": 9,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://avdbapi.com/category/censored/",
+          "name": "Censored",
+          "list": 24,
+          "page": 1,
+          "pagecount": 5
+        }
+      ],
+      "list": {
+        "samples": 42,
+        "nonEmptyCovers": 42,
+        "usableCovers": 42,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 2,
+        "reachable": 2,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://upload18.cc/v/HUNTC-701/thumb.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/webp",
+            "transport": "direct",
+            "referer": "https://avdbapi.com/"
+          },
+          {
+            "url": "https://upload18.cc/v/HUNTC-701/poster.jpg",
+            "kind": "detail",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/webp",
+            "transport": "direct",
+            "referer": "https://avdbapi.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 3476
+    },
+    {
+      "configFile": "huangcang.json",
+      "key": "cat_huangcang",
+      "name": "黄色仓库",
+      "base": "https://333.9946hsck.cc/",
+      "ok": true,
+      "home": {
+        "classes": 13,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://333.9946hsck.cc/",
+          "name": "最新",
+          "list": 24,
+          "page": 1,
+          "pagecount": 2
+        }
+      ],
+      "list": {
+        "samples": 36,
+        "nonEmptyCovers": 36,
+        "usableCovers": 36,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://23.225.11.173:8443/video/m3u8/2026/06/01/a79b608f/vod.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://333.9946hsck.cc/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 2259
+    },
+    {
+      "configFile": "huangju.json",
+      "key": "cat_huangju",
+      "name": "红果黄剧",
+      "base": "https://huangju.net/",
+      "ok": true,
+      "home": {
+        "classes": 4,
+        "list": 30
+      },
+      "category": [
+        {
+          "id": "https://huangju.net/theater",
+          "name": "🎬剧场",
+          "list": 24,
+          "page": 1,
+          "pagecount": 1
+        }
+      ],
+      "list": {
+        "samples": 30,
+        "nonEmptyCovers": 30,
+        "usableCovers": 30,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://video.huangju.net/posters/yanyu/drama-3140.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://huangju.net/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 3900
+    },
+    {
+      "configFile": "madou.json",
+      "key": "cat_madou",
+      "name": "Madou",
+      "base": "https://madou.club/",
+      "ok": false,
+      "home": {
+        "classes": 1,
+        "list": 0
+      },
+      "category": [
+        {
+          "id": "https://madou.club/",
+          "name": "全部",
+          "list": 0,
+          "page": 1,
+          "pagecount": 1
+        }
+      ],
+      "list": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 0,
+        "nonEmptyCovers": 0,
+        "usableCovers": 0,
+        "coverage": 0,
+        "usableCoverage": 0,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 0,
+        "reachable": 0,
+        "unreachable": 0,
+        "reachability": 0,
+        "failedUrls": []
+      },
+      "errors": [
+        "home/category returned no list items",
+        "no detail item was sampled successfully"
+      ],
+      "warnings": [
+        "no usable cover URL available for image reachability sampling"
+      ],
+      "conclusion": "fail",
+      "reasons": [
+        "cover-coverage-below-threshold",
+        "image-reachability-below-threshold",
+        "runtime-errors"
+      ],
+      "ms": 60556
+    },
+    {
+      "configFile": "missav.json",
+      "key": "cat_missav",
+      "name": "MissAV",
+      "base": "https://missav.fans/",
+      "ok": true,
+      "home": {
+        "classes": 5,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://missav.fans/en",
+          "name": "最新",
+          "list": 24,
+          "page": 1,
+          "pagecount": 2
+        }
+      ],
+      "list": {
+        "samples": 60,
+        "nonEmptyCovers": 60,
+        "usableCovers": 60,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 2,
+        "reachable": 2,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://d-surrit.mrstcdn.store/awt-052-uncensored-leak/cover-t.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://missav.fans/"
+          },
+          {
+            "url": "https://d-surrit.mrstcdn.store/awt-052-uncensored-leak/cover-n.jpg",
+            "kind": "detail",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://missav.fans/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 3525
+    },
+    {
+      "configFile": "mrds.json",
+      "key": "cat_mrds",
+      "name": "每日大赛",
+      "base": "https://mrds66.cc/",
+      "ok": true,
+      "home": {
+        "classes": 14,
+        "list": 20
+      },
+      "category": [
+        {
+          "id": "https://mrds66.cc/category/newUpdate/",
+          "name": "今日吃瓜",
+          "list": 10,
+          "page": 1,
+          "pagecount": 999
+        }
+      ],
+      "list": {
+        "samples": 29,
+        "nonEmptyCovers": 29,
+        "usableCovers": 29,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 2,
+        "reachable": 2,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://r45y6uyrt.hkyy0833.com/image/2026-12-03/21/2128476249840275456",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "text/base64.jpg",
+            "transport": "direct",
+            "referer": "https://mrds66.cc/"
+          },
+          {
+            "url": "https://r45y6uyrt.hkyy0833.com/system/202611/f820eb02242a405f8b5b6b1c4841782f",
+            "kind": "detail",
+            "ok": true,
+            "status": 200,
+            "contentType": "text/base64.jpg",
+            "transport": "direct",
+            "referer": "https://mrds66.cc/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 1818
+    },
+    {
+      "configFile": "omofun.json",
+      "key": "cat_omofun",
+      "name": "OmoFun动漫",
+      "base": "https://www.omofuns.com/",
+      "ok": true,
+      "home": {
+        "classes": 15,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://www.omofuns.com/type/1.html",
+          "name": "日漫",
+          "list": 24,
+          "page": 1,
+          "pagecount": 999
+        }
+      ],
+      "list": {
+        "samples": 48,
+        "nonEmptyCovers": 48,
+        "usableCovers": 48,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://as.cfhls.top//upload/vod/20260917-1/2a95019ddde62cdb19b7e76dd58657e6.webp",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/webp",
+            "transport": "direct",
+            "referer": "https://www.omofuns.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 2791
+    },
+    {
+      "configFile": "qinav.json",
+      "key": "cat_qinav",
+      "name": "Qinav",
+      "base": "https://www.qinav.com/",
+      "ok": true,
+      "home": {
+        "classes": 1,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://www.qinav.com/rank/index.html",
+          "name": "排行",
+          "list": 24,
+          "page": 1,
+          "pagecount": 8
+        }
+      ],
+      "list": {
+        "samples": 53,
+        "nonEmptyCovers": 53,
+        "usableCovers": 53,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://qin.toolmm.com/upload/95/46/38.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://www.qinav.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 8313
+    },
+    {
+      "configFile": "v91porn.json",
+      "key": "cat_v91porn",
+      "name": "v91porn",
+      "base": "https://v91porn.com/",
+      "ok": true,
+      "home": {
+        "classes": 2,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://v91porn.com/",
+          "name": "最新",
+          "list": 24,
+          "page": 1,
+          "pagecount": 886
+        }
+      ],
+      "list": {
+        "samples": 36,
+        "nonEmptyCovers": 36,
+        "usableCovers": 36,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://m3u8.91porngua.com/img/dd3d0c04421a17ba/og.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://v91porn.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 4625
+    },
+    {
+      "configFile": "wangguo.json",
+      "key": "cat_wangguo",
+      "name": "网果短剧",
+      "base": "https://www.duanju2.com/",
+      "ok": true,
+      "home": {
+        "classes": 5,
+        "list": 12
+      },
+      "category": [
+        {
+          "id": "https://www.duanju2.com/type/duanju.html",
+          "name": "短剧列表",
+          "list": 24,
+          "page": 1,
+          "pagecount": 999
+        }
+      ],
+      "list": {
+        "samples": 24,
+        "nonEmptyCovers": 24,
+        "usableCovers": 24,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://p.bfp261112.com/upload/pub2-media/upload/vod/20261204-1/4bbbfd338a0995827c848a8369db8194.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://www.duanju2.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 3240
+    },
+    {
+      "configFile": "xanimu.json",
+      "key": "cat_xanimu",
+      "name": "xanimu",
+      "base": "https://www.xanimu.ws/",
+      "ok": true,
+      "home": {
+        "classes": 45,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://xanimu.ws/tag/1713-dog/",
+          "name": "dog",
+          "list": 24,
+          "page": 1,
+          "pagecount": 2
+        }
+      ],
+      "list": {
+        "samples": 60,
+        "nonEmptyCovers": 60,
+        "usableCovers": 60,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 2,
+        "reachable": 2,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://jre1cpolr1frc.vcwinford.cc/storage/2025/02/67a9f9d6-22b2-4be9-8945-e72df08d4408.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://www.xanimu.ws/"
+          },
+          {
+            "url": "https://jre1cpolr1frc.vcwinford.cc/storage/2025/03/67c84c30-7b79-46e0-97c5-b4133a9e40ba.jpg",
+            "kind": "detail",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://www.xanimu.ws/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 2013
+    },
+    {
+      "configFile": "yeguo.json",
+      "key": "cat_yeguo",
+      "name": "野果短剧",
+      "base": "https://yeguodj.com/",
+      "ok": true,
+      "home": {
+        "classes": 80,
+        "list": 35
+      },
+      "category": [
+        {
+          "id": "https://yeguodj.com/rank/drama/",
+          "name": "排行榜",
+          "list": 20,
+          "page": 1,
+          "pagecount": 999
+        }
+      ],
+      "list": {
+        "samples": 49,
+        "nonEmptyCovers": 49,
+        "usableCovers": 49,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 1,
+        "reachable": 1,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://api1.ldlmkzcq.cc/static/images/social-covers/4580-8ec6d7e67a879fb023465d5be79d3fd8cc7c21071e62b2664582d11e076c3c3a.jpg",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "https://yeguodj.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 22198
+    },
+    {
+      "configFile": "youzhi_fennen.json",
+      "key": "cat_youzhi_fennen",
+      "name": "优质粉嫩鲍",
+      "base": "http://qpv.yzfnb8.pics/cn/home/web/",
+      "ok": true,
+      "home": {
+        "classes": 11,
+        "list": 16
+      },
+      "category": [
+        {
+          "id": "http://qpv.yzfnb8.pics/cn/home/web/index.php/vod/type/id/20.html",
+          "name": "熟母少妇",
+          "list": 12,
+          "page": 1,
+          "pagecount": 521
+        }
+      ],
+      "list": {
+        "samples": 27,
+        "nonEmptyCovers": 27,
+        "usableCovers": 27,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 2,
+        "reachable": 2,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://jpxjpg11.top/upload/vod/20261119-1/42dd08cf8c47cf8c4b246b5fed98c3ea.png",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/png",
+            "transport": "direct",
+            "referer": "http://qpv.yzfnb8.pics/cn/home/web/"
+          },
+          {
+            "url": "https://pic22.xne03.com/pic/20220322/1b5741e90261d33c04584e121d8fa499/1.jpg",
+            "kind": "detail",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/jpeg",
+            "transport": "direct",
+            "referer": "http://qpv.yzfnb8.pics/cn/home/web/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 7054
+    },
+    {
+      "configFile": "youzi.json",
+      "key": "cat_youzi",
+      "name": "悠子短剧",
+      "base": "https://youzidj.com/",
+      "ok": true,
+      "home": {
+        "classes": 9,
+        "list": 36
+      },
+      "category": [
+        {
+          "id": "https://youzidj.com/dramas/forbidden-game/",
+          "name": "查看禁忌游戏",
+          "list": 15,
+          "page": 1,
+          "pagecount": 1
+        }
+      ],
+      "list": {
+        "samples": 40,
+        "nonEmptyCovers": 40,
+        "usableCovers": 40,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "detail": {
+        "samples": 1,
+        "nonEmptyCovers": 1,
+        "usableCovers": 1,
+        "coverage": 1,
+        "usableCoverage": 1,
+        "missing": [],
+        "invalid": []
+      },
+      "imageProbe": {
+        "checked": 2,
+        "reachable": 2,
+        "unreachable": 0,
+        "reachability": 1,
+        "failedUrls": [],
+        "samples": [
+          {
+            "url": "https://youzidj.com/catalogue-art/51e258bf-22da-402e-926f-844dee3d32dd-240.webp",
+            "kind": "list",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/webp",
+            "transport": "direct",
+            "referer": "https://youzidj.com/"
+          },
+          {
+            "url": "https://youzidj.com/catalogue-art/51e258bf-22da-402e-926f-844dee3d32dd-960.webp",
+            "kind": "detail",
+            "ok": true,
+            "status": 200,
+            "contentType": "image/webp",
+            "transport": "direct",
+            "referer": "https://youzidj.com/"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [],
+      "conclusion": "pass",
+      "reasons": [],
+      "ms": 9290
     }
   ]
 }

@@ -11,5 +11,10 @@
   "contentRating": "r18",
   "genres": [
     "short-drama"
-  ]
+  ],
+  "picSelectors": [
+    ".img-box img",
+    "article.post img.lazyload[data-src]"
+  ],
+  "detailScope": ".img-box,article.post"
 }

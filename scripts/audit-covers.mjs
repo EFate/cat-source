@@ -110,7 +110,13 @@ function originOf(value) {
 
 function coverValue(value) {
   if (Array.isArray(value)) return coverValue(value.find((item) => text(item)));
-  if (value && typeof value === 'object') return text(value.url || value.src || value.href || value.content || '');
+  if (value && typeof value === 'object') {
+    for (const key of ['url', 'src', 'href', 'content', 'fallback_url', 'fallbackUrl']) {
+      const candidate = text(value[key]);
+      if (candidate && !/^data:/i.test(candidate)) return candidate;
+    }
+    return '';
+  }
   return text(value);
 }
 
@@ -121,8 +127,8 @@ function inspectCover(value, base) {
   if (!normalized) {
     return { raw, normalized: raw, nonEmpty: true, usable: false, reason: 'invalid-url' };
   }
-  if (/^data:image\//i.test(normalized)) {
-    return { raw, normalized, nonEmpty: true, usable: !placeholderRe.test(normalized), reason: placeholderRe.test(normalized) ? 'placeholder' : '' };
+  if (/^data:/i.test(normalized)) {
+    return { raw, normalized, nonEmpty: true, usable: false, reason: 'inline-image' };
   }
   if (!/^https?:/i.test(normalized)) {
     return { raw, normalized, nonEmpty: true, usable: false, reason: 'unsupported-protocol' };
@@ -220,10 +226,23 @@ function referersFor(source, imageUrl) {
   return [...new Set(candidates)];
 }
 
+function sniffImage(value) {
+  const bytes = Buffer.isBuffer(value) ? value : Buffer.from(value || []);
+  if (bytes.length < 12) return '';
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+  if (bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'image/png';
+  const head6 = bytes.subarray(0, 6).toString('ascii');
+  if (head6 === 'GIF87a' || head6 === 'GIF89a') return 'image/gif';
+  if (bytes.subarray(0, 4).toString('ascii') === 'RIFF' && bytes.subarray(8, 12).toString('ascii') === 'WEBP') return 'image/webp';
+  if (bytes.subarray(4, 12).toString('ascii').includes('ftyp') && /avif|avis/.test(bytes.subarray(8, 32).toString('ascii'))) return 'image/avif';
+  return '';
+}
+
 async function probeImage(url, source, kind) {
-  const imageUrl = inspectCover(url, source.base).normalized;
-  if (/^data:image\//i.test(imageUrl)) {
-    return { url, kind, ok: true, status: 0, contentType: 'image/data', finalUrl: imageUrl.slice(0, 120), transport: 'inline', referer: '', attempts: [] };
+  const inspected = inspectCover(url, source.base);
+  const imageUrl = inspected.normalized;
+  if (!inspected.usable) {
+    return { url, kind, ok: false, status: 0, contentType: '', finalUrl: imageUrl, transport: '', referer: '', reason: inspected.reason, attempts: [] };
   }
   const attempts = [];
   for (const transport of transportModes(source)) {
@@ -234,26 +253,29 @@ async function probeImage(url, source, kind) {
           headers: imageHeaders(source, referer),
           timeout: imageTimeoutMs,
           maxRedirects: 5,
-          responseType: 'stream',
+          maxContentLength: 2 * 1024 * 1024,
+          responseType: 'arraybuffer',
           validateStatus: () => true,
           proxy: transport.value,
         });
         const status = Number(response.status) || 0;
-        const contentType = text(response.headers?.['content-type']).toLowerCase();
-        const contentLength = Number(response.headers?.['content-length'] || 0);
+        const contentType = text(response.headers?.['content-type']).toLowerCase().split(';')[0].trim();
+        const payload = Buffer.from(response.data || []);
+        const magic = sniffImage(payload);
         const finalUrl = response.request?.res?.responseUrl || imageUrl;
-        const htmlLike = /^(?:text\/html|application\/(?:json|xml|xhtml\+xml))/i.test(contentType);
-        const imageLike = !contentType || /^image\//i.test(contentType) || /(?:octet-stream|binary)/i.test(contentType) || !/^(?:text\/|application\/(?:json|xml|xhtml))/i.test(contentType);
-        const ok = status >= 200 && status < 300 && status !== 204 && imageLike && !htmlLike && contentLength !== 0;
+        const declaredMatches = !contentType || contentType === 'application/octet-stream' || contentType === magic || (contentType === 'image/jpg' && magic === 'image/jpeg');
+        const okayStatus = status >= 200 && status < 300 && status !== 204;
+        const ok = okayStatus && payload.length > 16 && Boolean(magic);
         attempt.status = status;
         attempt.contentType = contentType;
+        attempt.magic = magic;
+        attempt.bytes = payload.length;
         attempt.finalUrl = finalUrl;
-        destroyResponse(response);
         attempts.push(attempt);
         if (ok) {
-          return { url, kind, ok: true, status, contentType, finalUrl, transport: transport.name, referer, attempts };
+          return { url, kind, ok: true, status, contentType, magic, bytes: payload.length, finalUrl, transport: transport.name, referer, attempts };
         }
-        attempt.error = htmlLike ? 'html-or-json-response' : contentLength === 0 ? 'empty-response' : `http-${status}`;
+        attempt.error = !okayStatus ? 'http-' + status : !magic ? 'magic-mismatch' : payload.length <= 16 ? 'too-small' : declaredMatches ? '' : 'content-type-mismatch-allowed';
       } catch (error) {
         attempt.error = error instanceof Error ? error.message : String(error);
         attempts.push(attempt);

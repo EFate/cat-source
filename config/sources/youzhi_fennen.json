@@ -5,11 +5,14 @@
   "sourceFile": "优质粉嫩鲍-视频源.json",
   "detailPattern": "/index\\.php/vod/(?:detail|play)/",
   "searchPaths": [
-    "/index.php/vod/search.html?wd={wd}",
-    "/search/{wd}/"
+    "index.php/vod/search.html?wd={wd}"
   ],
   "contentRating": "r18",
   "genres": [
     "video"
-  ]
+  ],
+  "picSelectors": [
+    "div.portfolio-item.new-video a img.img-responsive"
+  ],
+  "detailScope": ".portfolio-item,.vod-detail,.content"
 }

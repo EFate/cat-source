@@ -19,7 +19,7 @@ CatSource 将源按内容边界拆成四套独立订阅。四套订阅共用同�
 
 ```text
 release/
-├── all/
+├── catpaw/  # all profile
 │   ├── index.js
 │   ├── index.js.md5
 │   ├── index.config.js
@@ -154,7 +154,7 @@ R18 同样使用自己的配置入口：
 1. **按源分级，不按页面或单条视频临时分级。** `contentRating` 和 `genres` 必须在源配置中明确声明，不能因为首页当前内容看起来正常就把 R18 源放进 `general`。
 2. **`general` 不得出现任何 R18 源。** 只要源的 `contentRating = r18`，就必须从 `general` 和 `anime` 中排除。
 3. **`anime` 是 `general` 的子集。** `anime` 只能收录 `contentRating = general` 且 `genres` 包含 `anime` 的源；R18 动漫只能进入 `r18` 和 `all`。
-4. **`all` 只做全量聚合。** 它可以同时包含 R18 与一般向源，但不能作为一般向用户或动漫订阅的默认入口。
+4. **`r18` 是默认订阅，`all` 只做全量聚合。** `all` 可以同时包含 R18 与一般向源，但不能作为一般向用户或动漫订阅的默认入口。
 5. **四套 Profile 独立选源、独立 bundle、独立 MD5、独立 manifest。** 不能把 `general` 的配置复制到 `anime` 目录，也不能让 `anime` 在运行时回退到 `all` 或 `r18`。
 6. **禁止用共享文件填充订阅。** 每套 Profile 的源清单在打包阶段固定，产物中不能出现属于其他 Profile 的源。
 7. **分类不明确时默认不进入一般向订阅。** 无法确认内容分级或类型的新源先保持在待审核范围，不加入 `general` 或 `anime`。

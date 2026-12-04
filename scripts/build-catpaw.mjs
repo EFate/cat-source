@@ -15,7 +15,21 @@ const packageInfo = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 
 const version = packageInfo.version;
 const forgeConfig = JSON.parse(fs.readFileSync(path.join(root, 'forge.config.json'), 'utf8'));
 const publicBaseUrl = process.env.FORGE_PUBLIC_BASE_URL || forgeConfig.publicBaseUrl || 'https://raw.githubusercontent.com/EFate/cat-source/main';
-const profileDirs = { all: 'catpaw', r18: 'r18', general: 'general', anime: 'anime' };
+const buildTimestamp = resolveBuildTimestamp();
+
+function resolveBuildTimestamp() {
+  const explicit = Number(process.env.SOURCE_DATE_EPOCH || process.env.BUILD_EPOCH || '');
+  if (Number.isFinite(explicit) && explicit > 0) return new Date(explicit * 1000).toISOString();
+  try {
+    const value = execFileSync('git', ['log', '-1', '--format=%cI'], { cwd: root, encoding: 'utf8' }).trim();
+    if (value) return new Date(value).toISOString();
+  } catch {}
+  return new Date().toISOString();
+}
+
+function hashFile(filePath, algorithm) {
+  return createHash(algorithm).update(fs.readFileSync(filePath)).digest('hex');
+}
 
 execFileSync(process.execPath, [path.join(root, 'scripts', 'generate-sources.mjs')], {
   cwd: root,
@@ -36,10 +50,6 @@ const sites = configFiles.map((name) => {
 });
 const profileSet = loadProfiles(root);
 
-function resolveDir(profileKey) {
-  return profileDirs[profileKey] || profileKey;
-}
-
 function duplicateSites(list) {
   const groups = new Map();
   for (const site of list) {
@@ -52,11 +62,39 @@ function duplicateSites(list) {
     .map(([host, names]) => ({ names, host }));
 }
 
+function configDocument(profile, profileKey, configSites) {
+  return {
+    name: `cat-source ${profile.label}`,
+    version,
+    profile: profileKey,
+    type: 3,
+    video: { sites: configSites },
+    sites: { list: configSites },
+    pans: { list: [] },
+    danmu: { urls: [], format: 'xml', autoPush: false, debug: false },
+    t4: { list: [] },
+    cms: { list: [] },
+    customSpiders: {
+      enabled: false,
+      dir: '',
+      urls: [],
+      strict: false,
+      allowOverride: false,
+      cacheTtlMs: 5000,
+      factoryTimeoutMs: 10000,
+      urlTimeoutMs: 10000,
+    },
+    live2vod: { sources: [], showMode: 'groups', def_pic: '' },
+    alist: [],
+    color: [],
+  };
+}
+
 async function buildProfile(profileKey) {
   const profile = profileSet.profiles[profileKey];
   if (!profile) throw new Error(`Unknown profile: ${profileKey}`);
   const selected = selectSites(sites, profile);
-  const dirName = resolveDir(profileKey);
+  const dirName = profile.outputDir;
   const buildDir = path.join(buildRoot, profileKey);
   const releaseDir = path.join(releaseRoot, dirName);
   fs.mkdirSync(buildDir, { recursive: true });
@@ -89,22 +127,13 @@ export const stop = () => runtime.stop();
     name: site.name,
     type: 3,
     api: `/spider/${site.key}/3`,
-    searchable: 1,
-    quickSearch: 1,
-    filterable: 1,
+    searchable: site.searchable === false ? 0 : 1,
+    quickSearch: site.quickSearch === true ? 1 : 0,
+    filterable: site.filters && typeof site.filters === 'object' && Object.keys(site.filters).length > 0 ? 1 : 0,
     contentRating: site.contentRating,
     genres: site.genres,
   }));
-  const configSource = `export default ${JSON.stringify({
-    name: `cat-source ${profile.label}`,
-    version,
-    generatedAt: new Date().toISOString(),
-    profile: profileKey,
-    type: 3,
-    video: { sites: configSites },
-    sites: { list: configSites },
-    color: [],
-  }, null, 2)};\n`;
+  const configSource = `export default ${JSON.stringify(configDocument(profile, profileKey, configSites), null, 2)};\n`;
   const configPath = path.join(buildDir, 'index.config.js');
   fs.writeFileSync(configPath, configSource, 'utf8');
 
@@ -116,7 +145,7 @@ export const stop = () => runtime.stop();
     write: true,
     format: 'cjs',
     platform: 'node',
-    target: 'node18',
+    target: 'node20',
     legalComments: 'none',
     logLevel: 'silent',
   });
@@ -129,38 +158,48 @@ export const stop = () => runtime.stop();
     charset: 'utf8',
     format: 'cjs',
     platform: 'node',
-    target: 'node18',
+    target: 'node20',
     logLevel: 'silent',
   });
 
-  const hashes = {};
+  const md5 = {};
+  const sha256 = {};
   for (const name of ['index.js', 'index.config.js']) {
     const filePath = path.join(releaseDir, name);
-    const hash = createHash('md5').update(fs.readFileSync(filePath)).digest('hex');
-    hashes[name] = hash;
-    fs.writeFileSync(`${filePath}.md5`, `${hash}\n`, 'utf8');
+    md5[name] = hashFile(filePath, 'md5');
+    sha256[name] = hashFile(filePath, 'sha256');
+    fs.writeFileSync(`${filePath}.md5`, md5[name], 'ascii');
   }
 
   fs.writeFileSync(path.join(releaseDir, 'package.json'), `${JSON.stringify({ type: 'commonjs' }, null, 2)}\n`, 'utf8');
   const base = `${publicBaseUrl.replace(/\/+$/, '')}/release/${dirName}`;
   const manifest = {
+    schemaVersion: 1,
     name: `cat-source ${profile.label}`,
     version,
-    generatedAt: new Date().toISOString(),
+    generatedAt: buildTimestamp,
     profile: profileKey,
     profileLabel: profile.label,
     description: profile.description,
+    contentBoundary: profile.contentBoundary,
+    legacy: profile.legacy === true,
     type: 3,
     count: selected.length,
     independentSiteCount: new Set(selected.map((site) => site.base)).size,
     duplicateSites: duplicateSites(selected),
     spider: `${base}/index.js.md5`,
     spiderConfig: `${base}/index.config.js.md5`,
+    manifestUrl: `${base}/manifest.json`,
     entrypoints: {
       runtime: `${base}/index.js.md5`,
       config: `${base}/index.config.js.md5`,
     },
-    md5: hashes,
+    hashes: {
+      algorithm: 'md5',
+      files: md5,
+    },
+    sha256,
+    md5,
     sites: selected.map((site) => ({
       key: site.key,
       name: site.name,
@@ -168,12 +207,12 @@ export const stop = () => runtime.stop();
       host: site.base,
       contentRating: site.contentRating,
       genres: site.genres,
-      sourceFile: site.sourceFile,
+      sourcePath: `config/sources/${site.outputFile.replace(/\.js$/, '.json')}`,
       file: `sources/${site.outputFile}`,
       api: `/spider/${site.key}/3`,
-      searchable: 1,
-      quickSearch: 1,
-      filterable: 1,
+      searchable: site.searchable === false ? 0 : 1,
+      quickSearch: site.quickSearch === true ? 1 : 0,
+      filterable: site.filters && typeof site.filters === 'object' && Object.keys(site.filters).length > 0 ? 1 : 0,
     })),
   };
   fs.writeFileSync(path.join(releaseDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
@@ -187,16 +226,30 @@ for (const profileKey of Object.keys(profileSet.profiles)) {
   console.log(`release/${summary.dir} ready: ${summary.count} sites (${profileKey})`);
 }
 
+const expectedDirs = new Set(summaries.map((item) => item.dir));
+const staleDirs = fs.readdirSync(releaseRoot, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !expectedDirs.has(entry.name))
+  .map((entry) => entry.name);
+if (staleDirs.length > 0) {
+  throw new Error(`发现未声明的 release 目录: ${staleDirs.join(', ')}`);
+}
+
 const catalogue = {
   name: 'cat-source subscriptions',
   version,
-  generatedAt: new Date().toISOString(),
+  schemaVersion: 1,
+  generatedAt: buildTimestamp,
   defaultProfile: profileSet.defaultProfile,
   profiles: Object.fromEntries(summaries.map((item) => [item.profile, {
+    label: item.manifest.profileLabel,
+    description: item.manifest.description,
+    contentBoundary: item.manifest.contentBoundary,
+    legacy: item.manifest.legacy,
     dir: item.dir,
     count: item.count,
     spider: item.manifest.spider,
     spiderConfig: item.manifest.spiderConfig,
+    manifest: item.manifest.manifestUrl,
   }])),
 };
 fs.writeFileSync(path.join(releaseRoot, 'subscriptions.json'), `${JSON.stringify(catalogue, null, 2)}\n`, 'utf8');

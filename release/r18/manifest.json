@@ -1,13 +1,16 @@
 {
+  "schemaVersion": 1,
   "name": "cat-source R18",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T10:05:53.909Z",
+  "generatedAt": "2026-12-03T10:07:33.000Z",
   "profile": "r18",
   "profileLabel": "R18",
   "description": "成人内容订阅源",
+  "contentBoundary": "r18",
+  "legacy": false,
   "type": 3,
-  "count": 35,
-  "independentSiteCount": 34,
+  "count": 19,
+  "independentSiteCount": 18,
   "duplicateSites": [
     {
       "names": [
@@ -19,47 +22,27 @@
   ],
   "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.js.md5",
   "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.config.js.md5",
+  "manifestUrl": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/manifest.json",
   "entrypoints": {
     "runtime": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.js.md5",
     "config": "https://raw.githubusercontent.com/EFate/cat-source/main/release/r18/index.config.js.md5"
   },
+  "hashes": {
+    "algorithm": "md5",
+    "files": {
+      "index.js": "dedc36aa3345a64ed527ebdac87a68d6",
+      "index.config.js": "d737eb547abb09be3d28a3528558d0c1"
+    }
+  },
+  "sha256": {
+    "index.js": "f49f6e6d440f67be78f9821ac35f224ff9b38c904383fdb049bb527cb1da06d0",
+    "index.config.js": "3835ef725e1baee22ebf8cf5d14b8c5e13587f39b71183e6c940083da3bae318"
+  },
   "md5": {
-    "index.js": "fcd51087ddd47fa5fa6059eb54620f8d",
-    "index.config.js": "c0e01a90034815186530197d1c1b2c19"
+    "index.js": "dedc36aa3345a64ed527ebdac87a68d6",
+    "index.config.js": "d737eb547abb09be3d28a3528558d0c1"
   },
   "sites": [
-    {
-      "key": "cat_51cg",
-      "name": "51吃瓜",
-      "type": 3,
-      "host": "https://51cg1.com/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "51吃瓜.json",
-      "file": "sources/51cg.js",
-      "api": "/spider/cat_51cg/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_51shipin",
-      "name": "51视频网",
-      "type": 3,
-      "host": "https://d2jj9xdphpyf9i.cloudfront.net/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "51视频网-视频源.json",
-      "file": "sources/51shipin.js",
-      "api": "/spider/cat_51shipin/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
     {
       "key": "cat_57cg",
       "name": "57吃瓜",
@@ -69,12 +52,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "57吃瓜.json",
+      "sourcePath": "config/sources/57cg.json",
       "file": "sources/57cg.js",
       "api": "/spider/cat_57cg/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_7mao",
@@ -85,60 +68,12 @@
       "genres": [
         "short-drama"
       ],
-      "sourceFile": "7猫短剧.json",
+      "sourcePath": "config/sources/7mao.json",
       "file": "sources/7mao.js",
       "api": "/spider/cat_7mao/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_91cg",
-      "name": "91吃瓜",
-      "type": 3,
-      "host": "https://www.91cg1.com/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "91吃瓜.json",
-      "file": "sources/91cg.js",
-      "api": "/spider/cat_91cg/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_91dongman",
-      "name": "91动漫",
-      "type": 3,
-      "host": "https://91dongman.net/",
-      "contentRating": "r18",
-      "genres": [
-        "anime"
-      ],
-      "sourceFile": "91动漫.json",
-      "file": "sources/91dongman.js",
-      "api": "/spider/cat_91dongman/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_91porna",
-      "name": "91porna",
-      "type": 3,
-      "host": "https://91porna.com/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "91porna.json",
-      "file": "sources/91porna.js",
-      "api": "/spider/cat_91porna/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_91rebao",
@@ -149,12 +84,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "91热爆-视频源.json",
+      "sourcePath": "config/sources/91rebao.json",
       "file": "sources/91rebao.js",
       "api": "/spider/cat_91rebao/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_91short_video",
@@ -165,12 +100,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "91短视频-视频源.json",
+      "sourcePath": "config/sources/91short_video.json",
       "file": "sources/91short_video.js",
       "api": "/spider/cat_91short_video/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_91short",
@@ -181,12 +116,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "91short-视频源.json",
+      "sourcePath": "config/sources/91short.json",
       "file": "sources/91short.js",
       "api": "/spider/cat_91short/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_avbebe",
@@ -197,12 +132,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "AVBebe.json",
+      "sourcePath": "config/sources/avbebe.json",
       "file": "sources/avbebe.js",
       "api": "/spider/cat_avbebe/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_avdb",
@@ -213,92 +148,28 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "AVDB.json",
+      "sourcePath": "config/sources/avdb.json",
       "file": "sources/avdb.js",
       "api": "/spider/cat_avdb/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_chengguo",
-      "name": "橙果短剧",
-      "type": 3,
-      "host": "https://chengguodj.com/",
-      "contentRating": "r18",
-      "genres": [
-        "short-drama"
-      ],
-      "sourceFile": "橙果短剧.json",
-      "file": "sources/chengguo.js",
-      "api": "/spider/cat_chengguo/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_chiguo",
-      "name": "赤果短剧",
-      "type": 3,
-      "host": "https://chiguoduanju.com/",
-      "contentRating": "r18",
-      "genres": [
-        "short-drama"
-      ],
-      "sourceFile": "赤果短剧.json",
-      "file": "sources/chiguo.js",
-      "api": "/spider/cat_chiguo/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_huangcang",
       "name": "黄色仓库",
       "type": 3,
-      "host": "https://444.9945hsck.cc/",
+      "host": "https://333.9946hsck.cc/",
       "contentRating": "r18",
       "genres": [
         "video"
       ],
-      "sourceFile": "黄色仓库-视频源.json",
+      "sourcePath": "config/sources/huangcang.json",
       "file": "sources/huangcang.js",
       "api": "/spider/cat_huangcang/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_huangguo",
-      "name": "黄果短剧",
-      "type": 3,
-      "host": "https://thu.jxqgmx5ga.cc/",
-      "contentRating": "r18",
-      "genres": [
-        "short-drama"
-      ],
-      "sourceFile": "黄果短剧-视频源.json",
-      "file": "sources/huangguo.js",
-      "api": "/spider/cat_huangguo/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_huangguoai",
-      "name": "黄果AI",
-      "type": 3,
-      "host": "https://huangguoai.com/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "黄果AI.json",
-      "file": "sources/huangguoai.js",
-      "api": "/spider/cat_huangguoai/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_huangju",
@@ -309,60 +180,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "红果黄剧.json",
+      "sourcePath": "config/sources/huangju.json",
       "file": "sources/huangju.js",
       "api": "/spider/cat_huangju/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_javshujin",
-      "name": "JavShujin",
-      "type": 3,
-      "host": "https://javshujin.com/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "JavShujin.json",
-      "file": "sources/javshujin.js",
-      "api": "/spider/cat_javshujin/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_kanav",
-      "name": "KanAV",
-      "type": 3,
-      "host": "https://kanav.ad/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "KanAV.json",
-      "file": "sources/kanav.js",
-      "api": "/spider/cat_kanav/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_lizhi",
-      "name": "荔枝短剧",
-      "type": 3,
-      "host": "https://liz01.com/",
-      "contentRating": "r18",
-      "genres": [
-        "short-drama"
-      ],
-      "sourceFile": "荔枝短剧-视频源.json",
-      "file": "sources/lizhi.js",
-      "api": "/spider/cat_lizhi/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_madou",
@@ -373,12 +196,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "Madou.json",
+      "sourcePath": "config/sources/madou.json",
       "file": "sources/madou.js",
       "api": "/spider/cat_madou/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_missav",
@@ -389,12 +212,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "MissAV.json",
+      "sourcePath": "config/sources/missav.json",
       "file": "sources/missav.js",
       "api": "/spider/cat_missav/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_mrds",
@@ -405,44 +228,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "每日大赛-视频源.json",
+      "sourcePath": "config/sources/mrds.json",
       "file": "sources/mrds.js",
       "api": "/spider/cat_mrds/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_porncgw",
-      "name": "PornCGW",
-      "type": 3,
-      "host": "https://porncgw.com/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "PornCGW.json",
-      "file": "sources/porncgw.js",
-      "api": "/spider/cat_porncgw/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_ppp",
-      "name": "PPP",
-      "type": 3,
-      "host": "https://ppp.porn/pp1/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "PPP.json",
-      "file": "sources/ppp.js",
-      "api": "/spider/cat_ppp/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_qinav",
@@ -453,44 +244,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "Qinav-视频源.json",
+      "sourcePath": "config/sources/qinav.json",
       "file": "sources/qinav.js",
       "api": "/spider/cat_qinav/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_rou",
-      "name": "Rou",
-      "type": 3,
-      "host": "https://rou.video/home",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "Rou.json",
-      "file": "sources/rou.js",
-      "api": "/spider/cat_rou/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "cat_tinyav",
-      "name": "TinyAV",
-      "type": 3,
-      "host": "https://tinyavideo.com/",
-      "contentRating": "r18",
-      "genres": [
-        "video"
-      ],
-      "sourceFile": "TinyAV.json",
-      "file": "sources/tinyav.js",
-      "api": "/spider/cat_tinyav/3",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_v91porn",
@@ -501,12 +260,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "v91porn.json",
+      "sourcePath": "config/sources/v91porn.json",
       "file": "sources/v91porn.js",
       "api": "/spider/cat_v91porn/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_wangguo",
@@ -517,28 +276,28 @@
       "genres": [
         "short-drama"
       ],
-      "sourceFile": "网果短剧.json",
+      "sourcePath": "config/sources/wangguo.json",
       "file": "sources/wangguo.js",
       "api": "/spider/cat_wangguo/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_xanimu",
       "name": "xanimu",
       "type": 3,
-      "host": "https://xanimu.ws/",
+      "host": "https://www.xanimu.ws/",
       "contentRating": "r18",
       "genres": [
         "anime"
       ],
-      "sourceFile": "xanimu-视频源.json",
+      "sourcePath": "config/sources/xanimu.json",
       "file": "sources/xanimu.js",
       "api": "/spider/cat_xanimu/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_yeguo",
@@ -549,12 +308,12 @@
       "genres": [
         "short-drama"
       ],
-      "sourceFile": "野果短剧.json",
+      "sourcePath": "config/sources/yeguo.json",
       "file": "sources/yeguo.js",
       "api": "/spider/cat_yeguo/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_youzhi_fennen",
@@ -565,12 +324,12 @@
       "genres": [
         "video"
       ],
-      "sourceFile": "优质粉嫩鲍-视频源.json",
+      "sourcePath": "config/sources/youzhi_fennen.json",
       "file": "sources/youzhi_fennen.js",
       "api": "/spider/cat_youzhi_fennen/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     },
     {
       "key": "cat_youzi",
@@ -581,12 +340,12 @@
       "genres": [
         "short-drama"
       ],
-      "sourceFile": "悠子短剧.json",
+      "sourcePath": "config/sources/youzi.json",
       "file": "sources/youzi.js",
       "api": "/spider/cat_youzi/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     }
   ]
 }

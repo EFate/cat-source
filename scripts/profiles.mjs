@@ -93,12 +93,19 @@ function normalizeCondition(condition, location) {
   };
 }
 
+function normalizeSlug(value, location) {
+  if (typeof value !== 'string' || !/^[a-z0-9][a-z0-9-]*$/i.test(value)) {
+    fail(`${location} 必须只包含字母、数字和短横线`);
+  }
+  return value;
+}
+
 function normalizeProfile(profile, name, location) {
   if (!isPlainObject(profile)) {
     fail(`${location} 必须是对象`);
   }
 
-  const allowedKeys = new Set(['label', 'description', 'match']);
+  const allowedKeys = new Set(['label', 'description', 'match', 'outputDir', 'contentBoundary', 'legacy']);
   const unknownKeys = Object.keys(profile).filter((key) => !allowedKeys.has(key));
   if (unknownKeys.length > 0) {
     fail(`${location} 包含未知字段: ${unknownKeys.join(', ')}`);
@@ -109,12 +116,21 @@ function normalizeProfile(profile, name, location) {
   if (profile.description !== undefined && typeof profile.description !== 'string') {
     fail(`${location}.description 必须是字符串`);
   }
+  if (profile.contentBoundary !== undefined && typeof profile.contentBoundary !== 'string') {
+    fail(`${location}.contentBoundary 必须是字符串`);
+  }
+  if (profile.legacy !== undefined && typeof profile.legacy !== 'boolean') {
+    fail(`${location}.legacy 必须是布尔值`);
+  }
 
   return {
     ...profile,
     key: name,
     label: profile.label ?? name,
     description: profile.description ?? '',
+    outputDir: normalizeSlug(profile.outputDir ?? name, `${location}.outputDir`),
+    contentBoundary: profile.contentBoundary ?? '',
+    legacy: profile.legacy === true,
     match: normalizeCondition(profile.match ?? {}, `${location}.match`),
   };
 }
@@ -142,16 +158,26 @@ function normalizeProfileSet(document, sourcePath) {
   }
 
   const profiles = {};
+  const outputDirs = new Map();
   for (const [name, profile] of profileEntries) {
     if (name.trim() === '') {
       fail(`${sourcePath} 存在空订阅名称`);
     }
-    profiles[name] = normalizeProfile(profile, name, `${sourcePath}.profiles.${name}`);
+    normalizeSlug(name, `${sourcePath}.profiles 的订阅名`);
+    const normalized = normalizeProfile(profile, name, `${sourcePath}.profiles.${name}`);
+    if (outputDirs.has(normalized.outputDir)) {
+      fail(`${sourcePath} 的订阅目录 ${normalized.outputDir} 重复: ${outputDirs.get(normalized.outputDir)} / ${name}`);
+    }
+    outputDirs.set(normalized.outputDir, name);
+    profiles[name] = normalized;
   }
 
   const defaultProfile = document.defaultProfile;
   if (typeof defaultProfile !== 'string' || !(defaultProfile in profiles)) {
     fail(`${sourcePath}.defaultProfile 必须引用已存在的订阅`);
+  }
+  if (profiles[defaultProfile].legacy) {
+    fail(`${sourcePath}.defaultProfile 不能指向兼容订阅 ${defaultProfile}`);
   }
 
   return deepFreeze({

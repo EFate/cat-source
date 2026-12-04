@@ -26,7 +26,6 @@ module.exports = __toCommonJS(index_config_exports);
 var index_config_default = {
   "name": "cat-source 常规",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T10:05:53.910Z",
   "profile": "general",
   "type": 3,
   "video": {
@@ -37,8 +36,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_omofun/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "general",
         "genres": [
           "anime"
@@ -54,8 +53,8 @@ var index_config_default = {
         "type": 3,
         "api": "/spider/cat_omofun/3",
         "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
         "contentRating": "general",
         "genres": [
           "anime"
@@ -63,5 +62,36 @@ var index_config_default = {
       }
     ]
   },
+  "pans": {
+    "list": []
+  },
+  "danmu": {
+    "urls": [],
+    "format": "xml",
+    "autoPush": false,
+    "debug": false
+  },
+  "t4": {
+    "list": []
+  },
+  "cms": {
+    "list": []
+  },
+  "customSpiders": {
+    "enabled": false,
+    "dir": "",
+    "urls": [],
+    "strict": false,
+    "allowOverride": false,
+    "cacheTtlMs": 5e3,
+    "factoryTimeoutMs": 1e4,
+    "urlTimeoutMs": 1e4
+  },
+  "live2vod": {
+    "sources": [],
+    "showMode": "groups",
+    "def_pic": ""
+  },
+  "alist": [],
   "color": []
 };

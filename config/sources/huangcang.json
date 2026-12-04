@@ -1,7 +1,7 @@
 {
   "key": "cat_huangcang",
   "name": "黄色仓库",
-  "base": "https://444.9945hsck.cc/",
+  "base": "https://333.9946hsck.cc/",
   "sourceFile": "黄色仓库-视频源.json",
   "detailPattern": "/v5/\\d+-\\d+-\\d+\\.html$",
   "searchPaths": [
@@ -12,24 +12,29 @@
   ],
   "extraClasses": [
     {
-      "type_id": "https://444.9945hsck.cc/",
+      "type_id": "https://333.9946hsck.cc/",
       "type_name": "最新"
     },
     {
-      "type_id": "https://444.9945hsck.cc/vodtype/1.html",
+      "type_id": "https://333.9946hsck.cc/vodtype/1.html",
       "type_name": "日韩AV"
     },
     {
-      "type_id": "https://444.9945hsck.cc/vodtype/15.html",
+      "type_id": "https://333.9946hsck.cc/vodtype/15.html",
       "type_name": "国产视频"
     },
     {
-      "type_id": "https://444.9945hsck.cc/vodtype/4.html",
+      "type_id": "https://333.9946hsck.cc/vodtype/4.html",
       "type_name": "成人动漫"
     }
   ],
   "contentRating": "r18",
   "genres": [
     "video"
-  ]
+  ],
+  "picSelectors": [
+    "a.stui-vodlist__thumb[href^=\"/v5/\"][data-original]",
+    ".stui-content__thumb img[data-original]"
+  ],
+  "detailScope": "main,.stui-content,article"
 }

@@ -14,5 +14,10 @@
   ],
   "coverFromDetail": true,
   "coverLimit": 12,
-  "coverConcurrency": 5
+  "coverConcurrency": 5,
+  "detailScope": "article,.blog-background,.post-content",
+  "picSelectors": [
+    "article img[data-src]:not([alt=\"91短剧\"])",
+    ".blog-background[data-src]"
+  ]
 }

@@ -1,9 +1,9 @@
 {
   "key": "cat_xanimu",
   "name": "xanimu",
-  "base": "https://xanimu.ws/",
+  "base": "https://www.xanimu.ws/",
   "sourceFile": "xanimu-视频源.json",
-  "detailPattern": "/(?:anime|[^/]+-\\d+)/",
+  "detailPattern": "^/\\d+-[^/]+/?$",
   "searchPaths": [
     "/search/?q={wd}",
     "/search/{wd}/"
@@ -14,5 +14,8 @@
   ],
   "coverFromDetail": true,
   "coverLimit": 12,
-  "coverConcurrency": 5
+  "coverConcurrency": 5,
+  "picSelectors": [
+    "a.thumb img.video-img"
+  ]
 }

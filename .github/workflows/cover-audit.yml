@@ -1,0 +1,27 @@
+name: cover-audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sources:covers
+        env:
+          COVER_MIN_COVERAGE: '1'
+          COVER_MIN_REACHABILITY: '1'
+          COVER_SOURCE_CONCURRENCY: '3'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cover-audit
+          path: config/cover-audit-report.json

@@ -18,6 +18,9 @@ db.json
 # Keep the repository surface intentional
 /*
 !/.gitignore
+!/.gitattributes
+!/.github/
+!/.github/**
 !/README.md
 !/package.json
 !/package-lock.json

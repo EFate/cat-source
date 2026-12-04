@@ -1,23 +1,38 @@
 {
+  "schemaVersion": 1,
   "name": "cat-source 常规",
   "version": "1.2.0",
-  "generatedAt": "2026-12-03T10:05:54.034Z",
+  "generatedAt": "2026-12-03T10:07:33.000Z",
   "profile": "general",
   "profileLabel": "常规",
   "description": "一般向内容订阅源",
+  "contentBoundary": "general",
+  "legacy": false,
   "type": 3,
   "count": 1,
   "independentSiteCount": 1,
   "duplicateSites": [],
   "spider": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.js.md5",
   "spiderConfig": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.config.js.md5",
+  "manifestUrl": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/manifest.json",
   "entrypoints": {
     "runtime": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.js.md5",
     "config": "https://raw.githubusercontent.com/EFate/cat-source/main/release/general/index.config.js.md5"
   },
+  "hashes": {
+    "algorithm": "md5",
+    "files": {
+      "index.js": "400878ac20e6515d4003cd90b6e42413",
+      "index.config.js": "12ac5f6c4032c37b9e02e6d12ef551fc"
+    }
+  },
+  "sha256": {
+    "index.js": "f29a6614f9990dab0bd30e73af0575ff3a84e0b5fdf5fa8ed8a53b9fe764a2fd",
+    "index.config.js": "c3a7701d3ebbdf436700b3a921a40ae2389e829956933bc7966e5ce28425aa13"
+  },
   "md5": {
-    "index.js": "8c3c063fa234a8eda12f4c4ae8153f75",
-    "index.config.js": "8536857bd27cc2a8afb1c2ec1d217c4d"
+    "index.js": "400878ac20e6515d4003cd90b6e42413",
+    "index.config.js": "12ac5f6c4032c37b9e02e6d12ef551fc"
   },
   "sites": [
     {
@@ -29,12 +44,12 @@
       "genres": [
         "anime"
       ],
-      "sourceFile": "OmoFun动漫-视频源.json",
+      "sourcePath": "config/sources/omofun.json",
       "file": "sources/omofun.js",
       "api": "/spider/cat_omofun/3",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
+      "quickSearch": 0,
+      "filterable": 0
     }
   ]
 }

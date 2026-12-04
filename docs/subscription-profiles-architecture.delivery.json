@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "a2a187a5-c060-4f1d-97ab-8c8c727b6dbc",
+  "receiptId": "ffd80bdb-9c41-4a85-870a-0d7c0fb2e9e7",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-subscription-profiles-20261203-170116\\candidate.json",
+  "input": "D:\\BrowserDownloads\\MyGIT\\cat-source\\.archify\\architecture-catsource-optimized-20261204-091614\\candidate.json",
   "output": "D:\\BrowserDownloads\\MyGIT\\cat-source\\docs\\subscription-profiles-architecture.html",
   "specification": {
-    "sha256": "5347a500b599bbfcf13706faa8eacaa44e7dc3143894ef67f3061111600d9a42",
-    "bytes": 10239
+    "sha256": "83926de2df5191bde777152c11315cea6fdfde8eb359b011efb84dd0366d7074",
+    "bytes": 9235
   },
   "artifact": {
-    "sha256": "74739416f5507079cdd08d4bc8b0ecdb85418724f3fffd1240bbe77bea6b3824",
-    "bytes": 986797
+    "sha256": "24f8953d528ac2ffd7542346a8992c87340ae5731e94de8a34ef63ebb9db4699",
+    "bytes": 988737
   }
 }

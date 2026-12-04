@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
@@ -64,13 +65,22 @@ test('all profile selects every site in original order', () => {
   ]);
 });
 
-test('metadata-free sites are included only by all', () => {
+test('all is an explicit aggregation of known content ratings', () => {
   const metadataFree: Site[] = [{ id: 'metadata-free' }];
 
-  assert.deepEqual(
-    profiles.selectSites(metadataFree, 'all').map((site) => site.id),
-    ['metadata-free'],
-  );
+  assert.deepEqual(profiles.selectSites(metadataFree, 'all'), []);
   assert.deepEqual(profiles.selectSites(metadataFree, 'r18'), []);
   assert.deepEqual(profiles.selectSites(metadataFree, 'general'), []);
+});
+
+test('source-profiles derived index matches enabled config sources', () => {
+  const sourceDir = path.resolve(process.cwd(), 'config', 'sources');
+  const enabled = fs.readdirSync(sourceDir).filter((name) => name.endsWith('.json')).map((name) => path.basename(name, '.json')).sort();
+  const derived = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'config', 'source-profiles.json'), 'utf8')) as Record<string, unknown>;
+  assert.deepEqual(Object.keys(derived).sort(), enabled);
+  for (const key of enabled) {
+    const config = JSON.parse(fs.readFileSync(path.join(sourceDir, `${key}.json`), 'utf8')) as { contentRating?: string; genres?: string[] };
+    assert.equal((derived[key] as { contentRating?: string }).contentRating, config.contentRating);
+    assert.deepEqual((derived[key] as { genres?: string[] }).genres, config.genres);
+  }
 });

@@ -1,7 +1,7 @@
 # CatSource Forge / cat-source
 
 > 给 CatVod / CatPaw / MiraPlay 提供视频源的 Node.js + TypeScript 运行与开发框架。
-> 仓库同时保留 36 个可用 JS 源，并生成 CatPaw 的 `index.js.md5` 导入包。
+> 仓库同时保留 20 个可用 JS 源，并生成 CatPaw 的 `index.js.md5` 导入包。
 
 ## 一句话
 
@@ -74,7 +74,7 @@ cat-source/
 │   ├── server/             # Node HTTP Adapter
 │   ├── cli/                # doctor/list/validate/serve/build/run/init
 │   └── index.ts            # 公共 API
-├── config/sources/         # 31 个站点的源配置（单一事实源）
+├── config/sources/         # 20 个启用站点的源配置（单一事实源）
 ├── catpaw/                 # CatPaw 设备运行时（Fastify start/stop）
 ├── release/catpaw/         # index.js / index.config.js / .md5 发布产物
 ├── sources/                # 由模板和配置生成的 CatPaw JS 源
@@ -215,7 +215,7 @@ https://raw.githubusercontent.com/EFate/cat-source/main/release/anime/index.js.m
 
 ## 视频封面标准
 
-列表、分类、搜索和详情返回的每个视频项必须有真实站点封面 `vod_pic`。解析顺序为：meta/JSON-LD 封面、卡片图片/懒加载属性、背景图、详情页封面；无法提取真实封面的条目会被丢弃，不使用默认占位图。当前启用 36 个源，已通过标准结构与封面提取门禁。
+列表、分类、搜索和详情返回的每个视频项必须有真实站点封面 `vod_pic`。解析顺序为：meta/JSON-LD 封面、卡片图片/懒加载属性、背景图、详情页封面；无法提取真实封面的条目会被丢弃，不使用默认占位图。当前启用 20 个源（19 个独立站点）；标准结构与运行时契约 20/20 通过。最近一次真实封面审计中，18/20 个源完成列表、详情和图片魔数校验并通过；Madou、AVBebe 因出口超时未完成采样。
 
 架构与订阅分层说明见 [架构图](docs/subscription-profiles-architecture.svg) 和 [订阅说明](docs/SUBSCRIPTIONS.md)。
 
@@ -258,7 +258,7 @@ npm start            # 运行已构建 CLI
 
 - Node.js `>=20`
 - TypeScript 严格模式
-- 9 个自动化测试覆盖缓存、并发去重、Legacy Adapter、Manifest、HTTP 路由与 MD5 发布产物
-- 现有 31 个 `sources/*.js` 已通过 `forge validate`
+- 17 个自动化测试覆盖缓存、并发去重、Legacy Adapter、Manifest、HTTP 路由与 MD5 发布产物
+- 现有 20 个 `sources/*.js` 已通过标准校验
 - CatPaw 导入地址为 `release/catpaw/index.js.md5`
 - 未创建 Git commit，未推送

@@ -14,5 +14,9 @@
   ],
   "coverFromDetail": true,
   "coverLimit": 24,
-  "coverConcurrency": 5
+  "coverConcurrency": 5,
+  "picSelectors": [
+    "article .ph-cover img:not([src^=\"data:\"])"
+  ],
+  "detailScope": "article,.player-info,.drama-detail"
 }

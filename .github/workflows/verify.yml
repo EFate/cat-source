@@ -1,0 +1,32 @@
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run sources:check
+      - run: npm run sources:validate
+      - run: npm run build:catpaw
+      - name: Verify strict 32-byte MD5 files
+        shell: bash
+        run: |
+          find release -name '*.md5' -print0 | while IFS= read -r -d '' file; do
+            test "$(wc -c < "$file")" -eq 32
+            grep -Eq '^[0-9a-f]{32}$' "$file"
+          done

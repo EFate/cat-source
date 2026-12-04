@@ -1,0 +1,2 @@
+*.md5 text eol=lf
+release/**/index.js text eol=lf
